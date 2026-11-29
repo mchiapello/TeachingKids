@@ -19,9 +19,11 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+button, input, select, textarea { font-family: inherit; }
 
 body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Nanum Gothic', system-ui, sans-serif;
+  line-height: 1.4;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
