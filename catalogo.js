@@ -1,6 +1,16 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "Le rette", materia: "Geometria", icona: "📐", colore: "#1f5fa8", link: "lezioni/rette/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi le definizioni di rette parallele, incidenti e perpendicolari, oppure ascoltale.",
+      "<strong>📐 Disegni:</strong> guarda due rette e scegli come si chiamano.",
+      "<strong>🧱 Definizioni:</strong> metti in ordine i pezzi per ricostruire la definizione.",
+      "<strong>🎲 Gioca:</strong> abbina ogni nome alla sua definizione.",
+      "<strong>✅ Quiz:</strong> scegli quante domande fare. Alla fine puoi rifare quelle sbagliate.",
+      "<strong>🎤 Interrogazione:</strong> di' la definizione ad alta voce, poi controlla con un adulto.",
+      "<strong>⭐ Progressi:</strong> mostra che cosa hai già imparato."
+    ] },
   { classe: 3, titolo: "I verbi", materia: "Italiano", icona: "🔤", colore: "#7c3aed", link: "Verbi/index.html",
     come: [
       "<strong>📖 Studio:</strong> scegli o scrivi un verbo e guarda come si coniuga, modo per modo.",
