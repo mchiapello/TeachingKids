@@ -17,6 +17,7 @@ Per una lezione nuova si scrivono solo dati e immagini: aspetto e sezioni sono g
    Chiedi la classe solo se non si capisce dal libro o dalla richiesta.
 2. **Cartella.** Copia `modello/` (accanto a questo file) in `lezioni/<nome-breve>/`
    (minuscole e trattini).
+   In `index.html` imposta `data-classe` e il link del font della classe (vedi «Font»).
 3. **Contenuti** in `lezione.js` (regole sotto).
 4. **Immagini** in `lezioni/<nome-breve>/immagini/` (regole sotto).
 5. **Catalogo.** Aggiungi la lezione in cima a `catalogo.js`, con `classe` (numero della
@@ -63,6 +64,16 @@ L'esempio completo è `modello/lezione.js`. Campi facoltativi:
 | `lingua` | lezione | voce della lettura, es. `en-GB` |
 
 Metti almeno due giochi. Una pagina `extra` si definisce dentro la cartella della lezione.
+
+## Font
+
+| Dove | `data-classe` | Famiglia da Google Fonts (`https://fonts.googleapis.com/css2?family=…&display=swap`) |
+|---|---|---|
+| 1ª elementare | `1` | `Cinzel:wght@400..900` |
+| 3ª elementare | `3` (già nel modello) | `Playwrite+FR+Trad:wght@100..400` |
+| pagina iniziale | nessuno | `Nanum+Gothic:wght@400;700;800` |
+
+Per un'altra classe chiedi quale font usare.
 
 ## Immagini
 

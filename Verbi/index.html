@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Verbi — studio ed esercizi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad:wght@100..400&display=swap">
 <style>
   :root{
     --cons:#2563eb; --voc:#e11d48;
@@ -12,9 +15,14 @@
     --err:#dc2626; --accent:#7c3aed; --line:#e5e7eb;
   }
   *{box-sizing:border-box;}
+  button,input,select{font-family:inherit;}
+  body{line-height:1.7;}
+  /* in corsivo le righe tutte maiuscole e le lettere distanziate si leggono male */
+  .phase,.vcol .ch{text-transform:none !important;letter-spacing:0 !important;}
+  .card h1{line-height:1.7;}
   html,body{margin:0;height:100%;}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:"Playwrite FR Trad", cursive;
     background:var(--bg);color:var(--ink);
     display:flex;align-items:flex-start;justify-content:center;
     padding:20px;min-height:100%;

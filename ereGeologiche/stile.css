@@ -4,8 +4,8 @@
   --viola: #5b3df5;
   --sole: #ffc83d;
   --sfondo: #f4f2ff;
-  --titoli: "Fredoka", ui-rounded, "Avenir Next", system-ui, sans-serif;
-  --testo: "Nunito", ui-rounded, "Avenir Next", system-ui, sans-serif;
+  --titoli: "Playwrite FR Trad", cursive;
+  --testo: "Playwrite FR Trad", cursive;
   --ombra: 0 2px 4px rgba(29,27,58,.05), 0 12px 32px rgba(29,27,58,.10);
 }
 
@@ -14,8 +14,8 @@
 body {
   margin: 0;
   font-family: var(--testo);
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.85;
   color: var(--inchiostro);
   background:
     radial-gradient(60rem 40rem at 0% 30%, #ffe9c2 0%, transparent 60%),
@@ -25,7 +25,7 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3, .voto, .domanda { font-family: var(--titoli); line-height: 1.2; }
+h1, h2, h3, .voto, .domanda { font-family: var(--titoli); line-height: 1.6; }
 h2 { text-align: center; font-size: 1.8rem; font-weight: 600; margin: 20px 0 12px; }
 hr { border: 0; border-top: 2px dashed #ddd9f3; margin: 22px 0; }
 
@@ -288,3 +288,13 @@ h3 { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* il corsivo ha lettere alte: più spazio, niente righe tutte maiuscole */
+h1 { font-size: clamp(1.9rem, 6vw, 3.1rem); line-height: 1.8; margin-bottom: 26px; }
+@media (max-width: 700px) {
+  .linea button { white-space: nowrap; }
+  .linea button small { white-space: normal; text-align: right; }
+}
+.linea button { line-height: 1.7; }
+nav button { line-height: 1.6; }
+.occhiello { text-transform: none; letter-spacing: 0; }

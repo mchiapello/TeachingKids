@@ -10,10 +10,22 @@
   --velo: color-mix(in srgb, var(--accento) 10%, #fff);
   --sole: #ffc83d;
   --sfondo: color-mix(in srgb, var(--accento) 7%, #fff);
-  --titoli: "Fredoka", ui-rounded, "Avenir Next", system-ui, sans-serif;
-  --testo: "Nunito", ui-rounded, "Avenir Next", system-ui, sans-serif;
+  --titoli: "Nanum Gothic", system-ui, sans-serif;
+  --testo: "Nanum Gothic", system-ui, sans-serif;
   --ombra: 0 2px 4px rgba(29,27,58,.05), 0 12px 32px rgba(29,27,58,.10);
 }
+
+/* font della classe: si sceglie con <html data-classe="…">; senza, vale quello del sito */
+:root[data-classe="1"] { --titoli: "Cinzel", Georgia, serif; --testo: "Cinzel", Georgia, serif; }
+:root[data-classe="3"] { --titoli: "Playwrite FR Trad", cursive; --testo: "Playwrite FR Trad", cursive; }
+/* il corsivo è più largo e più alto: testo un po' più piccolo e righe più ariose */
+:root[data-classe="3"] body { font-size: 16px; line-height: 1.85; }
+:root[data-classe="3"] :is(h1, h2, h3, .voto, .domanda) { line-height: 1.6; }
+:root[data-classe="3"] h1 { font-size: clamp(1.9rem, 6vw, 3.1rem); line-height: 1.8; margin-bottom: 26px; }
+:root[data-classe="3"] .linea button { line-height: 1.7; }
+:root[data-classe="3"] nav button { line-height: 1.6; }
+/* in corsivo le righe tutte maiuscole e le lettere distanziate si leggono male */
+:root[data-classe="3"] .occhiello { text-transform: none; letter-spacing: 0; }
 
 * { box-sizing: border-box; }
 
