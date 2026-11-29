@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galassia delle tabelline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+  <div id="app-shell">
+    <nav id="top-nav">
+      <a href="../index.html" class="casa">🏠 <span>Tutte le lezioni</span></a>
+      <a href="index.html" class="nav-logo">⭐ MathQuest</a>
+      <div class="nav-center" id="nav-progress"></div>
+      <div class="nav-right">
+        <span class="coin-count">🪙 <span id="coin-value">0</span></span>
+        <a href="profilo.html" class="btn btn--secondary btn--sm" aria-label="I miei progressi">📊 <span>Progressi</span></a>
+      </div>
+    </nav>
+    <main id="page-content" class="full-width">
+<section id="galaxy-map">
+  <h1 class="galaxy-title">Galassia MathQuest</h1>
+  <p class="galaxy-subtitle">Conquista ogni pianeta padroneggiando le sue tabelline</p>
+
+  <button id="custom-mode-btn" class="btn btn--secondary"
+          onclick="Modal.open('custom-setup')">
+    🎯 Allenamento libero
+  </button>
+
+  <div id="planet-path">
+    <!-- Populated by journey.js -->
+  </div>
+
+  <button id="galaxy-cup-btn" class="btn btn--secondary"
+          onclick="Modal.open('planet-menu', {table: null, state: 'galaxy_cup'})">
+    🏆 Galaxy Cup — Tutte le tabelle
+  </button>
+
+  <div id="map-legend">
+    <div class="legend-item">
+      <div class="legend-dot legend-dot--available"></div>
+      <span>Da conquistare</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot legend-dot--mastered"></div>
+      <span>Conquistato</span>
+    </div>
+  </div>
+
+  <div style="margin-top:var(--sp-12)">
+    <a href="allenamento.html" class="btn btn--primary btn--lg">✏️ Allenamento e verifica</a>
+  </div>
+</section>
+</main>
+    <div id="toast-root"></div>
+  </div>
+  <div id="modal-root"></div>
+  <script src="js/dati.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/finestre.js"></script>
+  <script src="js/journey.js"></script>
+</body>
+</html>

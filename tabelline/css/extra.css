@@ -1,0 +1,12 @@
+/* adattamenti per il sito delle lezioni */
+.casa { background: #fff; color: #1d1b3a; border-radius: 99px; padding: 6px 14px; font-weight: 700; font-size: .85rem; text-decoration: none; white-space: nowrap; }
+@media (max-width: 640px) {
+  .casa span, #top-nav .nav-right .btn span { display: none; }
+  .nav-right .coin-count { display: flex; }
+  #top-nav { gap: var(--sp-2); }
+  .nav-right { margin-left: auto; gap: var(--sp-2); }
+}
+/* "hidden" deve nascondere anche i pulsanti (es. «Continua») */
+[hidden] { display: none !important; }
+/* pianeti a zig-zag: tra un pianeta e l'altro c'è il tratto di collegamento */
+#planet-path .planet-node:nth-child(4n+3) { align-self: flex-end; margin-left: 0; margin-right: 20%; }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gioca — Tabelline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body>
+  <div id="app-shell">
+    <nav id="top-nav">
+      <a href="../index.html" class="casa">🏠 <span>Tutte le lezioni</span></a>
+      <a href="index.html" class="nav-logo">⭐ MathQuest</a>
+      <div class="nav-center" id="nav-progress"></div>
+      <div class="nav-right">
+        <span class="coin-count">🪙 <span id="coin-value">0</span></span>
+        <a href="profilo.html" class="btn btn--secondary btn--sm" aria-label="I miei progressi">📊 <span>Progressi</span></a>
+      </div>
+    </nav>
+    <main id="page-content" class="full-width">
+<div id="game-container">
+
+  <div id="game-header">
+    <button id="btn-quit" class="btn btn--ghost btn--sm"
+            onclick="window.location.href='index.html'">← Esci</button>
+    <div id="game-mode-label"></div>
+    <div id="game-progress">
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <span id="progress-text">0 / ?</span>
+    </div>
+    <div id="game-timer" hidden>60</div>
+  </div>
+
+  <div id="facilitato-panel" hidden></div>
+
+  <div id="question-area">
+    <div id="question-display">
+      <span id="q-a">?</span>
+      <span class="q-operator">×</span>
+      <span id="q-b">?</span>
+      <span class="q-eq">=</span>
+      <span id="q-answer-display">?</span>
+    </div>
+    <div id="feedback-area"></div>
+  </div>
+
+  <div id="answer-area">
+    <input type="number" id="answer-input" inputmode="numeric"
+           min="1" max="100" autocomplete="off" placeholder="?" />
+    <button id="btn-continue" class="btn btn--primary" hidden>Continua →</button>
+    <div id="numpad">
+      <button class="numpad-key" data-value="7">7</button>
+      <button class="numpad-key" data-value="8">8</button>
+      <button class="numpad-key" data-value="9">9</button>
+      <button class="numpad-key numpad-key--back" data-value="back">⌫</button>
+      <button class="numpad-key" data-value="4">4</button>
+      <button class="numpad-key" data-value="5">5</button>
+      <button class="numpad-key" data-value="6">6</button>
+      <button class="numpad-key numpad-key--confirm" data-value="confirm">✓</button>
+      <button class="numpad-key" data-value="1">1</button>
+      <button class="numpad-key" data-value="2">2</button>
+      <button class="numpad-key" data-value="3">3</button>
+      <button class="numpad-key" data-value="0" style="grid-column: span 1">0</button>
+    </div>
+  </div>
+
+  <div id="session-summary" hidden></div>
+
+</div>
+</main>
+    <div id="toast-root"></div>
+  </div>
+  <div id="modal-root"></div>
+  <script src="js/dati.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/finestre.js"></script>
+  <script src="js/journey.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    const parametri = new URLSearchParams(location.search);
+    const numero = (nome, base) => parseInt(parametri.get(nome), 10) || base;
+    const modo = parametri.get('mode') || 'explorer';
+    const tabellina = numero('table', 2);
+    const scelte = (parametri.get('tables') || '').split(',').map(Number).filter(Boolean);
+    document.addEventListener('DOMContentLoaded', () => Game.start(modo, tabellina, {
+      tables:       scelte.length ? scelte : [tabellina],
+      numQuestions: numero('num', 10),
+      timerSec:     numero('timer', 0),
+      facilitato:   parametri.get('facilitato') === '1',
+    }));
+  </script>
+</body>
+</html>
