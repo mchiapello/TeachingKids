@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studiamo insieme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="comune/stile.css">
+</head>
+<body>
+  <header>
+    <span class="occhiello">Le nostre lezioni</span>
+    <h1><span class="simbolo" aria-hidden="true">🎒</span> Studiamo <em>insieme</em></h1>
+    <p>Scegli che cosa vuoi ripassare</p>
+    <div class="strati" aria-hidden="true">
+      <i style="--s:#8b5cf6"></i><i style="--s:#d99a2b"></i><i style="--s:#35a35c"></i><i style="--s:#2c93c9"></i><i style="--s:#e0583c"></i>
+    </div>
+  </header>
+  <main><div class="elenco" id="elenco"></div></main>
+  <script src="catalogo.js"></script>
+  <script>
+    document.getElementById("elenco").innerHTML = CATALOGO.map((l) => `
+      <a class="scheda" href="${l.link}" style="--c:${l.colore}">
+        <b class="grande" aria-hidden="true">${l.icona}</b>
+        <strong>${l.titolo}</strong>
+        <small>${l.materia}</small>
+      </a>`).join("");
+  </script>
+</body>
+</html>

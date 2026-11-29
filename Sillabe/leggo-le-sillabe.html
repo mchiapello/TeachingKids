@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leggo — sillabe e testo</title>
+<style>
+  :root{
+    --cons:#2563eb; --voc:#e11d48;
+    --bg:#fff7ed; --card:#ffffff; --ink:#1f2937; --soft:#6b7280;
+    --ok:#16a34a; --ok-bg:#dcfce7; --retry:#d97706; --retry-bg:#fef3c7;
+    --err:#dc2626; --accent:#7c3aed; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:20px;min-height:100%;
+  }
+  .wrap{width:100%;max-width:780px;}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:16px;}
+  .tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 24px;font-size:16px;font-weight:700;color:var(--soft);cursor:pointer;transition:.12s;}
+  .tab:hover{border-color:var(--ink);}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  .card{background:var(--card);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.08);padding:30px 28px 34px;}
+  h1{margin:0 0 4px;font-size:30px;text-align:center;}
+  .sub{margin:0 0 22px;text-align:center;color:var(--soft);font-size:16px;}
+  .label{font-weight:700;font-size:17px;margin:22px 0 10px;}
+  .label.first{margin-top:4px;}
+
+  .cons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px;}
+  .cbtn{border:2px solid var(--line);background:#fff;border-radius:16px;font-size:26px;font-weight:800;color:var(--cons);padding:14px 0;cursor:pointer;transition:.12s;text-transform:uppercase;position:relative;}
+  .cbtn small{display:block;font-size:11px;color:var(--soft);font-weight:600;margin-top:2px;text-transform:none;}
+  .cbtn:hover{border-color:var(--cons);}
+  .cbtn.on{background:var(--cons);color:#fff;border-color:var(--cons);}
+  .cbtn.on small{color:#dbeafe;}
+
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);}
+  .chip:hover{border-color:var(--accent);color:var(--accent);}
+
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;}
+  .seg button{border:0;background:#fff;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;color:var(--soft);}
+  .seg button.on{background:var(--accent);color:#fff;}
+
+  .toggle{display:flex;align-items:center;gap:12px;}
+  .switch{width:54px;height:30px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:.15s;flex:0 0 auto;}
+  .switch .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+  .switch.on{background:var(--ok);}
+  .switch.on .knob{left:27px;}
+  .hint{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.45;}
+
+  .start{margin-top:28px;width:100%;border:0;border-radius:18px;background:var(--accent);color:#fff;font-size:22px;font-weight:800;padding:18px;cursor:pointer;transition:.12s;}
+  .start:hover{filter:brightness(1.07);}
+  .start:disabled{background:#c4b5fd;cursor:not-allowed;}
+
+  /* play (sillabe) */
+  .play{display:none;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .phase{font-weight:800;font-size:15px;color:var(--accent);letter-spacing:.5px;text-transform:uppercase;}
+  .progress{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--line);}
+  .dot.done{background:var(--accent);}
+  .back{background:none;border:0;color:var(--soft);font-size:14px;cursor:pointer;font-weight:600;}
+
+  .stage{background:var(--card);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.08);padding:46px 24px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:background .2s;}
+  .stage.ok{background:var(--ok-bg);}
+  .stage.retry{background:var(--retry-bg);}
+  .big{font-size:120px;font-weight:800;line-height:1;letter-spacing:2px;display:flex;gap:10px;text-transform:uppercase;}
+  .big .syl{display:inline-flex;}
+  .big.word{font-size:96px;}
+  .big.word .syl{padding:0 4px;}
+  .c{color:var(--cons);}
+  .v{color:var(--voc);}
+  .feedback{font-size:24px;font-weight:800;min-height:30px;}
+  .feedback.ok{color:var(--ok);}
+  .feedback.retry{color:var(--retry);}
+  .listening{font-size:18px;color:var(--accent);font-weight:700;min-height:26px;}
+
+  .controls{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;justify-content:center;}
+  .pill{border:2px solid var(--line);background:#fff;border-radius:16px;font-size:18px;font-weight:700;padding:16px 22px;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;gap:8px;color:var(--ink);}
+  .pill:hover{border-color:var(--accent);}
+  .pill.mic{border-color:var(--accent);color:var(--accent);min-width:168px;justify-content:center;}
+  .pill.mic.rec{background:var(--accent);color:#fff;border-color:var(--accent);animation:pulse 1.1s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.4);}70%{box-shadow:0 0 0 14px rgba(124,58,237,0);}100%{box-shadow:0 0 0 0 rgba(124,58,237,0);}}
+  .pill.next{background:var(--accent);color:#fff;border-color:var(--accent);font-size:20px;padding:16px 30px;}
+  .pill.next:hover{filter:brightness(1.07);}
+
+  .done-card{text-align:center;}
+  .done-card .emoji{font-size:80px;}
+  .done-card h2{font-size:30px;margin:6px 0 4px;}
+  .done-card p{color:var(--soft);margin:0 0 24px;}
+  .invopts{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:8px;}
+  .invopt{border:2px solid var(--line);background:#fff;border-radius:16px;font-size:42px;font-weight:800;padding:18px 0;cursor:pointer;text-transform:uppercase;color:var(--ink);}
+  .invopt:hover{border-color:var(--accent);}
+  .invopt.ok{background:var(--ok-bg);border-color:var(--ok);}
+  .invopt.no{background:#fef2f2;border-color:var(--err);}
+  @media(max-width:520px){.invopt{font-size:30px;padding:14px 0;}}
+  .big .part{transition:opacity .15s, transform .15s;opacity:.3;}
+  .big .part.hi{opacity:1;transform:translateY(-6px);}
+
+  /* reader (testo) */
+  .reader{background:var(--card);border-radius:20px;padding:26px 24px;font-size:30px;line-height:1.95;margin-top:10px;box-shadow:0 20px 50px rgba(0,0,0,.08);}
+  .reader .w{padding:0 2px;border-radius:6px;transition:.1s;}
+  .reader .w.ok{color:var(--ok);}
+  .reader .w.err{color:var(--err);text-decoration:underline wavy var(--err);}
+  .reader .w.skip{color:var(--retry);text-decoration:underline dotted var(--retry);}
+  .reader .w.cur{background:#ede9fe;box-shadow:inset 0 -4px 0 var(--accent);}
+  .correction{margin-top:14px;background:#fef2f2;border:2px solid #fecaca;border-radius:16px;padding:14px 18px;text-align:center;}
+  .correction .cw{font-size:42px;font-weight:800;color:var(--err);line-height:1.1;}
+  .correction .heard{color:var(--soft);font-size:14px;margin-top:6px;}
+  .tstats{margin-top:12px;text-align:center;color:var(--soft);font-weight:700;font-size:15px;}
+  .review{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 22px;}
+  .review .rw{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;}
+  .review .heard-w{color:var(--err);text-decoration:line-through;}
+  .review .corr-w{color:var(--ok);}
+  .review .tagw{color:var(--retry);font-weight:600;font-size:13px;}
+  .review .rw.pause{border-color:#fde68a;background:#fffbeb;}
+  .review .rw.pause .mk{color:var(--retry);font-weight:600;font-size:13px;}
+  /* verbi */
+  .vnav{display:flex;gap:8px;justify-content:center;margin-bottom:14px;}
+  .vtab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 22px;font-weight:700;color:var(--soft);cursor:pointer;}
+  .vtab.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .vpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;}
+  .vpick select,.vpick input{border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);}
+  .vpick select{min-width:150px;}
+  .vpick input{flex:1;min-width:170px;}
+  .vwarn{background:#fef3c7;border:1.5px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 14px;font-size:14px;margin:6px 0 10px;}
+  .mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px;}
+  .mtab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--soft);cursor:pointer;font-size:15px;}
+  .mtab.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .vcols{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;}
+  .vcol{flex:1;min-width:250px;}
+  .vcol .ch{font-weight:800;color:var(--soft);text-transform:uppercase;font-size:12px;letter-spacing:.5px;margin:0 0 8px;}
+  .tense{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;}
+  .tense h5{margin:0 0 8px;color:var(--accent);font-size:15px;}
+  .tense .line{display:flex;gap:8px;font-size:16px;padding:2px 0;}
+  .tense .pro{color:var(--soft);min-width:64px;flex:0 0 auto;}
+  .tense .frm{font-weight:600;}
+  .vnote{font-size:13px;color:var(--soft);margin:2px 0 10px;}
+  .echecks{display:flex;flex-wrap:wrap;gap:8px;}
+  .echecks label{border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;}
+  .echecks input{accent-color:var(--accent);}
+  .equestion{text-align:center;font-size:22px;font-weight:800;margin:18px 0 14px;}
+  .equestion .em{color:var(--accent);}
+  .eopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;}
+  .eopt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;color:var(--ink);}
+  .eopt:hover{border-color:var(--accent);}
+  .eopt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);}
+  .eopt.no{background:#fef2f2;border-color:var(--err);color:var(--err);}
+  .eopt:disabled{cursor:default;}
+  .efill{max-width:470px;margin:0 auto;}
+  .efill .frow{display:flex;gap:10px;align-items:center;margin-bottom:8px;}
+  .efill .frow .pro{min-width:72px;color:var(--soft);font-weight:700;}
+  .efill .frow input{flex:1;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit;}
+  .efill .frow.ok input{border-color:var(--ok);background:var(--ok-bg);}
+  .efill .frow.no input{border-color:var(--err);background:#fef2f2;}
+  .efill .frow .sol{font-size:13px;color:var(--ok);font-weight:700;min-width:90px;}
+  .efeedback{text-align:center;font-weight:800;font-size:18px;min-height:24px;margin:12px 0;}
+  .efeedback.ok{color:var(--ok);} .efeedback.no{color:var(--err);}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="tabs">
+    <button class="tab on" data-tab="sillabe">📖 Sillabe</button>
+    <button class="tab" data-tab="testo">📚 Testo</button>
+    <button class="tab" data-tab="verbi">🔤 Verbi</button>
+  </div>
+
+  <!-- ============ TAB SILLABE ============ -->
+  <section id="tab-sillabe">
+    <div id="setup" class="card">
+      <h1>📖 Leggo le sillabe</h1>
+      <p class="sub">Scegli le consonanti e inizia a leggere</p>
+
+      <div class="label first">Gioco</div>
+      <div class="seg" id="segGame">
+        <button data-g="read" class="on">Leggo io</button>
+        <button data-g="listen">Ascolto e scelgo</button>
+        <button data-g="learn">Imparo</button>
+        <button data-g="words">Parole</button>
+      </div>
+      <div class="hint" style="margin-top:6px">«Leggo io»: il bambino legge le sillabe. «Ascolto e scelgo»: l'app pronuncia una sillaba e il bambino la sceglie fra 5. «Imparo»: l'app mostra e legge lentamente la sillaba.</div>
+      <div id="learnModeWrap" style="display:none;margin-top:8px">
+        <div class="seg" id="segLearnMode">
+          <button data-lm="split" class="on">Scomposta (L · A · LA)</button>
+          <button data-lm="whole">Sillaba intera (LA)</button>
+        </div>
+      </div>
+
+      <div class="label">1 · Quali consonanti?</div>
+      <div id="consGrid" class="cons-grid"></div>
+      <div class="quick">
+        <button class="chip" data-q="facili">Solo le facili</button>
+        <button class="chip" data-q="tutte">Tutte</button>
+        <button class="chip" data-q="nessuna">Cancella</button>
+      </div>
+
+      <div class="label">2 · Quante prove per volta? <span style="font-weight:400;color:var(--soft);font-size:14px">(sillabe o parole)</span></div>
+      <div class="seg" id="segCount">
+        <button data-n="6">6</button>
+        <button data-n="10" class="on">10</button>
+        <button data-n="15">15</button>
+      </div>
+
+      <div class="label">3 · Lettura ad alta voce 🎤</div>
+      <div class="seg" id="segVoice">
+        <button data-vm="ptt" class="on">Barra spaziatrice</button>
+        <button data-vm="free">A mani libere</button>
+        <button data-vm="off">Senza voce</button>
+      </div>
+      <div class="hint" id="voiceHint" style="margin-top:8px">Con <b>barra spaziatrice</b>: il bambino preme la barra, legge, e l'app dice OK o no (consigliato per le sillabe: più veloce e preciso). Serve il microfono: apri in <b>Chrome</b> o <b>Safari</b>.</div>
+
+      <button class="start" id="startBtn">Inizia ▶</button>
+    </div>
+
+    <div id="play" class="play">
+      <div class="topbar">
+        <button class="back" id="backBtn">‹ Cambia lettere</button>
+        <div class="phase" id="phaseLabel">Sillabe</div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="big" id="display"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="listening" id="listening"></div>
+      </div>
+      <div class="controls">
+        <button class="pill" id="listenBtn">🔊 Ascolta</button>
+        <button class="pill mic" id="micBtn">🎤 Microfono</button>
+        <button class="pill next" id="nextBtn">Avanti ▶</button>
+      </div>
+    </div>
+
+    <div id="end" class="card done-card" style="display:none">
+      <div class="emoji">🎉</div>
+      <h2>Bravissimo!</h2>
+      <p>Hai letto tutte le sillabe e le parole.</p>
+      <div class="controls">
+        <button class="pill next" id="againBtn">Ancora ▶</button>
+        <button class="pill" id="changeBtn">Cambia lettere</button>
+      </div>
+    </div>
+
+    <!-- gioco inverso: ascolta e scegli -->
+    <div id="playInv" class="play" style="display:none">
+      <div class="topbar">
+        <button class="back" id="backBtnI">‹ Cambia lettere</button>
+        <div class="phase">Ascolta e scegli</div>
+        <div class="progress" id="progressI"></div>
+      </div>
+      <div class="stage" id="stageI" style="min-height:150px">
+        <div style="font-size:52px">👂</div>
+        <div class="feedback" id="feedbackI"></div>
+      </div>
+      <div class="invopts" id="invOpts"></div>
+      <div class="controls">
+        <button class="pill" id="replayBtn">🔊 Riascolta</button>
+        <button class="pill next" id="nextBtnI">Avanti ▶</button>
+      </div>
+    </div>
+
+    <div id="endI" class="card done-card" style="display:none">
+      <div class="emoji">🎉</div>
+      <h2>Bravissimo!</h2>
+      <p id="endIStats"></p>
+      <div class="controls">
+        <button class="pill next" id="againBtnI">Ancora ▶</button>
+        <button class="pill" id="changeBtnI">Cambia lettere</button>
+      </div>
+    </div>
+
+    <!-- modalità Imparo -->
+    <div id="playLearn" class="play" style="display:none">
+      <div class="topbar">
+        <button class="back" id="backBtnL">‹ Cambia lettere</button>
+        <div class="phase">Imparo</div>
+        <div class="progress" id="progressL"></div>
+      </div>
+      <div class="stage" id="stageL">
+        <div class="big" id="displayL"></div>
+        <div class="feedback" id="feedbackL"></div>
+      </div>
+      <div class="controls">
+        <button class="pill" id="repeatL">🔊 Ripeti</button>
+        <button class="pill next" id="nextBtnL">Avanti ▶</button>
+      </div>
+    </div>
+
+    <div id="endL" class="card done-card" style="display:none">
+      <div class="emoji">🎉</div>
+      <h2>Bravo!</h2>
+      <p>Hai imparato tutte le sillabe.</p>
+      <div class="controls">
+        <button class="pill next" id="againBtnL">Ancora ▶</button>
+        <button class="pill" id="changeBtnL">Cambia lettere</button>
+      </div>
+    </div>
+
+    <!-- modalità Parole: leggi parole di 2 sillabe -->
+    <div id="playWords" class="play" style="display:none">
+      <div class="topbar">
+        <button class="back" id="backBtnW">‹ Cambia lettere</button>
+        <div class="phase">Parole</div>
+        <div class="progress" id="progressW"></div>
+      </div>
+      <div class="stage" id="stageW">
+        <div class="big word" id="displayW"></div>
+      </div>
+      <div class="controls">
+        <button class="pill" id="listenW">🔊 Ascolta</button>
+        <button class="pill next" id="nextBtnW">Avanti ▶</button>
+      </div>
+    </div>
+
+    <div id="endW" class="card done-card" style="display:none">
+      <div class="emoji">🎉</div>
+      <h2>Bravissimo!</h2>
+      <p>Hai letto tutte le parole.</p>
+      <div class="controls">
+        <button class="pill next" id="againBtnW">Ancora ▶</button>
+        <button class="pill" id="changeBtnW">Cambia lettere</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB TESTO ============ -->
+  <section id="tab-testo" hidden>
+    <div class="card" id="tCard">
+      <h1>📚 Leggo il testo</h1>
+      <p class="sub">Leggi ad alta voce. Parole sbagliate in rosso con la correzione, e controllo delle pause: fermati al punto, pausa breve alla virgola.</p>
+
+      <div class="row" style="justify-content:space-between;margin-bottom:4px;">
+        <div class="seg" id="segLivello">
+          <button data-l="facile" class="on">Facile</button>
+          <button data-l="medio">Medio</button>
+        </div>
+        <button class="chip" id="altroTesto">🔄 Altro testo</button>
+      </div>
+
+      <div id="reader" class="reader"></div>
+      <div id="tCorrection" class="correction" hidden></div>
+      <div id="tStats" class="tstats"></div>
+      <div id="tListening" class="listening" style="text-align:center"></div>
+
+      <div class="controls">
+        <button class="pill" id="tModelBtn">🔊 Ascolta il testo</button>
+        <button class="pill mic" id="tMicBtn">🎤 Inizia a leggere</button>
+        <button class="pill" id="tResetBtn">🔁 Ricomincia</button>
+      </div>
+      <div class="hint" style="text-align:center;margin-top:14px">Serve il microfono: apri il file in <b>Chrome</b> o <b>Safari</b> e consenti l'accesso.</div>
+    </div>
+
+    <div id="tEnd" class="card done-card" hidden>
+      <div class="emoji" id="tEndEmoji">🎉</div>
+      <h2 id="tEndTitle">Lettura finita!</h2>
+      <p id="tEndStats"></p>
+      <div class="review" id="tReview"></div>
+      <div id="tEndPauses" class="tstats" style="margin-top:2px"></div>
+      <div class="review" id="tPauseReview"></div>
+      <div class="controls">
+        <button class="pill next" id="tAgainBtn">🔁 Rileggi</button>
+        <button class="pill" id="tNewBtn">🔄 Altro testo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB VERBI ============ -->
+  <section id="tab-verbi" hidden>
+    <div class="vnav">
+      <button class="vtab on" data-v="studio">📖 Studio</button>
+      <button class="vtab" data-v="esercizio">✏️ Esercizio</button>
+    </div>
+
+    <!-- STUDIO -->
+    <div id="v-studio" class="card">
+      <h1>🔤 Verbi — Studio</h1>
+      <p class="sub">Scegli o scrivi un verbo: vedi tutte le coniugazioni. Tempi semplici a sinistra, composti a destra.</p>
+      <div class="vpick">
+        <select id="vSelect"></select>
+        <input id="vInput" type="text" placeholder="…oppure scrivi un verbo (es. cantare)" autocomplete="off">
+        <button class="pill next" id="vGo">Coniuga</button>
+      </div>
+      <div id="vWarn" class="vwarn" hidden></div>
+      <div class="mtabs" id="vMoods"></div>
+      <div id="vTable"></div>
+    </div>
+
+    <!-- ESERCIZIO -->
+    <div id="v-eser" class="card" hidden>
+      <h1>🔤 Verbi — Esercizio</h1>
+      <p class="sub">Scegli verbo, modo e tempi, poi allenati a scelta multipla o completando le 6 persone.</p>
+      <div class="vpick">
+        <select id="eSelect"></select>
+        <input id="eInput" type="text" placeholder="…o scrivi un verbo" autocomplete="off">
+      </div>
+      <div class="label">Modo</div>
+      <div class="seg" id="eModo"></div>
+      <div class="label">Tempi (scegli uno o più)</div>
+      <div class="echecks" id="eTenses"></div>
+      <div class="label">Tipo di esercizio</div>
+      <div class="seg" id="eMode">
+        <button data-m="mc" class="on">Scelta multipla</button>
+        <button data-m="fill">Completa le 6 persone</button>
+      </div>
+      <button class="start" id="eStart">Inizia esercizio ▶</button>
+
+      <div id="eQuiz" hidden>
+        <div class="equestion" id="ePrompt"></div>
+        <div id="eBody"></div>
+        <div class="efeedback" id="eFeedback"></div>
+        <div class="controls">
+          <button class="pill" id="eCheck" hidden>Controlla</button>
+          <button class="pill next" id="eNext">Prossima ▶</button>
+          <button class="pill" id="eStop">Fine</button>
+        </div>
+        <div class="tstats" id="eScore"></div>
+      </div>
+
+      <div id="eEnd" class="done-card" hidden style="padding:16px 0 0">
+        <div class="emoji">🎯</div>
+        <h2 id="eEndTitle">Esercizio finito!</h2>
+        <p id="eEndStats"></p>
+        <div class="controls"><button class="pill next" id="eAgain">Ancora ▶</button></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======================= MODULO SILLABE ======================= -->
+<script>
+(function(){
+  "use strict";
+  var VOWELS = ["a","e","i","o","u"];
+  var CONS = [
+    {k:"L",facile:true},{k:"M",facile:true},{k:"N",facile:true},
+    {k:"R",facile:true},{k:"S",facile:true},{k:"T",facile:true},
+    {k:"P",facile:true},{k:"B",facile:true},{k:"D",facile:true},
+    {k:"F",facile:true},{k:"V",facile:true},
+    {k:"C",facile:false,note:"ce/ci dolci"},
+    {k:"G",facile:false,note:"ge/gi dolci"},
+    {k:"Z",facile:false}
+  ];
+  var PAROLE = [
+    {w:"mela",c:["M","L"]},{w:"melo",c:["M","L"]},{w:"mola",c:["M","L"]},
+    {w:"lama",c:["L","M"]},{w:"lima",c:["L","M"]},{w:"mula",c:["M","L"]},
+    {w:"mano",c:["M","N"]},{w:"luna",c:["L","N"]},{w:"lana",c:["L","N"]},
+    {w:"rana",c:["R","N"]},{w:"tana",c:["T","N"]},{w:"pane",c:["P","N"]},
+    {w:"cane",c:["C","N"]},{w:"vino",c:["V","N"]},{w:"nave",c:["N","V"]},
+    {w:"nido",c:["N","D"]},{w:"naso",c:["N","S"]},{w:"nano",c:["N"]},
+    {w:"mare",c:["M","R"]},{w:"muro",c:["M","R"]},{w:"moro",c:["M","R"]},
+    {w:"remo",c:["R","M"]},{w:"ramo",c:["R","M"]},{w:"rima",c:["R","M"]},
+    {w:"pera",c:["P","R"]},{w:"faro",c:["F","R"]},{w:"toro",c:["T","R"]},
+    {w:"tiro",c:["T","R"]},{w:"caro",c:["C","R"]},{w:"coro",c:["C","R"]},
+    {w:"rosa",c:["R","S"]},{w:"riso",c:["R","S"]},{w:"vaso",c:["V","S"]},
+    {w:"mese",c:["M","S"]},{w:"peso",c:["P","S"]},{w:"base",c:["B","S"]},
+    {w:"sale",c:["S","L"]},{w:"sole",c:["S","L"]},{w:"seta",c:["S","T"]},
+    {w:"sete",c:["S","T"]},{w:"pala",c:["P","L"]},{w:"pila",c:["P","L"]},
+    {w:"pelo",c:["P","L"]},{w:"polo",c:["P","L"]},{w:"lupo",c:["L","P"]},
+    {w:"tela",c:["T","L"]},{w:"telo",c:["T","L"]},{w:"filo",c:["F","L"]},
+    {w:"velo",c:["V","L"]},{w:"vela",c:["V","L"]},{w:"volo",c:["V","L"]},
+    {w:"gola",c:["G","L"]},{w:"lago",c:["L","G"]},{w:"riga",c:["R","G"]},
+    {w:"ruga",c:["R","G"]},{w:"rete",c:["R","T"]},{w:"vita",c:["V","T"]},
+    {w:"moto",c:["M","T"]},{w:"moda",c:["M","D"]},{w:"dama",c:["D","M"]},
+    {w:"dita",c:["D","T"]},{w:"topo",c:["T","P"]},{w:"tipo",c:["T","P"]},
+    {w:"tuba",c:["T","B"]},{w:"tema",c:["T","M"]},{w:"fumo",c:["F","M"]},
+    {w:"fama",c:["F","M"]},{w:"bere",c:["B","R"]},{w:"papa",c:["P"]},
+    {w:"pepe",c:["P"]},{w:"dado",c:["D"]}
+  ];
+
+  var state={selected:{},syllCount:10,voiceMode:"ptt",gameType:"read",learnMode:"split",paused:false,speaking:false,phase:"sillabe",queue:[],index:0,answered:false};
+  var listenTimer=null;
+  var $=function(id){return document.getElementById(id);};
+  var consGrid=$("consGrid"),setupEl=$("setup"),playEl=$("play"),endEl=$("end");
+  var stage=$("stage"),display=$("display"),feedback=$("feedback"),listening=$("listening");
+  var phaseLabel=$("phaseLabel"),progress=$("progress");
+  var listenBtn=$("listenBtn"),micBtn=$("micBtn"),nextBtn=$("nextBtn");
+
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var recognition=null,recognizing=false,voiceSupported=!!SR;
+
+  var allVoices=[];
+  function loadVoices(){ if(!("speechSynthesis" in window))return; allVoices=window.speechSynthesis.getVoices()||[]; }
+  function italianVoice(){
+    if(!allVoices.length)loadVoices();
+    var it=allVoices.filter(function(v){return /^it([-_]|$)/i.test(v.lang);});
+    if(!it.length) it=allVoices.filter(function(v){return /ital/i.test(v.name);});
+    if(!it.length) return null;
+    var pref=/(alice|luca|federica|paola|elsa|google italiano|italiano)/i;
+    it.sort(function(a,b){ function sc(v){return (v.localService?2:0)+(pref.test(v.name)?3:0)+(/it-?it/i.test(v.lang)?1:0);} return sc(b)-sc(a); });
+    return it[0];
+  }
+  if("speechSynthesis" in window){ loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; }
+
+  CONS.forEach(function(c){
+    var b=document.createElement("button");
+    b.className="cbtn"+(c.facile?" on":""); b.dataset.k=c.k;
+    b.innerHTML=c.k+(c.note?"<small>"+c.note+"</small>":"");
+    if(c.facile)state.selected[c.k]=true;
+    b.addEventListener("click",function(){
+      if(state.selected[c.k]){delete state.selected[c.k];b.classList.remove("on");}
+      else{state.selected[c.k]=true;b.classList.add("on");}
+      refreshStart();
+    });
+    consGrid.appendChild(b);
+  });
+  document.querySelectorAll("#tab-sillabe .chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      var q=chip.dataset.q; state.selected={};
+      document.querySelectorAll(".cbtn").forEach(function(b){
+        var c=CONS.filter(function(x){return x.k===b.dataset.k;})[0];
+        var on=q==="tutte"||(q==="facili"&&c.facile);
+        b.classList.toggle("on",on); if(on)state.selected[b.dataset.k]=true;
+      });
+      refreshStart();
+    });
+  });
+  $("segCount").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("segCount").querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on"); state.syllCount=parseInt(b.dataset.n,10);
+    });
+  });
+  var segVoice=$("segVoice");
+  if(!voiceSupported){ state.voiceMode="off"; $("voiceHint").innerHTML="Questo browser non supporta il riconoscimento vocale: usa <b>Chrome</b>. Senza voce, il bambino legge e tu premi Avanti."; segVoice.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.vm==="off");}); }
+  segVoice.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(!voiceSupported&&b.dataset.vm!=="off")return;
+      segVoice.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on"); state.voiceMode=b.dataset.vm;
+    });
+  });
+
+  function refreshStart(){ $("startBtn").disabled=Object.keys(state.selected).length===0; }
+  $("startBtn").addEventListener("click",function(){ if(state.gameType==="listen")startListenGame(); else if(state.gameType==="learn")startLearn(); else if(state.gameType==="words")startWords(); else startGame(); });
+  $("backBtn").addEventListener("click",toSetup);
+  $("changeBtn").addEventListener("click",toSetup);
+  $("againBtn").addEventListener("click",startGame);
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function selKeys(){return Object.keys(state.selected);}
+  function buildSyllables(){
+    var out=[]; selKeys().forEach(function(k){VOWELS.forEach(function(v){out.push(k.toLowerCase()+v);});});
+    var sh,res=[];
+    while(res.length<state.syllCount){ sh=shuffle(out);
+      for(var i=0;i<sh.length&&res.length<state.syllCount;i++){ if(res.length===0||res[res.length-1]!==sh[i])res.push(sh[i]); } }
+    return res.slice(0,state.syllCount);
+  }
+  function buildWords(){
+    var sel=state.selected;
+    var reali=PAROLE.filter(function(p){return p.c.every(function(c){return sel[c];});}).map(function(p){return p.w;});
+    reali=shuffle(reali);
+    var target=8,res=reali.slice(0,target);
+    if(res.length===0){
+      var syl=[]; selKeys().forEach(function(k){VOWELS.forEach(function(v){syl.push(k.toLowerCase()+v);});});
+      var guard=0;
+      while(res.length<6&&guard<200){ guard++; var w=syl[Math.floor(Math.random()*syl.length)]+syl[Math.floor(Math.random()*syl.length)]; if(res.indexOf(w)===-1)res.push(w); }
+    }
+    return res;
+  }
+
+  function startGame(){
+    setupEl.style.display="none"; endEl.style.display="none"; playEl.style.display="block";
+    state.phase="sillabe"; state.queue=buildSyllables(); state.index=0; state.paused=false;
+    micBtn.style.display=state.voiceMode!=="off"?"inline-flex":"none"; if(state.voiceMode!=="off")primeMic(); renderItem();
+  }
+  function toSetup(){ stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="none"; setupEl.style.display="block"; }
+
+  function splitSyllables(word){var parts=[];for(var i=0;i<word.length;i+=2){parts.push(word.slice(i,i+2));}return parts;}
+  function colorize(chunk){var html="";for(var i=0;i<chunk.length;i++){var ch=chunk[i];var cls=VOWELS.indexOf(ch.toLowerCase())>=0?"v":"c";html+='<span class="'+cls+'">'+ch+'</span>';}return html;}
+  function updateMicLabel(){
+    if(state.voiceMode==="off")return;
+    if(state.voiceMode==="ptt"){ micBtn.textContent="🎤 Parla"; micBtn.classList.remove("rec"); return; }
+    if(state.paused){micBtn.textContent="🎤 Riprendi";micBtn.classList.remove("rec");}else{micBtn.textContent="⏸ Pausa";}
+  }
+
+  function renderItem(){
+    state.answered=false; stage.className="stage";
+    feedback.textContent="";feedback.className="feedback"; listening.textContent="";
+    var isWord=state.phase==="parole", item=state.queue[state.index];
+    phaseLabel.textContent=isWord?"Parole":"Sillabe";
+    display.className="big"+(isWord?" word":"");
+    if(isWord){var parts=splitSyllables(item),html="";parts.forEach(function(p){html+='<span class="syl">'+colorize(p)+'</span>';});display.innerHTML=html;}
+    else{display.innerHTML='<span class="syl">'+colorize(item)+'</span>';}
+    progress.innerHTML="";
+    for(var i=0;i<state.queue.length;i++){var d=document.createElement("div");d.className="dot"+(i<state.index?" done":"");progress.appendChild(d);}
+    nextBtn.textContent=(state.index===state.queue.length-1)?(isWord?"Finisci 🎉":"Alle parole ▶"):"Avanti ▶";
+    updateMicLabel();
+    if(state.voiceMode==="ptt")listening.textContent="Premi la barra spaziatrice e leggi";
+    maybeListen();
+  }
+  function next(){
+    stopRecognition(); clearTimeout(listenTimer);
+    if(state.index<state.queue.length-1){state.index++;renderItem();}
+    else if(state.phase==="sillabe"){state.phase="parole";state.queue=buildWords();state.index=0;renderItem();}
+    else{finish();}
+  }
+  function finish(){ stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="block"; }
+  nextBtn.addEventListener("click",next);
+
+  function speak(text,rate,times){
+    if(!("speechSynthesis" in window))return;
+    times=times||1;
+    var doSpeak=function(){
+      try{ window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(text),vo=italianVoice();
+        u.lang="it-IT";u.rate=rate||0.85;u.pitch=1; if(vo)u.voice=vo;
+        state.speaking=true; stopRecognition();
+        u.onend=function(){ state.speaking=false; if(times>1){ setTimeout(function(){ speak(text,rate,times-1); },380); } else { maybeListen(); } };
+        u.onerror=function(){state.speaking=false;maybeListen();};
+        window.speechSynthesis.speak(u);
+      }catch(e){state.speaking=false;}
+    };
+    if(!allVoices.length){var t=0,iv=setInterval(function(){loadVoices();t++;if(allVoices.length||t>12){clearInterval(iv);doSpeak();}},100);}else doSpeak();
+  }
+  listenBtn.addEventListener("click",function(){speak(state.queue[state.index]);});
+
+  function norm(s){return (s||"").toLowerCase().replace(/[àáâä]/g,"a").replace(/[èéêë]/g,"e").replace(/[ìíîï]/g,"i").replace(/[òóôö]/g,"o").replace(/[ùúûü]/g,"u").replace(/[^a-z]/g,"");}
+  function tokensOf(str){return (str||"").split(/[\s'’.,!?;:]+/).map(norm).filter(Boolean);}
+  function isMatch(target,alternatives){
+    var t=norm(target); if(!t)return false;
+    for(var i=0;i<alternatives.length;i++){
+      var alt=alternatives[i];
+      if(norm(alt)===t)return true;
+      var toks=tokensOf(alt);
+      for(var j=0;j<toks.length;j++){ if(toks[j]===t)return true; }
+    }
+    return false;
+  }
+
+  // confronto tollerante: controlla TUTTE le alternative del motore;
+  // per le sillabe accetta anche se il suono riconosciuto inizia con la sillaba.
+  function matchCands(target,cands){
+    var t=norm(target); if(!t)return false;
+    var isSyll=(state.phase!=="parole");
+    for(var i=0;i<cands.length;i++){
+      var c=cands[i]; if(!c)continue;
+      if(c===t)return true;
+      if(isSyll && t.length>=2 && c.indexOf(t)===0)return true;
+    }
+    return false;
+  }
+  function collectCands(ev){
+    var cands=[],heard="";
+    for(var i=0;i<ev.results.length;i++){
+      var res=ev.results[i];
+      for(var j=0;j<res.length;j++){
+        var tx=res[j].transcript; if(j===0&&tx)heard=tx;
+        var whole=norm(tx); if(whole)cands.push(whole);
+        tokensOf(tx).forEach(function(x){cands.push(x);});
+      }
+    }
+    return {cands:cands,heard:heard};
+  }
+  var micPrimed=false,micStream=null,micAC=null,micAnalyser=null,micBuf=null,spoke=false,monInt=null,loudMs=0;
+  function primeMic(){
+    if(micPrimed||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;
+    try{
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+        micPrimed=true; micStream=stream;
+        try{ var AC=window.AudioContext||window.webkitAudioContext; if(AC){ micAC=new AC(); var src=micAC.createMediaStreamSource(stream); micAnalyser=micAC.createAnalyser(); micAnalyser.fftSize=1024; src.connect(micAnalyser); micBuf=new Uint8Array(micAnalyser.fftSize); } }catch(e){}
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function startMonitor(){
+    spoke=false; loudMs=0; clearInterval(monInt);
+    if(!micAnalyser)return;
+    monInt=setInterval(function(){
+      if(!micAnalyser)return;
+      micAnalyser.getByteTimeDomainData(micBuf);
+      var sum=0; for(var i=0;i<micBuf.length;i++){var d=(micBuf[i]-128)/128;sum+=d*d;}
+      if(Math.sqrt(sum/micBuf.length)>0.04){ loudMs+=60; if(loudMs>=180)spoke=true; }
+    },60);
+  }
+  function stopMonitor(){ clearInterval(monInt); monInt=null; }
+  function maybeListen(){
+    clearTimeout(listenTimer);
+    if(state.voiceMode==="free"&&!state.paused&&!state.answered&&!state.speaking&&playEl.style.display==="block"&&!recognizing){
+      listenTimer=setTimeout(function(){beginRecognition(true);},150);
+    }
+  }
+  function beginRecognition(auto){
+    if(!voiceSupported||recognizing||state.answered)return;
+    if(auto&&(state.voiceMode!=="free"||state.paused))return;
+    if(state.speaking){ try{window.speechSynthesis.cancel();}catch(e){} state.speaking=false; }
+    recognition=new SR(); recognition.lang="it-IT"; recognition.interimResults=true; recognition.maxAlternatives=10;
+    recognizing=true; micBtn.classList.add("rec"); listening.textContent="🎧 Ti ascolto…";
+    feedback.textContent=""; feedback.className="feedback"; if(stage.className==="stage retry")stage.className="stage";
+    startMonitor();
+    recognition.onresult=function(ev){
+      var r=collectCands(ev), target=state.queue[state.index];
+      if(matchCands(target,r.cands)){ handleOk(); }
+      else { var last=ev.results[ev.results.length-1]; if(last&&last.isFinal&&r.heard)listening.textContent="Ho sentito: «"+r.heard+"»"; }
+    };
+    recognition.onerror=function(ev){
+      recognizing=false; micBtn.classList.remove("rec");
+      if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){ stopMonitor(); listening.textContent=""; feedback.textContent="Microfono non consentito: clicca il lucchetto 🔒 nella barra e consenti il microfono"; feedback.className="feedback retry"; }
+      else if(ev.error==="network"){ stopMonitor(); listening.textContent=""; feedback.textContent="Il riconoscimento ha bisogno di internet"; feedback.className="feedback retry"; }
+    };
+    recognition.onend=function(){
+      recognizing=false; if(!state.paused)micBtn.classList.remove("rec");
+      if(listening.textContent==="🎧 Ti ascolto…")listening.textContent="";
+      stopMonitor();
+      if(state.answered)return;
+      if(auto){ maybeListen(); return; }
+      if(spoke){ feedback.textContent="Riprova 🙂"; feedback.className="feedback retry"; stage.className="stage retry"; }
+      else { feedback.textContent="Non ho sentito 👂"; feedback.className="feedback retry"; stage.className="stage retry"; listening.textContent="Premi la barra e rileggi più forte"; }
+    };
+    try{recognition.start();}catch(e){recognizing=false;micBtn.classList.remove("rec");stopMonitor();if(auto)maybeListen();}
+  }
+  function retryHint(){
+    if(state.answered)return;
+    if(!feedback.textContent){ feedback.textContent="Riprova 🙂"; feedback.className="feedback retry"; stage.className="stage retry"; }
+    if(state.voiceMode==="ptt")listening.textContent="Premi la barra e rileggi";
+  }
+  function handleOk(){
+    if(state.answered)return; state.answered=true;
+    stopRecognition(); listening.textContent="";
+    feedback.textContent="Bravo! ✅"; feedback.className="feedback ok"; stage.className="stage ok";
+    setTimeout(next,700);
+  }
+  function stopRecognition(){ if(recognition&&recognizing){try{recognition.abort();}catch(e){}} recognizing=false; stopMonitor(); if(!state.paused)micBtn.classList.remove("rec"); }
+  function micAction(){
+    if(state.voiceMode==="off")return;
+    if(state.voiceMode==="ptt"){ if(!recognizing&&!state.answered)beginRecognition(false); return; }
+    state.paused=!state.paused;
+    if(state.paused){stopRecognition();clearTimeout(listenTimer);listening.textContent="⏸ In pausa";}
+    else{listening.textContent="";maybeListen();}
+    updateMicLabel();
+  }
+  micBtn.addEventListener("click",micAction);
+
+  document.addEventListener("keydown",function(e){
+    var sec=document.getElementById("tab-sillabe");
+    if(!sec||sec.hidden)return;
+    if(playInv&&playInv.style.display==="block"){
+      if(e.code==="Space"){ e.preventDefault(); speak(inv.cons+VOWELS[inv.vi],0.5,2); }
+      return;
+    }
+    if(playLearn&&playLearn.style.display==="block"){
+      if(e.code==="Space"){ e.preventDefault(); runLearn(); }
+      else if(e.code==="Enter"){ e.preventDefault(); nextLearn(); }
+      return;
+    }
+    if(playWords&&playWords.style.display==="block"){
+      if(e.code==="Space"||e.code==="Enter"){ e.preventDefault(); nextWord(); }
+      return;
+    }
+    if(playEl.style.display!=="block")return;
+    if(e.code==="Space"){
+      e.preventDefault();
+      if(state.voiceMode==="ptt"&&!state.answered){ if(!recognizing)beginRecognition(false); }
+      else next();
+    } else if(e.code==="Enter"){ e.preventDefault(); next(); }
+  });
+
+  // ---- selettore tipo di gioco ----
+  var segGame=$("segGame"), learnModeWrap=$("learnModeWrap");
+  segGame.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      segGame.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on"); state.gameType=b.dataset.g;
+      learnModeWrap.style.display=(state.gameType==="learn")?"block":"none";
+    });
+  });
+  $("segLearnMode").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("segLearnMode").querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on"); state.learnMode=b.dataset.lm;
+    });
+  });
+
+  // ---- gioco inverso: ascolta e scegli ----
+  var playInv=$("playInv"),endI=$("endI"),invOpts=$("invOpts"),stageI=$("stageI"),feedbackI=$("feedbackI"),progressI=$("progressI"),nextBtnI=$("nextBtnI");
+  var inv={cons:"",vi:0,round:0,total:10,score:0,answered:false};
+
+  function startListenGame(){
+    setupEl.style.display="none"; endEl.style.display="none"; endI.style.display="none";
+    playEl.style.display="none"; playInv.style.display="block";
+    inv={cons:"",vi:0,round:0,total:state.syllCount,score:0,answered:false};
+    nextInvRound();
+  }
+  function nextInvRound(){
+    if(inv.round>=inv.total){ finishInv(); return; }
+    inv.answered=false; stageI.className="stage"; feedbackI.textContent=""; feedbackI.className="feedback";
+    var ks=selKeys(); inv.cons=ks[Math.floor(Math.random()*ks.length)].toLowerCase();
+    inv.vi=Math.floor(Math.random()*5);
+    renderInvOptions();
+    progressI.innerHTML="";
+    for(var i=0;i<inv.total;i++){var d=document.createElement("div");d.className="dot"+(i<inv.round?" done":"");progressI.appendChild(d);}
+    nextBtnI.textContent=(inv.round===inv.total-1)?"Finisci 🎉":"Avanti ▶";
+    setTimeout(function(){ speak(inv.cons+VOWELS[inv.vi],0.5,2); },350);
+  }
+  function renderInvOptions(){
+    invOpts.innerHTML="";
+    VOWELS.forEach(function(v,idx){
+      var b=document.createElement("button"); b.className="invopt";
+      b.innerHTML=colorize(inv.cons+v); b.dataset.idx=idx;
+      b.addEventListener("click",function(){ checkInv(idx,b); });
+      invOpts.appendChild(b);
+    });
+  }
+  function checkInv(idx,btn){
+    if(inv.answered)return; inv.answered=true;
+    var opts=invOpts.querySelectorAll(".invopt");
+    opts[inv.vi].classList.add("ok");
+    if(idx===inv.vi){ inv.score++; feedbackI.textContent="Bravo! ✅"; feedbackI.className="feedback ok"; stageI.className="stage ok"; }
+    else{ btn.classList.add("no"); feedbackI.textContent="Ascolta bene 🙂"; feedbackI.className="feedback retry"; stageI.className="stage retry"; }
+    opts.forEach(function(o){o.style.pointerEvents="none";});
+    setTimeout(function(){ inv.round++; nextInvRound(); }, idx===inv.vi?850:1600);
+  }
+  function finishInv(){
+    window.speechSynthesis&&window.speechSynthesis.cancel();
+    playInv.style.display="none"; endI.style.display="block";
+    $("endIStats").textContent="Hai indovinato "+inv.score+" sillabe su "+inv.total+".";
+  }
+  function toSetupInv(){ window.speechSynthesis&&window.speechSynthesis.cancel(); playInv.style.display="none"; endI.style.display="none"; setupEl.style.display="block"; }
+  $("backBtnI").addEventListener("click",toSetupInv);
+  $("changeBtnI").addEventListener("click",toSetupInv);
+  $("againBtnI").addEventListener("click",startListenGame);
+  $("replayBtn").addEventListener("click",function(){ speak(inv.cons+VOWELS[inv.vi],0.5,2); });
+  nextBtnI.addEventListener("click",function(){ inv.round++; nextInvRound(); });
+
+  // ---- modalità Imparo: consonante, vocale, insieme ----
+  var playLearn=$("playLearn"),endL=$("endL"),displayL=$("displayL"),feedbackL=$("feedbackL"),progressL=$("progressL"),nextBtnL=$("nextBtnL");
+  var learn={queue:[],idx:0};
+  function startLearn(){
+    setupEl.style.display="none"; endEl.style.display="none"; endI.style.display="none"; endL.style.display="none";
+    playEl.style.display="none"; playInv.style.display="none"; playLearn.style.display="block";
+    learn={queue:buildSyllables(),idx:0};
+    renderLearn();
+  }
+  function curLearn(){ return learn.queue[learn.idx]; }
+  function renderLearn(){
+    var syl=curLearn(), C=syl.charAt(0), V=syl.charAt(1);
+    displayL.innerHTML='<span class="syl"><span class="part c" id="lpc">'+C+'</span><span class="part v" id="lpv">'+V+'</span></span>';
+    feedbackL.textContent=""; feedbackL.className="feedback";
+    progressL.innerHTML="";
+    for(var i=0;i<learn.queue.length;i++){var d=document.createElement("div");d.className="dot"+(i<learn.idx?" done":"");progressL.appendChild(d);}
+    nextBtnL.textContent=(learn.idx===learn.queue.length-1)?"Finisci 🎉":"Avanti ▶";
+    setTimeout(runLearn,300);
+  }
+  function hl(which){
+    var c=document.getElementById("lpc"),v=document.getElementById("lpv"); if(!c||!v)return;
+    c.classList.toggle("hi",which==="c"||which==="both");
+    v.classList.toggle("hi",which==="v"||which==="both");
+  }
+  function sayChain(steps,i){
+    if(i>=steps.length){ hl("both"); return; }
+    var s=steps[i]; if(s.before)s.before();
+    try{
+      var u=new SpeechSynthesisUtterance(s.text),vo=italianVoice();
+      u.lang="it-IT"; u.rate=s.rate||0.5; if(vo)u.voice=vo;
+      u.onend=function(){ setTimeout(function(){ sayChain(steps,i+1); }, s.gap||450); };
+      u.onerror=function(){ setTimeout(function(){ sayChain(steps,i+1); }, s.gap||450); };
+      window.speechSynthesis.speak(u);
+    }catch(e){ setTimeout(function(){ sayChain(steps,i+1); }, 450); }
+  }
+  function vowelTTS(v){ return v==="u"?"ù":v; }  // la "u" isolata suona male: uso la forma accentata
+  function runLearn(){
+    if(!("speechSynthesis" in window))return;
+    window.speechSynthesis.cancel();
+    var syl=curLearn(), C=syl.charAt(0), V=syl.charAt(1), steps;
+    if(state.learnMode==="whole"){
+      steps=[{text:syl, rate:0.5, before:function(){ hl("both"); feedbackL.textContent="Leggi la sillaba"; }}];
+    } else {
+      steps=[
+        {text:C, rate:0.45, before:function(){ hl("c"); feedbackL.textContent="Prima la consonante"; }},
+        {text:vowelTTS(V), rate:0.45, before:function(){ hl("v"); feedbackL.textContent="Poi la vocale"; }},
+        {text:syl, rate:0.55, before:function(){ hl("both"); feedbackL.textContent="Tutto insieme"; }}
+      ];
+    }
+    var start=function(){ sayChain(steps,0); };
+    if(!allVoices.length){var t=0,iv=setInterval(function(){loadVoices();t++;if(allVoices.length||t>12){clearInterval(iv);start();}},100);}else start();
+  }
+  function nextLearn(){
+    window.speechSynthesis&&window.speechSynthesis.cancel();
+    if(learn.idx<learn.queue.length-1){ learn.idx++; renderLearn(); }
+    else{ playLearn.style.display="none"; endL.style.display="block"; }
+  }
+  function toSetupLearn(){ window.speechSynthesis&&window.speechSynthesis.cancel(); playLearn.style.display="none"; endL.style.display="none"; setupEl.style.display="block"; }
+  nextBtnL.addEventListener("click",nextLearn);
+  $("repeatL").addEventListener("click",runLearn);
+  $("backBtnL").addEventListener("click",toSetupLearn);
+  $("changeBtnL").addEventListener("click",toSetupLearn);
+  $("againBtnL").addEventListener("click",startLearn);
+
+  // ---- modalità Parole: leggi parole di 2 sillabe ----
+  var playWords=$("playWords"),endW=$("endW"),displayW=$("displayW"),progressW=$("progressW"),nextBtnW=$("nextBtnW");
+  var words={queue:[],idx:0};
+  function wordsQueue(n){
+    var sel=state.selected;
+    var reali=PAROLE.filter(function(p){return p.c.every(function(c){return sel[c];});}).map(function(p){return p.w;});
+    reali=shuffle(reali);
+    var res=[];
+    if(reali.length){
+      while(res.length<n){ var sh=shuffle(reali); for(var i=0;i<sh.length&&res.length<n;i++){ if(res.length===0||res[res.length-1]!==sh[i])res.push(sh[i]); } }
+    } else {
+      var syl=[]; selKeys().forEach(function(k){VOWELS.forEach(function(v){syl.push(k.toLowerCase()+v);});});
+      var guard=0;
+      while(res.length<n&&guard<300){ guard++; var w=syl[Math.floor(Math.random()*syl.length)]+syl[Math.floor(Math.random()*syl.length)]; if(res[res.length-1]!==w)res.push(w); }
+    }
+    return res.slice(0,n);
+  }
+  function startWords(){
+    setupEl.style.display="none"; endEl.style.display="none"; endI.style.display="none"; endL.style.display="none"; endW.style.display="none";
+    playEl.style.display="none"; playInv.style.display="none"; playLearn.style.display="none"; playWords.style.display="block";
+    words={queue:wordsQueue(state.syllCount),idx:0};
+    renderWord();
+  }
+  function renderWord(){
+    var w=words.queue[words.idx], parts=splitSyllables(w), html="";
+    parts.forEach(function(p){html+='<span class="syl">'+colorize(p)+'</span>';});
+    displayW.innerHTML=html;
+    progressW.innerHTML="";
+    for(var i=0;i<words.queue.length;i++){var d=document.createElement("div");d.className="dot"+(i<words.idx?" done":"");progressW.appendChild(d);}
+    nextBtnW.textContent=(words.idx===words.queue.length-1)?"Finisci 🎉":"Avanti ▶";
+  }
+  function nextWord(){
+    if(words.idx<words.queue.length-1){ words.idx++; renderWord(); }
+    else{ playWords.style.display="none"; endW.style.display="block"; }
+  }
+  function toSetupWords(){ window.speechSynthesis&&window.speechSynthesis.cancel(); playWords.style.display="none"; endW.style.display="none"; setupEl.style.display="block"; }
+  nextBtnW.addEventListener("click",nextWord);
+  $("listenW").addEventListener("click",function(){ speak(words.queue[words.idx],0.85); });
+  $("backBtnW").addEventListener("click",toSetupWords);
+  $("changeBtnW").addEventListener("click",toSetupWords);
+  $("againBtnW").addEventListener("click",startWords);
+
+  window.__mods=window.__mods||{};
+  window.__mods.sillabe={stop:function(){state.paused=true;stopRecognition();clearTimeout(listenTimer);window.speechSynthesis&&window.speechSynthesis.cancel();}};
+
+  refreshStart();
+})();
+</script>
+
+<!-- ======================= MODULO TESTO ======================= -->
+<script>
+(function(){
+  "use strict";
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+  var TESTI={
+    facile:[
+      "Il gatto di Luca è nero. Ogni mattina salta sul letto e miagola forte. Luca apre gli occhi e gli dà un poco di latte. Poi il gatto corre in giardino a giocare.",
+      "Oggi è una bella giornata di sole. Marta prende la bicicletta rossa e va al parco. Lì incontra il suo amico Paolo. Insieme giocano a pallone fino a sera.",
+      "La nonna prepara una torta di mele. In cucina si sente un buon profumo. Io aiuto a mescolare lo zucchero e le uova. Quando la torta è pronta, la mangiamo tutti insieme.",
+      "Luca ha un piccolo cane marrone. Si chiama Biscotto e gli piace correre nel prato. Ogni pomeriggio Luca gli lancia la palla. Biscotto la prende al volo e torna felice.",
+      "La mamma mette i fiori sul tavolo. Sono gialli e profumano di primavera. Anna aiuta a versare un poco di acqua nel vaso. Poi mette la tovaglia pulita per la cena.",
+      "Oggi a scuola abbiamo dipinto il mare. Io ho usato tanto azzurro e un pesce rosso. La maestra ha appeso i disegni alla parete. La nostra classe sembra un grande acquario.",
+      "Il nonno ha un orto dietro casa. Coltiva pomodori, insalata e zucchine. Mi ha insegnato a dare acqua alle piante la sera. Quando le verdure sono mature, le raccogliamo insieme.",
+      "Sofia va al mare con la famiglia. Costruisce un castello di sabbia con secchiello e paletta. Le onde arrivano piano e bagnano i suoi piedi. Alla sera raccoglie tante piccole conchiglie bianche."
+    ],
+    medio:[
+      "Nel bosco vive una piccola volpe curiosa. Ogni giorno esplora sentieri nuovi tra gli alberi alti. Una mattina trova un ruscello con acqua limpida e si ferma a bere. A un tratto sente un rumore tra le foglie: è un riccio che cerca il suo cibo. I due diventano amici e tornano a casa insieme.",
+      "Giulia ama guardare le stelle. Ogni sera, prima di dormire, si affaccia alla finestra della sua cameretta. Conta i puntini luminosi nel cielo scuro e immagina mondi lontani. Il suo papà le ha regalato un piccolo telescopio per il compleanno. Ora può vedere la luna molto più grande e vicina.",
+      "Un piccolo pettirosso viveva vicino alla finestra di Sara. Ogni mattina cantava tra i rami del melo in giardino. Sara gli lasciava qualche briciola di pane sul davanzale. Con il passare dei giorni il pettirosso imparò a fidarsi di lei. Una mattina si posò perfino sulla sua mano aperta.",
+      "Marco e la sorella costruirono una capanna nel bosco vicino a casa. Usarono rami robusti, foglie larghe e una vecchia coperta. Dentro misero due cuscini e una piccola lanterna. Quando venne la sera, ascoltarono il canto dei grilli. Decisero che sarebbe diventato il loro posto segreto.",
+      "La balena nuotava lenta negli oceani profondi e azzurri. Era grande quanto tre autobus messi in fila. Ogni tanto saliva verso la superficie per respirare aria fresca. I marinai si fermavano a guardarla con gli occhi pieni di meraviglia. Poi lei scendeva di nuovo nel silenzio del mare."
+    ]
+  };
+
+  var $=function(id){return document.getElementById(id);};
+  var readerEl=$("reader"),corrEl=$("tCorrection"),statsEl=$("tStats"),listenEl=$("tListening");
+  var modelBtn=$("tModelBtn"),micBtn=$("tMicBtn"),resetBtn=$("tResetBtn");
+  var cardEl=$("tCard"),endEl=$("tEnd");
+  var segLiv=$("segLivello"),altroBtn=$("altroTesto");
+
+  var st={ livello:"facile", idx:0, refDisp:[], refNorm:[], spans:[],
+           reading:false, speaking:false, startTime:null,
+           baseFinal:[], sessionFinal:[], prevErr:{}, corrTimer:null,
+           frontier:0, pauseAfter:{}, pauseCheck:true,
+           stream:null, ac:null, analyser:null, buf:null, silStart:null };
+  var rec=null;
+
+  // ---- voci TTS ----
+  var allVoices=[];
+  function loadVoices(){ if(!("speechSynthesis" in window))return; allVoices=window.speechSynthesis.getVoices()||[]; }
+  function italianVoice(){
+    if(!allVoices.length)loadVoices();
+    var it=allVoices.filter(function(v){return /^it([-_]|$)/i.test(v.lang);});
+    if(!it.length) it=allVoices.filter(function(v){return /ital/i.test(v.name);});
+    if(!it.length) return null;
+    var pref=/(alice|luca|federica|paola|elsa|google italiano|italiano)/i;
+    it.sort(function(a,b){ function sc(v){return (v.localService?2:0)+(pref.test(v.name)?3:0)+(/it-?it/i.test(v.lang)?1:0);} return sc(b)-sc(a); });
+    return it[0];
+  }
+  if("speechSynthesis" in window){ loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; }
+
+  function norm(s){return (s||"").toLowerCase().replace(/[àáâä]/g,"a").replace(/[èéêë]/g,"e").replace(/[ìíîï]/g,"i").replace(/[òóôö]/g,"o").replace(/[ùúûü]/g,"u").replace(/[^a-z]/g,"");}
+  function tokWords(str){return (str||"").toLowerCase().split(/\s+/).map(norm).filter(Boolean);}
+
+  function loadText(){
+    var arr=TESTI[st.livello]; var t=arr[st.idx%arr.length];
+    st.refDisp=t.split(/\s+/);
+    st.refNorm=st.refDisp.map(norm);
+    renderText(); resetTracking();
+  }
+  function renderText(){
+    readerEl.innerHTML=""; st.spans=[];
+    st.refDisp.forEach(function(w,i){
+      var sp=document.createElement("span");
+      sp.className="w"; sp.textContent=w; sp.dataset.i=i;
+      readerEl.appendChild(sp);
+      readerEl.appendChild(document.createTextNode(" "));
+      st.spans.push(sp);
+    });
+  }
+  function resetTracking(){
+    st.reading=false; st.baseFinal=[]; st.sessionFinal=[]; st.prevErr={}; st.startTime=null;
+    st.frontier=0; st.pauseAfter={}; stopAudio();
+    corrEl.hidden=true; listenEl.textContent="";
+    st.spans.forEach(function(sp){sp.className="w";});
+    if(st.spans[0])st.spans[0].classList.add("cur");
+    stopRec();
+    updateStats(0,0);
+    micBtn.textContent="🎤 Inizia a leggere"; micBtn.classList.remove("rec");
+    endEl.hidden=true; cardEl.hidden=false;
+  }
+  function updateStats(letti,errori){
+    statsEl.textContent="Parole corrette: "+letti+"/"+st.refNorm.length+"   ·   Errori: "+errori;
+  }
+
+  // ---- allineamento (Needleman–Wunsch) ----
+  function align(R,S){
+    var n=R.length,m=S.length,MATCH=2,MIS=-1,GAP=-1,i,j;
+    var dp=[],bt=[];
+    for(i=0;i<=n;i++){dp[i]=[];bt[i]=[];for(j=0;j<=m;j++){dp[i][j]=0;bt[i][j]=0;}}
+    for(i=0;i<=n;i++){dp[i][0]=i*GAP;bt[i][0]=1;}
+    for(j=0;j<=m;j++){dp[0][j]=j*GAP;bt[0][j]=2;}
+    bt[0][0]=0;
+    for(i=1;i<=n;i++)for(j=1;j<=m;j++){
+      var sc=(R[i-1]===S[j-1])?MATCH:MIS;
+      var diag=dp[i-1][j-1]+sc, up=dp[i-1][j]+GAP, left=dp[i][j-1]+GAP;
+      var best=diag,dir=3;
+      if(up>best){best=up;dir=1;}
+      if(left>best){best=left;dir=2;}
+      dp[i][j]=best;bt[i][j]=dir;
+    }
+    var status=new Array(n); for(i=0;i<n;i++)status[i]="pending";
+    var pairs={}; i=n;j=m;
+    while(i>0||j>0){
+      var dir=bt[i][j];
+      if(dir===3){ status[i-1]=(R[i-1]===S[j-1])?"ok":"err"; if(status[i-1]==="err")pairs[i-1]=S[j-1]; i--;j--; }
+      else if(dir===1){ status[i-1]="gap"; i--; }
+      else { j--; }
+    }
+    var lastAligned=-1;
+    for(var k=0;k<n;k++)if(status[k]==="ok"||status[k]==="err")lastAligned=k;
+    for(k=0;k<n;k++){ if(status[k]==="gap")status[k]=(k<lastAligned)?"skip":"pending"; }
+    return {status:status,pairs:pairs};
+  }
+
+  function paint(status){
+    var cur=-1;
+    for(var i=0;i<st.spans.length;i++){
+      var sp=st.spans[i],s=status[i];
+      sp.className="w"+(s==="ok"?" ok":s==="err"?" err":s==="skip"?" skip":"");
+      if(cur<0&&(s==="pending"))cur=i;
+    }
+    if(cur>=0){ st.spans[cur].classList.add("cur"); try{st.spans[cur].scrollIntoView({block:"nearest"});}catch(e){} }
+    return cur;
+  }
+
+  function beep(){
+    try{ var ac=beep.ac||(beep.ac=new (window.AudioContext||window.webkitAudioContext)());
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type="sine";o.frequency.value=280;g.gain.value=0.07;
+      o.connect(g);g.connect(ac.destination);o.start();
+      setTimeout(function(){try{o.stop();}catch(e){}},130);
+    }catch(e){}
+  }
+  function stripPunct(w){return w.replace(/[^0-9A-Za-zàáâäèéêëìíîïòóôöùúûüçÀ-Ýa-z']/g,"");}
+  function showCorrection(idx,pairs){
+    var correct=stripPunct(st.refDisp[idx]);
+    var heard=pairs[idx];
+    corrEl.innerHTML='<div class="cw">'+correct+'</div>'+(heard?'<div class="heard">hai letto «'+heard+'»</div>':'<div class="heard">parola saltata</div>');
+    corrEl.hidden=false;
+    beep();
+    clearTimeout(st.corrTimer);
+    st.corrTimer=setTimeout(function(){corrEl.hidden=true;},2800);
+  }
+
+  // ---- controllo pause (analisi del silenzio dal microfono) ----
+  function punctAfter(i){ var w=st.refDisp[i]||""; if(/[.!?…]$/.test(w))return "strong"; if(/[,;:]$/.test(w))return "weak"; return null; }
+  function flashPause(){
+    listenEl.textContent="✋ Fermati al punto";
+    setTimeout(function(){ if(st.reading)listenEl.textContent="🎧 Ti ascolto… leggi pure"; },1500);
+  }
+  function checkMissedStops(oldF,newF){
+    for(var j=oldF;j<newF;j++){
+      if(punctAfter(j)==="strong"){
+        (function(idx){ setTimeout(function(){ if(st.reading && (st.pauseAfter[idx]||0)<320) flashPause(); },550); })(j);
+      }
+    }
+  }
+  function startAudio(){
+    st.pauseCheck=true;
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){ st.pauseCheck=false; return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      st.stream=stream;
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC){st.pauseCheck=false;return;}
+      st.ac=new AC();
+      var src=st.ac.createMediaStreamSource(stream);
+      var an=st.ac.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=0.3; src.connect(an);
+      st.analyser=an; st.buf=new Uint8Array(an.fftSize); st.silStart=null;
+      loopAudio();
+    }).catch(function(){ st.pauseCheck=false; });
+  }
+  function loopAudio(){
+    if(!st.reading||!st.analyser)return;
+    st.analyser.getByteTimeDomainData(st.buf);
+    var sum=0; for(var i=0;i<st.buf.length;i++){var d=(st.buf[i]-128)/128;sum+=d*d;}
+    var rms=Math.sqrt(sum/st.buf.length), now=performance.now();
+    if(rms<0.02){ if(st.silStart===null)st.silStart=now; }
+    else{
+      if(st.silStart!==null){
+        var dur=now-st.silStart;
+        if(dur>=160){ var f=st.frontier; if(f>=1){ var k=f-1; st.pauseAfter[k]=Math.max(st.pauseAfter[k]||0,dur); } }
+        st.silStart=null;
+      }
+    }
+    setTimeout(loopAudio,40);
+  }
+  function stopAudio(){
+    if(st.silStart!==null){ var dur=performance.now()-st.silStart; if(dur>=160){var f=st.frontier; if(f>=1)st.pauseAfter[f-1]=Math.max(st.pauseAfter[f-1]||0,dur);} st.silStart=null; }
+    if(st.stream){ st.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}}); st.stream=null; }
+    if(st.ac){ try{st.ac.close();}catch(e){} st.ac=null; }
+    st.analyser=null;
+  }
+
+  function processStable(finalNorm){
+    var r=align(st.refNorm,finalNorm);
+    var errSet={},count=0,ok=0,newest=-1;
+    for(var i=0;i<r.status.length;i++){
+      if(r.status[i]==="err"||r.status[i]==="skip"){ errSet[i]=true; count++; if(!st.prevErr[i])newest=i; }
+      if(r.status[i]==="ok")ok++;
+    }
+    if(newest>=0) showCorrection(newest,r.pairs);
+    st.prevErr=errSet;
+    updateStats(ok,count);
+    // fine lettura: niente più parole da leggere
+    var done=true; for(i=0;i<r.status.length;i++){ if(r.status[i]==="pending"){done=false;break;} }
+    if(done && finalNorm.length>0 && st.reading) finishReading(r);
+  }
+
+  function onResult(ev){
+    var fin=[],inte=[];
+    for(var k=0;k<ev.results.length;k++){
+      var res=ev.results[k], tx=res[0].transcript;
+      if(res.isFinal) fin=fin.concat(tokWords(tx)); else inte=inte.concat(tokWords(tx));
+    }
+    st.sessionFinal=fin;
+    var allFinal=st.baseFinal.concat(fin);
+    var allDisp=allFinal.concat(inte);
+    var cur=paint(align(st.refNorm,allDisp).status);   // colori live (immediati)
+    var oldF=st.frontier; st.frontier=(cur>=0?cur:st.refNorm.length);
+    if(st.frontier>oldF) checkMissedStops(oldF,st.frontier);
+    processStable(allFinal);                   // correzioni/conteggio (stabili)
+  }
+  function onErr(ev){
+    if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){
+      st.reading=false; micBtn.textContent="🎤 Inizia a leggere"; micBtn.classList.remove("rec");
+      listenEl.textContent="Microfono bloccato — consentilo nel browser e riprova";
+    }
+  }
+  function onEnd(){
+    st.baseFinal=st.baseFinal.concat(st.sessionFinal); st.sessionFinal=[];
+    if(st.reading){ try{ rec=newRec(); rec.start(); }catch(e){} }
+  }
+  function newRec(){
+    var r=new SR(); r.lang="it-IT"; r.continuous=true; r.interimResults=true; r.maxAlternatives=1;
+    r.onresult=onResult; r.onerror=onErr; r.onend=onEnd; return r;
+  }
+  function startRec(){
+    if(!SR){ listenEl.textContent="Questo browser non supporta il riconoscimento vocale. Usa Chrome."; return; }
+    try{ rec=newRec(); rec.start(); st.reading=true; st.startTime=Date.now(); startAudio(); micBtn.textContent="⏹ Fine"; micBtn.classList.add("rec"); listenEl.textContent="🎧 Ti ascolto… leggi pure"; }
+    catch(e){ listenEl.textContent=""; }
+  }
+  function stopRec(){ st.reading=false; stopAudio(); if(rec){try{rec.onend=null;rec.abort();}catch(e){}} micBtn.classList.remove("rec"); }
+
+  function finishReading(r){
+    stopRec(); micBtn.textContent="🎤 Inizia a leggere"; listenEl.textContent="";
+    if(!r) r=align(st.refNorm,st.baseFinal);
+    var total=st.refNorm.length, errs=0, pending=0, review=[];
+    for(var i=0;i<r.status.length;i++){
+      var s=r.status[i];
+      if(s==="pending") pending++;
+      if(s==="err"||s==="skip"){ errs++; review.push({correct:stripPunct(st.refDisp[i]), heard:(s==="err"?r.pairs[i]:null), skip:(s==="skip")}); }
+    }
+    var readCount=total-pending;
+    var correct=total-errs, acc=Math.round(correct/total*100);
+    var wpm=null;
+    if(st.startTime){ var mins=(Date.now()-st.startTime)/60000; if(mins>0.05 && readCount>0) wpm=Math.round(readCount/mins); }
+    $("tEndEmoji").textContent = acc>=90?"🌟":acc>=70?"👏":"💪";
+    $("tEndTitle").textContent = acc>=90?"Che bravo!":acc>=70?"Bravo!":"Ben fatto, continua così!";
+    $("tEndStats").textContent="Precisione "+acc+"%  ·  "+correct+" parole giuste su "+total
+      +(wpm?("  ·  "+wpm+" parole/min"):"")
+      +(errs?("  ·  "+errs+" da ripassare"):"");
+    var rv=$("tReview"); rv.innerHTML="";
+    review.slice(0,30).forEach(function(it){
+      var s=document.createElement("span"); s.className="rw";
+      if(it.skip){ s.innerHTML='<span class="corr-w">'+it.correct+'</span> <span class="tagw">saltata</span>'; }
+      else { s.innerHTML='<span class="heard-w">'+(it.heard||"—")+'</span><span>→</span><span class="corr-w">'+it.correct+'</span>'; }
+      rv.appendChild(s);
+    });
+    // riepilogo pause
+    var stops=[],pOk=0;
+    for(i=0;i<st.refNorm.length;i++){
+      var tp=punctAfter(i); if(!tp)continue;
+      var pa=st.pauseAfter[i]||0, need=(tp==="strong"?320:170), good=pa>=need;
+      if(good)pOk++;
+      stops.push({word:stripPunct(st.refDisp[i]),type:tp,good:good});
+    }
+    var pel=$("tEndPauses"), prv=$("tPauseReview"); prv.innerHTML="";
+    if(st.pauseCheck && stops.length){
+      pel.textContent="Pause rispettate: "+pOk+"/"+stops.length+"  (punto = stop, virgola = pausa breve)";
+      stops.filter(function(s){return !s.good;}).slice(0,20).forEach(function(s){
+        var c=document.createElement("span"); c.className="rw pause";
+        c.innerHTML='<span>'+s.word+'</span><span class="mk">'+(s.type==="strong"?"manca lo stop":"manca la pausa")+'</span>';
+        prv.appendChild(c);
+      });
+    } else if(!st.pauseCheck){
+      pel.textContent="(Controllo pause non disponibile: microfono non accessibile per l'analisi del silenzio.)";
+    } else { pel.textContent=""; }
+    cardEl.hidden=true; endEl.hidden=false;
+    try{endEl.scrollIntoView({block:"nearest"});}catch(e){}
+  }
+
+  // ---- ascolta il testo (modello) ----
+  function speakText(){
+    if(!("speechSynthesis" in window))return;
+    if(st.reading){ stopRec(); micBtn.textContent="🎤 Inizia a leggere"; }
+    var doit=function(){
+      try{ window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(st.refDisp.join(" ")),vo=italianVoice();
+        u.lang="it-IT";u.rate=0.9; if(vo)u.voice=vo;
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    };
+    if(!allVoices.length){var t=0,iv=setInterval(function(){loadVoices();t++;if(allVoices.length||t>12){clearInterval(iv);doit();}},100);}else doit();
+  }
+
+  // ---- eventi UI ----
+  micBtn.addEventListener("click",function(){ if(st.reading){ finishReading(align(st.refNorm,st.baseFinal.concat(st.sessionFinal))); } else { startRec(); } });
+  resetBtn.addEventListener("click",function(){ window.speechSynthesis&&window.speechSynthesis.cancel(); resetTracking(); });
+  modelBtn.addEventListener("click",speakText);
+  altroBtn.addEventListener("click",function(){ st.idx++; loadText(); });
+  $("tAgainBtn").addEventListener("click",function(){ resetTracking(); });
+  $("tNewBtn").addEventListener("click",function(){ st.idx++; loadText(); });
+  segLiv.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      segLiv.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on"); st.livello=b.dataset.l; st.idx=0; loadText();
+    });
+  });
+
+  window.__mods=window.__mods||{};
+  window.__mods.testo={stop:function(){ window.speechSynthesis&&window.speechSynthesis.cancel(); stopRec(); micBtn.textContent="🎤 Inizia a leggere"; listenEl.textContent=""; }};
+
+  loadText();
+})();
+</script>
+
+<!-- ======================= MODULO VERBI ======================= -->
+<script>
+(function(){
+  "use strict";
+
+  // ---------- motore di coniugazione ----------
+  var KEYS=["ind_pres","ind_impf","ind_pr","ind_fut","con_pres","con_impf","cond_pres","imp"];
+  var END={
+    are:{ind_pres:["o","i","a","iamo","ate","ano"],ind_impf:["avo","avi","ava","avamo","avate","avano"],ind_pr:["ai","asti","ò","ammo","aste","arono"],ind_fut:["erò","erai","erà","eremo","erete","eranno"],con_pres:["i","i","i","iamo","iate","ino"],con_impf:["assi","assi","asse","assimo","aste","assero"],cond_pres:["erei","eresti","erebbe","eremmo","ereste","erebbero"],imp:[null,"a","i","iamo","ate","ino"]},
+    ere:{ind_pres:["o","i","e","iamo","ete","ono"],ind_impf:["evo","evi","eva","evamo","evate","evano"],ind_pr:["ei","esti","é","emmo","este","erono"],ind_fut:["erò","erai","erà","eremo","erete","eranno"],con_pres:["a","a","a","iamo","iate","ano"],con_impf:["essi","essi","esse","essimo","este","essero"],cond_pres:["erei","eresti","erebbe","eremmo","ereste","erebbero"],imp:[null,"i","a","iamo","ete","ano"]},
+    ire:{ind_pres:["o","i","e","iamo","ite","ono"],ind_impf:["ivo","ivi","iva","ivamo","ivate","ivano"],ind_pr:["ii","isti","ì","immo","iste","irono"],ind_fut:["irò","irai","irà","iremo","irete","iranno"],con_pres:["a","a","a","iamo","iate","ano"],con_impf:["issi","issi","isse","issimo","iste","issero"],cond_pres:["irei","iresti","irebbe","iremmo","ireste","irebbero"],imp:[null,"i","a","iamo","ite","ano"]}
+  };
+  END.isc=JSON.parse(JSON.stringify(END.ire));
+  END.isc.ind_pres=["isco","isci","isce","iamo","ite","iscono"];
+  END.isc.con_pres=["isca","isca","isca","iamo","iate","iscano"];
+  END.isc.imp=[null,"isci","isca","iamo","ite","iscano"];
+
+  function areKind(inf){ if(/care$|gare$/.test(inf))return"hard"; if(/ciare$|giare$/.test(inf))return"dropi"; if(/iare$/.test(inf))return"iare"; return"plain"; }
+  function combineAre(stem,end,kind){ var e0=end[0];
+    if(kind==="hard")return (e0==="e"||e0==="i")?stem+"h"+end:stem+end;
+    if(kind==="dropi")return (e0==="e"||e0==="i")?stem.slice(0,-1)+end:stem+end;
+    if(kind==="iare")return (e0==="i")?stem.slice(0,-1)+end:stem+end;
+    return stem+end; }
+  function buildRegular(inf,group){
+    var stem=inf.slice(0,-3),E=END[group],kind=group==="are"?areKind(inf):null,simple={};
+    KEYS.forEach(function(k){ simple[k]=E[k].map(function(end){ if(end===null)return null; return group==="are"?combineAre(stem,end,kind):stem+end; }); });
+    var pp=group==="are"?stem+"ato":(group==="ere"?stem+"uto":stem+"ito");
+    var ger=group==="are"?stem+"ando":stem+"endo";
+    var ppres=group==="are"?stem+"ante":stem+"ente";
+    return {simple:simple,pp:pp,ger:ger,ppres:ppres};
+  }
+
+  var DB={
+    avere:{group:"ere",aux:"avere",pp:"avuto",ger:"avendo",ppres:"avente",irr:{ind_pres:["ho","hai","ha","abbiamo","avete","hanno"],ind_impf:["avevo","avevi","aveva","avevamo","avevate","avevano"],ind_pr:["ebbi","avesti","ebbe","avemmo","aveste","ebbero"],ind_fut:["avrò","avrai","avrà","avremo","avrete","avranno"],con_pres:["abbia","abbia","abbia","abbiamo","abbiate","abbiano"],con_impf:["avessi","avessi","avesse","avessimo","aveste","avessero"],cond_pres:["avrei","avresti","avrebbe","avremmo","avreste","avrebbero"],imp:[null,"abbi","abbia","abbiamo","abbiate","abbiano"]}},
+    essere:{group:"ere",aux:"essere",pp:"stato",ger:"essendo",ppres:"—",irr:{ind_pres:["sono","sei","è","siamo","siete","sono"],ind_impf:["ero","eri","era","eravamo","eravate","erano"],ind_pr:["fui","fosti","fu","fummo","foste","furono"],ind_fut:["sarò","sarai","sarà","saremo","sarete","saranno"],con_pres:["sia","sia","sia","siamo","siate","siano"],con_impf:["fossi","fossi","fosse","fossimo","foste","fossero"],cond_pres:["sarei","saresti","sarebbe","saremmo","sareste","sarebbero"],imp:[null,"sii","sia","siamo","siate","siano"]}},
+    andare:{group:"are",aux:"essere",pp:"andato",ger:"andando",ppres:"andante",irr:{ind_pres:["vado","vai","va","andiamo","andate","vanno"],ind_fut:["andrò","andrai","andrà","andremo","andrete","andranno"],cond_pres:["andrei","andresti","andrebbe","andremmo","andreste","andrebbero"],con_pres:["vada","vada","vada","andiamo","andiate","vadano"],imp:[null,"va'","vada","andiamo","andate","vadano"]}},
+    fare:{group:"are",aux:"avere",pp:"fatto",ger:"facendo",ppres:"facente",irr:{ind_pres:["faccio","fai","fa","facciamo","fate","fanno"],ind_impf:["facevo","facevi","faceva","facevamo","facevate","facevano"],ind_pr:["feci","facesti","fece","facemmo","faceste","fecero"],ind_fut:["farò","farai","farà","faremo","farete","faranno"],con_pres:["faccia","faccia","faccia","facciamo","facciate","facciano"],con_impf:["facessi","facessi","facesse","facessimo","faceste","facessero"],cond_pres:["farei","faresti","farebbe","faremmo","fareste","farebbero"],imp:[null,"fa'","faccia","facciamo","fate","facciano"]}},
+    dire:{group:"ire",aux:"avere",pp:"detto",ger:"dicendo",ppres:"dicente",irr:{ind_pres:["dico","dici","dice","diciamo","dite","dicono"],ind_impf:["dicevo","dicevi","diceva","dicevamo","dicevate","dicevano"],ind_pr:["dissi","dicesti","disse","dicemmo","diceste","dissero"],ind_fut:["dirò","dirai","dirà","diremo","direte","diranno"],con_pres:["dica","dica","dica","diciamo","diciate","dicano"],con_impf:["dicessi","dicessi","dicesse","dicessimo","diceste","dicessero"],cond_pres:["direi","diresti","direbbe","diremmo","direste","direbbero"],imp:[null,"di'","dica","diciamo","dite","dicano"]}},
+    bere:{group:"ere",aux:"avere",pp:"bevuto",ger:"bevendo",ppres:"bevente",irr:{ind_pres:["bevo","bevi","beve","beviamo","bevete","bevono"],ind_impf:["bevevo","bevevi","beveva","bevevamo","bevevate","bevevano"],ind_pr:["bevvi","bevesti","bevve","bevemmo","beveste","bevvero"],ind_fut:["berrò","berrai","berrà","berremo","berrete","berranno"],con_pres:["beva","beva","beva","beviamo","beviate","bevano"],con_impf:["bevessi","bevessi","bevesse","bevessimo","beveste","bevessero"],cond_pres:["berrei","berresti","berrebbe","berremmo","berreste","berrebbero"],imp:[null,"bevi","beva","beviamo","bevete","bevano"]}},
+    dare:{group:"are",aux:"avere",pp:"dato",ger:"dando",ppres:"dante",irr:{ind_pres:["do","dai","dà","diamo","date","danno"],ind_impf:["davo","davi","dava","davamo","davate","davano"],ind_pr:["diedi","desti","diede","demmo","deste","diedero"],ind_fut:["darò","darai","darà","daremo","darete","daranno"],con_pres:["dia","dia","dia","diamo","diate","diano"],con_impf:["dessi","dessi","desse","dessimo","deste","dessero"],cond_pres:["darei","daresti","darebbe","daremmo","dareste","darebbero"],imp:[null,"da'","dia","diamo","date","diano"]}},
+    stare:{group:"are",aux:"essere",pp:"stato",ger:"stando",ppres:"stante",irr:{ind_pres:["sto","stai","sta","stiamo","state","stanno"],ind_impf:["stavo","stavi","stava","stavamo","stavate","stavano"],ind_pr:["stetti","stesti","stette","stemmo","steste","stettero"],ind_fut:["starò","starai","starà","staremo","starete","staranno"],con_pres:["stia","stia","stia","stiamo","stiate","stiano"],con_impf:["stessi","stessi","stesse","stessimo","steste","stessero"],cond_pres:["starei","staresti","starebbe","staremmo","stareste","starebbero"],imp:[null,"sta'","stia","stiamo","state","stiano"]}},
+    venire:{group:"ire",aux:"essere",pp:"venuto",ger:"venendo",ppres:"—",irr:{ind_pres:["vengo","vieni","viene","veniamo","venite","vengono"],ind_pr:["venni","venisti","venne","venimmo","veniste","vennero"],ind_fut:["verrò","verrai","verrà","verremo","verrete","verranno"],con_pres:["venga","venga","venga","veniamo","veniate","vengano"],cond_pres:["verrei","verresti","verrebbe","verremmo","verreste","verrebbero"],imp:[null,"vieni","venga","veniamo","venite","vengano"]}},
+    uscire:{group:"ire",aux:"essere",pp:"uscito",ger:"uscendo",ppres:"—",irr:{ind_pres:["esco","esci","esce","usciamo","uscite","escono"],con_pres:["esca","esca","esca","usciamo","usciate","escano"],imp:[null,"esci","esca","usciamo","uscite","escano"]}},
+    potere:{group:"ere",aux:"avere",pp:"potuto",ger:"potendo",ppres:"potente",irr:{ind_pres:["posso","puoi","può","possiamo","potete","possono"],ind_fut:["potrò","potrai","potrà","potremo","potrete","potranno"],con_pres:["possa","possa","possa","possiamo","possiate","possano"],cond_pres:["potrei","potresti","potrebbe","potremmo","potreste","potrebbero"],imp:[null,null,null,null,null,null]}},
+    volere:{group:"ere",aux:"avere",pp:"voluto",ger:"volendo",ppres:"volente",irr:{ind_pres:["voglio","vuoi","vuole","vogliamo","volete","vogliono"],ind_pr:["volli","volesti","volle","volemmo","voleste","vollero"],ind_fut:["vorrò","vorrai","vorrà","vorremo","vorrete","vorranno"],con_pres:["voglia","voglia","voglia","vogliamo","vogliate","vogliano"],cond_pres:["vorrei","vorresti","vorrebbe","vorremmo","vorreste","vorrebbero"],imp:[null,"vogli","voglia","vogliamo","vogliate","vogliano"]}},
+    dovere:{group:"ere",aux:"avere",pp:"dovuto",ger:"dovendo",ppres:"—",irr:{ind_pres:["devo","devi","deve","dobbiamo","dovete","devono"],ind_fut:["dovrò","dovrai","dovrà","dovremo","dovrete","dovranno"],con_pres:["debba","debba","debba","dobbiamo","dobbiate","debbano"],cond_pres:["dovrei","dovresti","dovrebbe","dovremmo","dovreste","dovrebbero"],imp:[null,null,null,null,null,null]}},
+    sapere:{group:"ere",aux:"avere",pp:"saputo",ger:"sapendo",ppres:"sapiente",irr:{ind_pres:["so","sai","sa","sappiamo","sapete","sanno"],ind_pr:["seppi","sapesti","seppe","sapemmo","sapeste","seppero"],ind_fut:["saprò","saprai","saprà","sapremo","saprete","sapranno"],con_pres:["sappia","sappia","sappia","sappiamo","sappiate","sappiano"],cond_pres:["saprei","sapresti","saprebbe","sapremmo","sapreste","saprebbero"],imp:[null,"sappi","sappia","sappiamo","sappiate","sappiano"]}},
+    vedere:{group:"ere",aux:"avere",pp:"visto",ger:"vedendo",ppres:"—",irr:{ind_pr:["vidi","vedesti","vide","vedemmo","vedeste","videro"],ind_fut:["vedrò","vedrai","vedrà","vedremo","vedrete","vedranno"],cond_pres:["vedrei","vedresti","vedrebbe","vedremmo","vedreste","vedrebbero"]}}
+  };
+
+  var REG=[
+    ["parlare","are"],["guardare","are"],["amare","are"],["lavorare","are"],["cantare","are"],["portare","are"],["tornare","are"],["abitare","are"],["ascoltare","are"],["mangiare","are"],["giocare","are"],["cercare","are"],["pagare","are"],["studiare","are"],
+    ["credere","ere"],["temere","ere"],["ricevere","ere"],["vendere","ere"],["ripetere","ere"],["cedere","ere"],
+    ["dormire","ire"],["partire","ire"],["sentire","ire"],["seguire","ire"],["servire","ire"],
+    ["finire","isc"],["capire","isc"],["preferire","isc"],["pulire","isc"],["spedire","isc"],["costruire","isc"],["colpire","isc"],["unire","isc"]
+  ];
+  var FORCE={}; REG.forEach(function(r){FORCE[r[0]]=r[1];});
+  var VERBI_LIST=Object.keys(DB).concat(REG.map(function(r){return r[0];})).sort();
+
+  function inferGroup(inf){ if(/are$/.test(inf))return"are"; if(/ere$/.test(inf))return"ere"; if(/ire$/.test(inf))return"ire"; return null; }
+  function conjugate(inf){
+    inf=inf.toLowerCase().trim();
+    var entry=DB[inf], group=entry?entry.group:(FORCE[inf]||inferGroup(inf)), unknown=!entry&&!FORCE[inf];
+    if(!group)group="are";
+    var base=buildRegular(inf,group), simple={};
+    KEYS.forEach(function(k){ simple[k]=(entry&&entry.irr&&entry.irr[k])?entry.irr[k]:base.simple[k]; });
+    return {inf:inf,group:group,simple:simple,pp:(entry&&entry.pp)||base.pp,ger:(entry&&entry.ger)||base.ger,ppres:(entry&&entry.ppres)||base.ppres,aux:(entry&&entry.aux)||"avere",unknown:unknown};
+  }
+  function pluralPP(pp){return /o$/.test(pp)?pp.slice(0,-1)+"i":pp;}
+  var _auxCache={};
+  function auxSimple(aux){ if(!_auxCache[aux])_auxCache[aux]=conjugate(aux).simple; return _auxCache[aux]; }
+  function compound(key,aux,pp){ var a=auxSimple(aux); return a[key].map(function(f,i){ if(f===null)return null; var p=(aux==="essere"&&i>=3)?pluralPP(pp):pp; return f+" "+p; }); }
+  function formsFor(conj,key,isCompound){ return isCompound?compound(key,conj.aux,conj.pp):conj.simple[key]; }
+
+  var PRON=["io","tu","lui/lei","noi","voi","loro"];
+  var IMP_PRON=["—","tu","Lei","noi","voi","Loro"];
+  var MOODS={
+    indicativo:{label:"Indicativo",s:[["Presente","ind_pres"],["Imperfetto","ind_impf"],["Passato remoto","ind_pr"],["Futuro semplice","ind_fut"]],c:[["Passato prossimo","ind_pres"],["Trapassato prossimo","ind_impf"],["Trapassato remoto","ind_pr"],["Futuro anteriore","ind_fut"]]},
+    congiuntivo:{label:"Congiuntivo",s:[["Presente","con_pres"],["Imperfetto","con_impf"]],c:[["Passato","con_pres"],["Trapassato","con_impf"]]},
+    condizionale:{label:"Condizionale",s:[["Presente","cond_pres"]],c:[["Passato","cond_pres"]]},
+    imperativo:{label:"Imperativo",s:[["Presente","imp"]],c:[]},
+    indefiniti:{label:"Indefiniti"}
+  };
+  var MOOD_ORDER=["indicativo","congiuntivo","condizionale","imperativo","indefiniti"];
+
+  var $=function(id){return document.getElementById(id);};
+
+  // ---------- STUDIO ----------
+  var vSelect=$("vSelect"),vInput=$("vInput"),vMoods=$("vMoods"),vTable=$("vTable"),vWarn=$("vWarn");
+  var curMood="indicativo";
+  VERBI_LIST.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=v; vSelect.appendChild(o); });
+  vSelect.value=(VERBI_LIST.indexOf("essere")>=0?"essere":VERBI_LIST[0]);
+
+  MOOD_ORDER.forEach(function(m){ var b=document.createElement("button"); b.className="mtab"+(m===curMood?" on":""); b.dataset.m=m; b.textContent=MOODS[m].label; b.addEventListener("click",function(){ curMood=m; vMoods.querySelectorAll(".mtab").forEach(function(x){x.classList.toggle("on",x.dataset.m===m);}); doStudy(); }); vMoods.appendChild(b); });
+
+  function tenseCard(title,isImp,forms){
+    var pr=isImp?IMP_PRON:PRON, html='<div class="tense"><h5>'+title+'</h5>';
+    for(var i=0;i<6;i++){ if(forms[i]===null){ if(isImp)continue; html+='<div class="line"><span class="pro">'+pr[i]+'</span><span class="frm">—</span></div>'; continue; } html+='<div class="line"><span class="pro">'+pr[i]+'</span><span class="frm">'+forms[i]+'</span></div>'; }
+    return html+'</div>';
+  }
+  function lineCard(title,rows){ var html='<div class="tense"><h5>'+title+'</h5>'; rows.forEach(function(r){ html+='<div class="line"><span class="pro">'+r[0]+'</span><span class="frm">'+r[1]+'</span></div>'; }); return html+'</div>'; }
+
+  function doStudy(){
+    var verb=(vInput.value||vSelect.value||"").trim().toLowerCase();
+    if(!verb)return;
+    var c=conjugate(verb);
+    vWarn.hidden=!c.unknown;
+    if(c.unknown) vWarn.innerHTML="«"+verb+"» non è nel dizionario: l'ho coniugato come <b>regolare</b>. Se è irregolare, le forme potrebbero non essere esatte.";
+    if(curMood==="indefiniti"){
+      var auxGer=c.aux==="essere"?"essendo":"avendo";
+      var html='<div class="vcols"><div class="vcol">';
+      html+=lineCard("Infinito",[["Presente",c.inf],["Passato",c.aux+" "+c.pp]]);
+      html+=lineCard("Participio",[["Presente",c.ppres||"—"],["Passato",c.pp]]);
+      html+=lineCard("Gerundio",[["Presente",c.ger],["Passato",auxGer+" "+c.pp]]);
+      html+='</div></div>';
+      vTable.innerHTML=html;
+      return;
+    }
+    var M=MOODS[curMood], html='<div class="vcols">';
+    html+='<div class="vcol"><div class="ch">Tempi semplici</div>';
+    M.s.forEach(function(t){ html+=tenseCard(t[0],t[1]==="imp",formsFor(c,t[1],false)); });
+    html+='</div>';
+    html+='<div class="vcol"><div class="ch">Tempi composti</div>';
+    if(M.c.length){ M.c.forEach(function(t){ html+=tenseCard(t[0],false,formsFor(c,t[1],true)); });
+      if(c.aux==="essere") html+='<div class="vnote">Con <b>essere</b> il participio si accorda col soggetto: andato/a, andati/e.</div>';
+    } else { html+='<div class="vnote">L\'imperativo non ha tempi composti.</div>'; }
+    html+='</div></div>';
+    vTable.innerHTML=html;
+  }
+  vSelect.addEventListener("change",function(){ vInput.value=""; doStudy(); });
+  $("vGo").addEventListener("click",doStudy);
+  vInput.addEventListener("keydown",function(e){ if(e.code==="Enter"){e.preventDefault();doStudy();} });
+  doStudy();
+
+  // ---------- ESERCIZIO ----------
+  var eSelect=$("eSelect"),eInput=$("eInput"),eModo=$("eModo"),eTenses=$("eTenses"),eMode=$("eMode");
+  var ePrompt=$("ePrompt"),eBody=$("eBody"),eFeedback=$("eFeedback"),eScore=$("eScore");
+  var eQuiz=$("eQuiz"),eEnd=$("eEnd"),eCheck=$("eCheck"),eNext=$("eNext");
+  var exState={verb:"",conj:null,modo:"indicativo",mode:"mc",tenses:[],score:{ok:0,tot:0},cur:null};
+
+  VERBI_LIST.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=v; eSelect.appendChild(o); });
+  eSelect.value="parlare";
+  ["indicativo","congiuntivo","condizionale","imperativo"].forEach(function(m,idx){ var b=document.createElement("button"); b.dataset.m=m; b.textContent=MOODS[m].label; if(idx===0)b.classList.add("on"); b.addEventListener("click",function(){ eModo.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); exState.modo=m; buildTenseChecks(); }); eModo.appendChild(b); });
+
+  function moodTenses(m){ var M=MOODS[m], out=[]; M.s.forEach(function(t){out.push({label:t[0],key:t[1],compound:false});}); M.c.forEach(function(t){out.push({label:t[0],key:t[1],compound:true});}); return out; }
+  function buildTenseChecks(){
+    eTenses.innerHTML="";
+    moodTenses(exState.modo).forEach(function(t,i){
+      var id="et"+i, lab=document.createElement("label");
+      lab.innerHTML='<input type="checkbox" '+(i===0?"checked":"")+'> '+t.label;
+      lab.querySelector("input").dataset.key=t.key;
+      lab.querySelector("input").dataset.cmp=t.compound?"1":"0";
+      lab.querySelector("input").dataset.label=t.label;
+      eTenses.appendChild(lab);
+    });
+  }
+  buildTenseChecks();
+  eMode.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ eMode.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); exState.mode=b.dataset.m; }); });
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function nrm(s){return (s||"").toLowerCase().trim().replace(/[’`]/g,"'").replace(/\s+/g," ");}
+  function allForms(conj){
+    var out=[]; MOOD_ORDER.forEach(function(m){ if(m==="indefiniti")return; moodTenses(m).forEach(function(t){ formsFor(conj,t.key,t.compound).forEach(function(f){ if(f&&out.indexOf(f)<0)out.push(f); }); }); }); return out;
+  }
+
+  $("eStart").addEventListener("click",function(){
+    var verb=(eInput.value||eSelect.value||"").trim().toLowerCase();
+    if(!verb)return;
+    var chosen=[];
+    eTenses.querySelectorAll("input:checked").forEach(function(ch){ chosen.push({label:ch.dataset.label,key:ch.dataset.key,compound:ch.dataset.cmp==="1"}); });
+    if(!chosen.length){ eFeedback.className="efeedback no"; eFeedback.textContent="Scegli almeno un tempo."; eQuiz.hidden=false; eEnd.hidden=true; eBody.innerHTML=""; ePrompt.textContent=""; return; }
+    exState.verb=verb; exState.conj=conjugate(verb);
+    // tieni solo i tempi che hanno almeno una forma
+    exState.tenses=chosen.filter(function(t){ return formsFor(exState.conj,t.key,t.compound).some(function(f){return !!f;}); });
+    if(!exState.tenses.length){ eFeedback.className="efeedback no"; eFeedback.textContent="Questo verbo non ha i tempi scelti."; return; }
+    exState.score={ok:0,tot:0};
+    eEnd.hidden=true; eQuiz.hidden=false;
+    nextQuestion();
+  });
+
+  function updateScore(){ eScore.textContent="Punteggio: "+exState.score.ok+"/"+exState.score.tot; }
+
+  function nextQuestion(){
+    eFeedback.textContent=""; eFeedback.className="efeedback"; eBody.innerHTML=""; eCheck.hidden=true;
+    var c=exState.conj;
+    var t=exState.tenses[Math.floor(Math.random()*exState.tenses.length)];
+    var forms=formsFor(c,t.key,t.compound);
+    var persons=[]; for(var i=0;i<6;i++) if(forms[i])persons.push(i);
+    var isImp=(t.key==="imp");
+    if(exState.mode==="mc"){
+      var p=persons[Math.floor(Math.random()*persons.length)];
+      var correct=forms[p];
+      var pool=allForms(c).filter(function(f){return f!==correct;});
+      var distr=shuffle(pool).slice(0,3);
+      var opts=shuffle([correct].concat(distr));
+      exState.cur={type:"mc",correct:correct};
+      var pr=isImp?IMP_PRON[p]:PRON[p];
+      ePrompt.innerHTML=cap(exState.verb)+' · <span class="em">'+MOODS[exState.modo].label+'</span> · '+t.label+' · <b>('+pr+')</b>';
+      var grid=document.createElement("div"); grid.className="eopts";
+      opts.forEach(function(o){ var b=document.createElement("button"); b.className="eopt"; b.textContent=o; b.addEventListener("click",function(){ mcAnswer(b,o,correct,grid); }); grid.appendChild(b); });
+      eBody.appendChild(grid);
+    } else {
+      exState.cur={type:"fill",forms:forms,isImp:isImp};
+      ePrompt.innerHTML=cap(exState.verb)+' · <span class="em">'+MOODS[exState.modo].label+'</span> · '+t.label;
+      var wrap=document.createElement("div"); wrap.className="efill";
+      var pr2=isImp?IMP_PRON:PRON;
+      for(var k=0;k<6;k++){
+        var row=document.createElement("div"); row.className="frow"; row.dataset.i=k;
+        if(forms[k]===null){ row.innerHTML='<span class="pro">'+pr2[k]+'</span><span class="frm" style="color:var(--soft)">—</span>'; }
+        else { row.innerHTML='<span class="pro">'+pr2[k]+'</span><input type="text" autocomplete="off"><span class="sol"></span>'; }
+        wrap.appendChild(row);
+      }
+      eBody.appendChild(wrap);
+      eCheck.hidden=false;
+    }
+    updateScore();
+  }
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+  function mcAnswer(btn,chosen,correct,grid){
+    grid.querySelectorAll("button").forEach(function(b){ b.disabled=true; if(b.textContent===correct)b.classList.add("ok"); });
+    exState.score.tot++;
+    if(chosen===correct){ exState.score.ok++; eFeedback.className="efeedback ok"; eFeedback.textContent="Giusto! ✅"; }
+    else { btn.classList.add("no"); eFeedback.className="efeedback no"; eFeedback.textContent="Sbagliato — la risposta giusta è «"+correct+"»"; }
+    updateScore();
+  }
+  eCheck.addEventListener("click",function(){
+    if(!exState.cur||exState.cur.type!=="fill")return;
+    var forms=exState.cur.forms, rows=eBody.querySelectorAll(".frow"), allOk=true, answered=false;
+    rows.forEach(function(row){
+      var i=parseInt(row.dataset.i,10); if(forms[i]===null)return;
+      answered=true;
+      var inp=row.querySelector("input"), sol=row.querySelector(".sol");
+      if(nrm(inp.value)===nrm(forms[i])){ row.classList.add("ok"); row.classList.remove("no"); sol.textContent="✓"; }
+      else { row.classList.add("no"); row.classList.remove("ok"); sol.textContent=forms[i]; allOk=false; }
+    });
+    if(!answered)return;
+    exState.score.tot++; if(allOk)exState.score.ok++;
+    eFeedback.className="efeedback "+(allOk?"ok":"no");
+    eFeedback.textContent=allOk?"Tutte giuste! ✅":"Controlla le forme in rosso";
+    eCheck.hidden=true;
+    updateScore();
+  });
+  eNext.addEventListener("click",nextQuestion);
+  $("eStop").addEventListener("click",function(){
+    eQuiz.hidden=true; eEnd.hidden=false;
+    var s=exState.score, acc=s.tot?Math.round(s.ok/s.tot*100):0;
+    $("eEndTitle").textContent=acc>=80?"Ottimo!":acc>=50?"Bene!":"Continua ad allenarti!";
+    $("eEndStats").textContent="Risposte giuste: "+s.ok+" su "+s.tot+(s.tot?("  ·  "+acc+"%"):"");
+  });
+  $("eAgain").addEventListener("click",function(){ eEnd.hidden=true; eQuiz.hidden=true; });
+
+  // sotto-navigazione Studio/Esercizio
+  document.querySelectorAll(".vtab").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll(".vtab").forEach(function(x){x.classList.toggle("on",x===b);});
+      var v=b.dataset.v;
+      $("v-studio").hidden=(v!=="studio");
+      $("v-eser").hidden=(v!=="esercizio");
+    });
+  });
+
+  window.__mods=window.__mods||{};
+  window.__mods.verbi={stop:function(){}};
+})();
+</script>
+
+<!-- ======================= CONTROLLER TAB ======================= -->
+<script>
+(function(){
+  var tabs=document.querySelectorAll(".tab");
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      var target=t.dataset.tab;
+      // ferma gli altri moduli (microfono/voce)
+      if(window.__mods){ Object.keys(window.__mods).forEach(function(key){
+        if(key!==target && window.__mods[key] && window.__mods[key].stop){ try{window.__mods[key].stop();}catch(e){} }
+      }); }
+      tabs.forEach(function(x){x.classList.toggle("on",x===t);});
+      document.querySelectorAll("section[id^='tab-']").forEach(function(sec){ sec.hidden=(sec.id!=="tab-"+target); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

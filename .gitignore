@@ -1,0 +1,6 @@
+.DS_Store
+# foto delle pagine dei libri: restano solo sul computer
+*.HEIC
+*.heic
+IMG_*
+.claude/settings.local.json
