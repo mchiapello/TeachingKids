@@ -267,12 +267,17 @@ button.preso { background: var(--sole) !important; border-color: var(--inchiostr
 .grande { display: block; font-size: 3.5rem; line-height: 1.3; }
 
 /* ---------- pagina iniziale ---------- */
-.elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-.elenco a { text-align: center; text-decoration: none; color: inherit; margin: 0; border-top: 10px solid var(--c); }
-.elenco a:focus-visible { outline: 4px solid var(--sole); outline-offset: 3px; }
-.elenco strong, .elenco small { display: block; }
-.elenco strong { font-family: var(--titoli); font-size: 1.3rem; line-height: 1.25; }
-.elenco small { color: var(--tenue); font-weight: 700; }
+.elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: start; gap: 16px; }
+.elenco article { margin: 0; border-top: 10px solid var(--c); }
+.elenco a { display: block; text-align: center; text-decoration: none; color: inherit; border-radius: 16px; }
+.elenco a:focus-visible, summary:focus-visible { outline: 4px solid var(--sole); outline-offset: 3px; }
+.elenco a strong, .elenco a small { display: block; }
+.elenco a strong { font-family: var(--titoli); font-size: 1.3rem; line-height: 1.25; }
+.elenco a small { color: var(--tenue); font-weight: 700; }
+summary { cursor: pointer; font-family: var(--titoli); font-weight: 600; text-align: center; }
+details ul { padding-left: 20px; margin-bottom: 0; font-size: .95rem; }
+details li { margin: 8px 0; }
+.elenco details { margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--bordo); }
 
 /* ---------- animazioni ---------- */
 @keyframes entra { from { opacity: 0; transform: translateY(10px); } }

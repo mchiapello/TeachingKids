@@ -164,11 +164,6 @@
   .efill .frow .sol{font-size:13px;color:var(--ok);font-weight:700;min-width:90px;}
   .efeedback{text-align:center;font-weight:800;font-size:18px;min-height:24px;margin:12px 0;}
   .efeedback.ok{color:var(--ok);} .efeedback.no{color:var(--err);}
-  .seg.livelli{display:grid;grid-template-columns:repeat(2,1fr);}
-  .seg.livelli button small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px;}
-  .big.word{justify-content:center;max-width:100%;}
-  .big.word .syl{border-bottom:5px solid var(--line);padding-bottom:6px;}
-  @media(max-width:520px){.big.word{gap:8px;letter-spacing:0;}.big.word .syl{padding-left:0;padding-right:0;}}
   [hidden]{display:none !important;}
   .casa{display:block;width:max-content;margin:0 0 14px;padding:8px 16px;border-radius:999px;background:#fff;color:#17324d;font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px #0001;}
 </style>
@@ -180,31 +175,20 @@
   <div class="tabs">
     <button class="tab on" data-tab="sillabe">📖 Sillabe</button>
     <button class="tab" data-tab="testo">📚 Testo</button>
-    <button class="tab" data-tab="verbi">🔤 Verbi</button>
   </div>
 
   <!-- ============ TAB SILLABE ============ -->
   <section id="tab-sillabe">
     <div id="setup" class="card">
       <h1>📖 Leggo le sillabe</h1>
-      <p class="sub">Scegli le consonanti e inizia a leggere</p>
+      <p class="sub">Scegli le consonanti e inizia a giocare</p>
 
       <div class="label first">Gioco</div>
       <div class="seg" id="segGame">
-        <button data-g="read" class="on">Leggo io</button>
-        <button data-g="listen">Ascolto e scelgo</button>
+        <button data-g="listen" class="on">Ascolto e scelgo</button>
         <button data-g="learn">Imparo</button>
       </div>
-      <div class="hint" style="margin-top:6px">«Leggo io»: il bambino legge sillabe o parole. «Ascolto e scelgo»: l'app pronuncia una sillaba e il bambino la sceglie fra 5. «Imparo»: l'app mostra e legge lentamente la sillaba.</div>
-      <div id="levelWrap">
-        <div class="label">Difficoltà di «Leggo io»</div>
-        <div class="seg livelli" id="segLevel">
-          <button data-l="1" class="on">1 · Sillabe<small>LA</small></button>
-          <button data-l="2">2 · Parole corte<small>ME-LA</small></button>
-          <button data-l="3">3 · Parole medie<small>A-TO-MO</small></button>
-          <button data-l="4">4 · Parole lunghe<small>PO-MO-DO-RO</small></button>
-        </div>
-      </div>
+      <div class="hint" style="margin-top:6px">«Ascolto e scelgo»: l'app pronuncia una sillaba e il bambino la sceglie fra 5. «Imparo»: l'app mostra e legge lentamente la sillaba.</div>
       <div id="learnModeWrap" style="display:none;margin-top:8px">
         <div class="seg" id="segLearnMode">
           <button data-lm="split" class="on">Scomposta (L · A · LA)</button>
@@ -220,51 +204,14 @@
         <button class="chip" data-q="nessuna">Cancella</button>
       </div>
 
-      <div class="label">2 · Quante prove per volta? <span style="font-weight:400;color:var(--soft);font-size:14px">(sillabe o parole)</span></div>
+      <div class="label">2 · Quante sillabe per volta?</div>
       <div class="seg" id="segCount">
         <button data-n="6">6</button>
         <button data-n="10" class="on">10</button>
         <button data-n="15">15</button>
       </div>
 
-      <div class="label">3 · Lettura ad alta voce 🎤</div>
-      <div class="seg" id="segVoice">
-        <button data-vm="free" class="on">A mani libere</button>
-        <button data-vm="off">Senza voce</button>
-      </div>
-      <div class="hint" id="voiceHint" style="margin-top:8px">Con <b>mani libere</b>: il bambino legge e l'app ascolta da sola. Serve il microfono: apri in <b>Chrome</b> o <b>Safari</b>.</div>
-      <div class="vwarn" id="noWords" hidden>Con queste consonanti non ci sono parole di questo livello: scegline altre.</div>
-
       <button class="start" id="startBtn">Inizia ▶</button>
-    </div>
-
-    <div id="play" class="play">
-      <div class="topbar">
-        <button class="back" id="backBtn">‹ Cambia lettere</button>
-        <div class="phase" id="phaseLabel">Sillabe</div>
-        <div class="progress" id="progress"></div>
-      </div>
-      <div class="stage" id="stage">
-        <div class="big" id="display"></div>
-        <div class="feedback" id="feedback"></div>
-        <div class="listening" id="listening"></div>
-      </div>
-      <div class="controls">
-        <button class="pill" id="listenBtn">🔊 Ascolta</button>
-        <button class="pill mic" id="micBtn">🎤 Microfono</button>
-        <button class="pill next" id="nextBtn">Avanti ▶</button>
-      </div>
-    </div>
-
-    <div id="end" class="card done-card" style="display:none">
-      <div class="emoji">🎉</div>
-      <h2>Bravissimo!</h2>
-      <p id="endText"></p>
-      <div class="controls">
-        <button class="pill next" id="levelUpBtn">Livello successivo ▶</button>
-        <button class="pill" id="againBtn">Ancora ▶</button>
-        <button class="pill" id="changeBtn">Cambia lettere</button>
-      </div>
     </div>
 
     <!-- gioco inverso: ascolta e scegli -->
@@ -365,66 +312,6 @@
     </div>
   </section>
 
-  <!-- ============ TAB VERBI ============ -->
-  <section id="tab-verbi" hidden>
-    <div class="vnav">
-      <button class="vtab on" data-v="studio">📖 Studio</button>
-      <button class="vtab" data-v="esercizio">✏️ Esercizio</button>
-    </div>
-
-    <!-- STUDIO -->
-    <div id="v-studio" class="card">
-      <h1>🔤 Verbi — Studio</h1>
-      <p class="sub">Scegli o scrivi un verbo: vedi tutte le coniugazioni. Tempi semplici a sinistra, composti a destra.</p>
-      <div class="vpick">
-        <select id="vSelect"></select>
-        <input id="vInput" type="text" placeholder="…oppure scrivi un verbo (es. cantare)" autocomplete="off">
-        <button class="pill next" id="vGo">Coniuga</button>
-      </div>
-      <div id="vWarn" class="vwarn" hidden></div>
-      <div class="mtabs" id="vMoods"></div>
-      <div id="vTable"></div>
-    </div>
-
-    <!-- ESERCIZIO -->
-    <div id="v-eser" class="card" hidden>
-      <h1>🔤 Verbi — Esercizio</h1>
-      <p class="sub">Scegli verbo, modo e tempi, poi allenati a scelta multipla o completando le 6 persone.</p>
-      <div class="vpick">
-        <select id="eSelect"></select>
-        <input id="eInput" type="text" placeholder="…o scrivi un verbo" autocomplete="off">
-      </div>
-      <div class="label">Modo</div>
-      <div class="seg" id="eModo"></div>
-      <div class="label">Tempi (scegli uno o più)</div>
-      <div class="echecks" id="eTenses"></div>
-      <div class="label">Tipo di esercizio</div>
-      <div class="seg" id="eMode">
-        <button data-m="mc" class="on">Scelta multipla</button>
-        <button data-m="fill">Completa le 6 persone</button>
-      </div>
-      <button class="start" id="eStart">Inizia esercizio ▶</button>
-
-      <div id="eQuiz" hidden>
-        <div class="equestion" id="ePrompt"></div>
-        <div id="eBody"></div>
-        <div class="efeedback" id="eFeedback"></div>
-        <div class="controls">
-          <button class="pill" id="eCheck" hidden>Controlla</button>
-          <button class="pill next" id="eNext">Prossima ▶</button>
-          <button class="pill" id="eStop">Fine</button>
-        </div>
-        <div class="tstats" id="eScore"></div>
-      </div>
-
-      <div id="eEnd" class="done-card" hidden style="padding:16px 0 0">
-        <div class="emoji">🎯</div>
-        <h2 id="eEndTitle">Esercizio finito!</h2>
-        <p id="eEndStats"></p>
-        <div class="controls"><button class="pill next" id="eAgain">Ancora ▶</button></div>
-      </div>
-    </div>
-  </section>
 
 </div>
 
@@ -442,23 +329,9 @@
     {k:"G",facile:false,note:"ge/gi dolci"},
     {k:"Z",facile:false}
   ];
-  // parole divise in sillabe, raggruppate per livello (2, 3 e 4 sillabe)
-  var PAROLE = {
-    2:"me-la me-lo mo-la la-ma li-ma mu-la ma-no lu-na la-na ra-na ta-na pa-ne ca-ne vi-no na-ve ni-do na-so na-no ma-re mu-ro re-mo ra-mo ri-ma pe-ra fa-ro to-ro ti-ro ca-ro co-ro ro-sa ri-so va-so me-se pe-so ba-se sa-le so-le se-ta se-te pa-la pi-la pe-lo po-lo lu-po te-la fi-lo ve-lo ve-la vo-lo go-la la-go ri-ga ru-ga re-te vi-ta mo-to mo-da da-ma di-ta to-po ti-po tu-ba te-ma fu-mo fa-ma be-re pa-pa pe-pe da-do a-pe u-va o-ca a-la o-ro a-go o-ra u-no a-mo zi-o",
-    3:"a-to-mo a-mi-co o-li-va e-li-ca i-so-la u-li-vo a-ni-ma a-re-na a-ce-to e-ro-e e-sa-me u-mi-do i-do-lo o-pe-ra ba-na-na pa-ta-ta sa-la-me ca-mi-no pa-pe-ra me-lo-ne li-mo-ne ta-vo-lo nu-vo-la ma-ti-ta mo-ne-ta se-ra-ta ge-la-to fa-ri-na pe-co-ra pi-ra-ta mu-si-ca de-na-ro re-ga-lo fe-ri-ta vo-la-re ca-ro-ta su-si-na di-vi-sa ru-mo-re sa-po-re sa-po-ne pi-ne-ta lu-ma-ca te-so-ro ca-na-le co-lo-re bu-fa-lo po-li-po",
-    4:"po-mo-do-ro te-le-fo-no do-me-ni-ca a-ne-mo-ne a-ni-ma-le li-mo-na-ta pa-no-ra-ma ge-ne-ra-le ma-ca-ro-ni pe-pe-ro-ne ca-la-mi-ta co-co-me-ro fe-no-me-no su-pe-ra-re ca-na-ri-no se-mi-na-re na-vi-ga-re de-ci-ma-le mi-ne-ra-le ca-pi-ta-no"
-  };
-
-  var state={selected:{},syllCount:10,level:1,voiceMode:"free",gameType:"read",learnMode:"split",paused:false,speaking:false,phase:"sillabe",queue:[],index:0,answered:false};
-  var listenTimer=null;
+  var state={selected:{},syllCount:10,gameType:"listen",learnMode:"split"};
   var $=function(id){return document.getElementById(id);};
-  var consGrid=$("consGrid"),setupEl=$("setup"),playEl=$("play"),endEl=$("end");
-  var stage=$("stage"),display=$("display"),feedback=$("feedback"),listening=$("listening");
-  var phaseLabel=$("phaseLabel"),progress=$("progress");
-  var listenBtn=$("listenBtn"),micBtn=$("micBtn"),nextBtn=$("nextBtn");
-
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  var recognition=null,recognizing=false,voiceSupported=!!SR;
+  var consGrid=$("consGrid"),setupEl=$("setup");
 
   var allVoices=[];
   function loadVoices(){ if(!("speechSynthesis" in window))return; allVoices=window.speechSynthesis.getVoices()||[]; }
@@ -502,43 +375,8 @@
       b.classList.add("on"); state.syllCount=parseInt(b.dataset.n,10);
     });
   });
-  var segVoice=$("segVoice");
-  if(!voiceSupported){ state.voiceMode="off"; $("voiceHint").innerHTML="Questo browser non supporta il riconoscimento vocale: usa <b>Chrome</b>. Senza voce, il bambino legge e tu premi Avanti."; segVoice.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.vm==="off");}); }
-  segVoice.querySelectorAll("button").forEach(function(b){
-    b.addEventListener("click",function(){
-      if(!voiceSupported&&b.dataset.vm!=="off")return;
-      segVoice.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
-      b.classList.add("on"); state.voiceMode=b.dataset.vm;
-    });
-  });
-  $("segLevel").querySelectorAll("button").forEach(function(b){
-    b.addEventListener("click",function(){ setLevel(parseInt(b.dataset.l,10)); });
-  });
-  function setLevel(n){
-    state.level=n;
-    $("segLevel").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",parseInt(x.dataset.l,10)===n);});
-    refreshStart();
-  }
-  // le parole del livello che usano solo le consonanti scelte
-  function wordsFor(level){
-    return PAROLE[level].split(" ").filter(function(w){
-      return (w.match(/[^aeiou-]/g)||[]).every(function(c){return state.selected[c.toUpperCase()];});
-    });
-  }
-
-  function refreshStart(){
-    var none=Object.keys(state.selected).length===0;
-    var empty=!none&&state.gameType==="read"&&state.level>1&&wordsFor(state.level).length===0;
-    $("noWords").hidden=!empty; $("startBtn").disabled=none||empty;
-  }
-  $("startBtn").addEventListener("click",function(){ if(state.gameType==="listen")startListenGame(); else if(state.gameType==="learn")startLearn(); else startGame(); });
-  $("backBtn").addEventListener("click",toSetup);
-  $("changeBtn").addEventListener("click",toSetup);
-  $("againBtn").addEventListener("click",startGame);
-  $("levelUpBtn").addEventListener("click",function(){
-    setLevel(state.level+1);
-    if($("startBtn").disabled)toSetup(); else startGame();
-  });
+  function refreshStart(){ $("startBtn").disabled=Object.keys(state.selected).length===0; }
+  $("startBtn").addEventListener("click",function(){ if(state.gameType==="learn")startLearn(); else startListenGame(); });
 
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function selKeys(){return Object.keys(state.selected);}
@@ -549,49 +387,7 @@
       for(var i=0;i<sh.length&&res.length<state.syllCount;i++){ if(res.length===0||res[res.length-1]!==sh[i])res.push(sh[i]); } }
     return res.slice(0,state.syllCount);
   }
-  function buildWords(){ return shuffle(wordsFor(state.level)).slice(0,state.syllCount); }
-
-  function startGame(){
-    setupEl.style.display="none"; endEl.style.display="none"; playEl.style.display="block";
-    state.phase=state.level===1?"sillabe":"parole"; state.queue=state.level===1?buildSyllables():buildWords(); state.index=0; state.paused=false;
-    micBtn.style.display=state.voiceMode!=="off"?"inline-flex":"none"; micBtn.classList.remove("rec"); renderItem();
-  }
-  function toSetup(){ stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="none"; setupEl.style.display="block"; }
-
   function colorize(chunk){var html="";for(var i=0;i<chunk.length;i++){var ch=chunk[i];var cls=VOWELS.indexOf(ch.toLowerCase())>=0?"v":"c";html+='<span class="'+cls+'">'+ch+'</span>';}return html;}
-  function updateMicLabel(){
-    if(state.voiceMode==="off")return;
-    if(state.paused){micBtn.textContent="🎤 Riprendi";micBtn.classList.remove("rec");}else{micBtn.textContent="⏸ Pausa";}
-  }
-
-  function renderItem(){
-    state.answered=false; stage.className="stage";
-    feedback.textContent="";feedback.className="feedback"; listening.textContent="";
-    var isWord=state.phase==="parole", item=state.queue[state.index];
-    phaseLabel.textContent=isWord?"Parole":"Sillabe";
-    display.className="big"+(isWord?" word":"");
-    // le parole lunghe si rimpiccioliscono per stare nello schermo
-    display.style.fontSize=isWord?"min(96px, "+(80/item.replace(/-/g,"").length)+"vw)":"";
-    if(isWord){var html="";item.split("-").forEach(function(p){html+='<span class="syl">'+colorize(p)+'</span>';});display.innerHTML=html;}
-    else{display.innerHTML='<span class="syl">'+colorize(item)+'</span>';}
-    progress.innerHTML="";
-    for(var i=0;i<state.queue.length;i++){var d=document.createElement("div");d.className="dot"+(i<state.index?" done":"");progress.appendChild(d);}
-    nextBtn.textContent=(state.index===state.queue.length-1)?"Finisci 🎉":"Avanti ▶";
-    updateMicLabel();
-    maybeListen();
-  }
-  function next(){
-    stopRecognition(); clearTimeout(listenTimer);
-    if(state.index<state.queue.length-1){state.index++;renderItem();}
-    else{finish();}
-  }
-  function finish(){
-    stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="block";
-    $("endText").textContent=state.level===1?"Hai letto tutte le sillabe.":"Hai letto tutte le parole.";
-    $("levelUpBtn").hidden=state.level===4;
-  }
-  nextBtn.addEventListener("click",next);
-
   function speak(text,rate,times){
     if(!("speechSynthesis" in window))return;
     times=times||1;
@@ -599,112 +395,22 @@
       try{ window.speechSynthesis.cancel();
         var u=new SpeechSynthesisUtterance(text),vo=italianVoice();
         u.lang="it-IT";u.rate=rate||0.85;u.pitch=1; if(vo)u.voice=vo;
-        state.speaking=true; stopRecognition();
-        u.onend=function(){ state.speaking=false; if(times>1){ setTimeout(function(){ speak(text,rate,times-1); },380); } else { maybeListen(); } };
-        u.onerror=function(){state.speaking=false;maybeListen();};
+        u.onend=function(){ if(times>1)setTimeout(function(){ speak(text,rate,times-1); },380); };
         window.speechSynthesis.speak(u);
-      }catch(e){state.speaking=false;}
+      }catch(e){}
     };
     if(!allVoices.length){var t=0,iv=setInterval(function(){loadVoices();t++;if(allVoices.length||t>12){clearInterval(iv);doSpeak();}},100);}else doSpeak();
   }
-  listenBtn.addEventListener("click",function(){speak(state.queue[state.index].replace(/-/g,""));});
-
-  function norm(s){return (s||"").toLowerCase().replace(/[àáâä]/g,"a").replace(/[èéêë]/g,"e").replace(/[ìíîï]/g,"i").replace(/[òóôö]/g,"o").replace(/[ùúûü]/g,"u").replace(/[^a-z]/g,"");}
-  function tokensOf(str){return (str||"").split(/[\s'’.,!?;:]+/).map(norm).filter(Boolean);}
-  function isMatch(target,alternatives){
-    var t=norm(target); if(!t)return false;
-    for(var i=0;i<alternatives.length;i++){
-      var alt=alternatives[i];
-      if(norm(alt)===t)return true;
-      var toks=tokensOf(alt);
-      for(var j=0;j<toks.length;j++){ if(toks[j]===t)return true; }
-    }
-    return false;
-  }
-
-  // confronto tollerante: controlla TUTTE le alternative del motore;
-  // per le sillabe accetta anche se il suono riconosciuto inizia con la sillaba.
-  function matchCands(target,cands){
-    var t=norm(target); if(!t)return false;
-    var isSyll=(state.phase!=="parole");
-    for(var i=0;i<cands.length;i++){
-      var c=cands[i]; if(!c)continue;
-      if(c===t)return true;
-      if(isSyll && t.length>=2 && c.indexOf(t)===0)return true;
-    }
-    return false;
-  }
-  function collectCands(ev){
-    var cands=[],heard="";
-    for(var i=0;i<ev.results.length;i++){
-      var res=ev.results[i];
-      for(var j=0;j<res.length;j++){
-        var tx=res[j].transcript; if(j===0&&tx)heard=tx;
-        var whole=norm(tx); if(whole)cands.push(whole);
-        tokensOf(tx).forEach(function(x){cands.push(x);});
-      }
-    }
-    return {cands:cands,heard:heard};
-  }
-  function maybeListen(){
-    clearTimeout(listenTimer);
-    if(state.voiceMode==="free"&&!state.paused&&!state.answered&&!state.speaking&&playEl.style.display==="block"&&!recognizing){
-      listenTimer=setTimeout(beginRecognition,150);
-    }
-  }
-  function beginRecognition(){
-    if(!voiceSupported||recognizing||state.answered||state.voiceMode!=="free"||state.paused)return;
-    if(state.speaking){ try{window.speechSynthesis.cancel();}catch(e){} state.speaking=false; }
-    recognition=new SR(); recognition.lang="it-IT"; recognition.interimResults=true; recognition.maxAlternatives=10;
-    recognizing=true; micBtn.classList.add("rec"); listening.textContent="🎧 Ti ascolto…";
-    feedback.textContent=""; feedback.className="feedback"; if(stage.className==="stage retry")stage.className="stage";
-    recognition.onresult=function(ev){
-      var r=collectCands(ev), target=state.queue[state.index];
-      if(matchCands(target,r.cands)){ handleOk(); }
-      else { var last=ev.results[ev.results.length-1]; if(last&&last.isFinal&&r.heard)listening.textContent="Ho sentito: «"+r.heard+"»"; }
-    };
-    recognition.onerror=function(ev){
-      recognizing=false; micBtn.classList.remove("rec");
-      if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){ state.paused=true; updateMicLabel(); listening.textContent=""; feedback.textContent="Microfono non consentito: clicca il lucchetto 🔒 nella barra e consenti il microfono"; feedback.className="feedback retry"; }
-      else if(ev.error==="network"){ state.paused=true; updateMicLabel(); listening.textContent=""; feedback.textContent="Il riconoscimento ha bisogno di internet"; feedback.className="feedback retry"; }
-    };
-    recognition.onend=function(){
-      recognizing=false; if(!state.paused)micBtn.classList.remove("rec");
-      if(listening.textContent==="🎧 Ti ascolto…")listening.textContent="";
-      if(!state.answered)maybeListen();
-    };
-    try{recognition.start();}catch(e){recognizing=false;micBtn.classList.remove("rec");maybeListen();}
-  }
-  function handleOk(){
-    if(state.answered)return; state.answered=true;
-    stopRecognition(); listening.textContent="";
-    feedback.textContent="Bravo! ✅"; feedback.className="feedback ok"; stage.className="stage ok";
-    setTimeout(next,700);
-  }
-  function stopRecognition(){ if(recognition&&recognizing){try{recognition.abort();}catch(e){}} recognizing=false; if(!state.paused)micBtn.classList.remove("rec"); }
-  function micAction(){
-    if(state.voiceMode==="off")return;
-    state.paused=!state.paused;
-    if(state.paused){stopRecognition();clearTimeout(listenTimer);listening.textContent="⏸ In pausa";}
-    else{listening.textContent="";maybeListen();}
-    updateMicLabel();
-  }
-  micBtn.addEventListener("click",micAction);
 
   document.addEventListener("keydown",function(e){
     var sec=document.getElementById("tab-sillabe");
     if(!sec||sec.hidden)return;
-    if(playInv&&playInv.style.display==="block"){
+    if(playInv.style.display==="block"){
       if(e.code==="Space"){ e.preventDefault(); speak(inv.cons+VOWELS[inv.vi],0.5,2); }
-      return;
-    }
-    if(playLearn&&playLearn.style.display==="block"){
+    } else if(playLearn.style.display==="block"){
       if(e.code==="Space"){ e.preventDefault(); runLearn(); }
       else if(e.code==="Enter"){ e.preventDefault(); nextLearn(); }
-      return;
     }
-    if(playEl.style.display!=="block")return;
-    if(e.code==="Space"||e.code==="Enter"){ e.preventDefault(); next(); }
   });
 
   // ---- selettore tipo di gioco ----
@@ -714,7 +420,6 @@
       segGame.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
       b.classList.add("on"); state.gameType=b.dataset.g;
       learnModeWrap.style.display=(state.gameType==="learn")?"block":"none";
-      $("levelWrap").style.display=(state.gameType==="read")?"block":"none"; refreshStart();
     });
   });
   $("segLearnMode").querySelectorAll("button").forEach(function(b){
@@ -729,8 +434,7 @@
   var inv={cons:"",vi:0,round:0,total:10,score:0,answered:false};
 
   function startListenGame(){
-    setupEl.style.display="none"; endEl.style.display="none"; endI.style.display="none";
-    playEl.style.display="none"; playInv.style.display="block";
+    setupEl.style.display="none"; endI.style.display="none"; playInv.style.display="block";
     inv={cons:"",vi:0,round:0,total:state.syllCount,score:0,answered:false};
     nextInvRound();
   }
@@ -779,8 +483,8 @@
   var playLearn=$("playLearn"),endL=$("endL"),displayL=$("displayL"),feedbackL=$("feedbackL"),progressL=$("progressL"),nextBtnL=$("nextBtnL");
   var learn={queue:[],idx:0};
   function startLearn(){
-    setupEl.style.display="none"; endEl.style.display="none"; endI.style.display="none"; endL.style.display="none";
-    playEl.style.display="none"; playInv.style.display="none"; playLearn.style.display="block";
+    setupEl.style.display="none"; endI.style.display="none"; endL.style.display="none";
+    playInv.style.display="none"; playLearn.style.display="block";
     learn={queue:buildSyllables(),idx:0};
     renderLearn();
   }
@@ -840,7 +544,7 @@
   $("againBtnL").addEventListener("click",startLearn);
 
   window.__mods=window.__mods||{};
-  window.__mods.sillabe={stop:function(){state.paused=true;stopRecognition();clearTimeout(listenTimer);window.speechSynthesis&&window.speechSynthesis.cancel();}};
+  window.__mods.sillabe={stop:function(){window.speechSynthesis&&window.speechSynthesis.cancel();}};
 
   refreshStart();
 })();
@@ -1171,273 +875,6 @@
   window.__mods.testo={stop:function(){ window.speechSynthesis&&window.speechSynthesis.cancel(); stopRec(); micBtn.textContent="🎤 Inizia a leggere"; listenEl.textContent=""; }};
 
   loadText();
-})();
-</script>
-
-<!-- ======================= MODULO VERBI ======================= -->
-<script>
-(function(){
-  "use strict";
-
-  // ---------- motore di coniugazione ----------
-  var KEYS=["ind_pres","ind_impf","ind_pr","ind_fut","con_pres","con_impf","cond_pres","imp"];
-  var END={
-    are:{ind_pres:["o","i","a","iamo","ate","ano"],ind_impf:["avo","avi","ava","avamo","avate","avano"],ind_pr:["ai","asti","ò","ammo","aste","arono"],ind_fut:["erò","erai","erà","eremo","erete","eranno"],con_pres:["i","i","i","iamo","iate","ino"],con_impf:["assi","assi","asse","assimo","aste","assero"],cond_pres:["erei","eresti","erebbe","eremmo","ereste","erebbero"],imp:[null,"a","i","iamo","ate","ino"]},
-    ere:{ind_pres:["o","i","e","iamo","ete","ono"],ind_impf:["evo","evi","eva","evamo","evate","evano"],ind_pr:["ei","esti","é","emmo","este","erono"],ind_fut:["erò","erai","erà","eremo","erete","eranno"],con_pres:["a","a","a","iamo","iate","ano"],con_impf:["essi","essi","esse","essimo","este","essero"],cond_pres:["erei","eresti","erebbe","eremmo","ereste","erebbero"],imp:[null,"i","a","iamo","ete","ano"]},
-    ire:{ind_pres:["o","i","e","iamo","ite","ono"],ind_impf:["ivo","ivi","iva","ivamo","ivate","ivano"],ind_pr:["ii","isti","ì","immo","iste","irono"],ind_fut:["irò","irai","irà","iremo","irete","iranno"],con_pres:["a","a","a","iamo","iate","ano"],con_impf:["issi","issi","isse","issimo","iste","issero"],cond_pres:["irei","iresti","irebbe","iremmo","ireste","irebbero"],imp:[null,"i","a","iamo","ite","ano"]}
-  };
-  END.isc=JSON.parse(JSON.stringify(END.ire));
-  END.isc.ind_pres=["isco","isci","isce","iamo","ite","iscono"];
-  END.isc.con_pres=["isca","isca","isca","iamo","iate","iscano"];
-  END.isc.imp=[null,"isci","isca","iamo","ite","iscano"];
-
-  function areKind(inf){ if(/care$|gare$/.test(inf))return"hard"; if(/ciare$|giare$/.test(inf))return"dropi"; if(/iare$/.test(inf))return"iare"; return"plain"; }
-  function combineAre(stem,end,kind){ var e0=end[0];
-    if(kind==="hard")return (e0==="e"||e0==="i")?stem+"h"+end:stem+end;
-    if(kind==="dropi")return (e0==="e"||e0==="i")?stem.slice(0,-1)+end:stem+end;
-    if(kind==="iare")return (e0==="i")?stem.slice(0,-1)+end:stem+end;
-    return stem+end; }
-  function buildRegular(inf,group){
-    var stem=inf.slice(0,-3),E=END[group],kind=group==="are"?areKind(inf):null,simple={};
-    KEYS.forEach(function(k){ simple[k]=E[k].map(function(end){ if(end===null)return null; return group==="are"?combineAre(stem,end,kind):stem+end; }); });
-    var pp=group==="are"?stem+"ato":(group==="ere"?stem+"uto":stem+"ito");
-    var ger=group==="are"?stem+"ando":stem+"endo";
-    var ppres=group==="are"?stem+"ante":stem+"ente";
-    return {simple:simple,pp:pp,ger:ger,ppres:ppres};
-  }
-
-  var DB={
-    avere:{group:"ere",aux:"avere",pp:"avuto",ger:"avendo",ppres:"avente",irr:{ind_pres:["ho","hai","ha","abbiamo","avete","hanno"],ind_impf:["avevo","avevi","aveva","avevamo","avevate","avevano"],ind_pr:["ebbi","avesti","ebbe","avemmo","aveste","ebbero"],ind_fut:["avrò","avrai","avrà","avremo","avrete","avranno"],con_pres:["abbia","abbia","abbia","abbiamo","abbiate","abbiano"],con_impf:["avessi","avessi","avesse","avessimo","aveste","avessero"],cond_pres:["avrei","avresti","avrebbe","avremmo","avreste","avrebbero"],imp:[null,"abbi","abbia","abbiamo","abbiate","abbiano"]}},
-    essere:{group:"ere",aux:"essere",pp:"stato",ger:"essendo",ppres:"—",irr:{ind_pres:["sono","sei","è","siamo","siete","sono"],ind_impf:["ero","eri","era","eravamo","eravate","erano"],ind_pr:["fui","fosti","fu","fummo","foste","furono"],ind_fut:["sarò","sarai","sarà","saremo","sarete","saranno"],con_pres:["sia","sia","sia","siamo","siate","siano"],con_impf:["fossi","fossi","fosse","fossimo","foste","fossero"],cond_pres:["sarei","saresti","sarebbe","saremmo","sareste","sarebbero"],imp:[null,"sii","sia","siamo","siate","siano"]}},
-    andare:{group:"are",aux:"essere",pp:"andato",ger:"andando",ppres:"andante",irr:{ind_pres:["vado","vai","va","andiamo","andate","vanno"],ind_fut:["andrò","andrai","andrà","andremo","andrete","andranno"],cond_pres:["andrei","andresti","andrebbe","andremmo","andreste","andrebbero"],con_pres:["vada","vada","vada","andiamo","andiate","vadano"],imp:[null,"va'","vada","andiamo","andate","vadano"]}},
-    fare:{group:"are",aux:"avere",pp:"fatto",ger:"facendo",ppres:"facente",irr:{ind_pres:["faccio","fai","fa","facciamo","fate","fanno"],ind_impf:["facevo","facevi","faceva","facevamo","facevate","facevano"],ind_pr:["feci","facesti","fece","facemmo","faceste","fecero"],ind_fut:["farò","farai","farà","faremo","farete","faranno"],con_pres:["faccia","faccia","faccia","facciamo","facciate","facciano"],con_impf:["facessi","facessi","facesse","facessimo","faceste","facessero"],cond_pres:["farei","faresti","farebbe","faremmo","fareste","farebbero"],imp:[null,"fa'","faccia","facciamo","fate","facciano"]}},
-    dire:{group:"ire",aux:"avere",pp:"detto",ger:"dicendo",ppres:"dicente",irr:{ind_pres:["dico","dici","dice","diciamo","dite","dicono"],ind_impf:["dicevo","dicevi","diceva","dicevamo","dicevate","dicevano"],ind_pr:["dissi","dicesti","disse","dicemmo","diceste","dissero"],ind_fut:["dirò","dirai","dirà","diremo","direte","diranno"],con_pres:["dica","dica","dica","diciamo","diciate","dicano"],con_impf:["dicessi","dicessi","dicesse","dicessimo","diceste","dicessero"],cond_pres:["direi","diresti","direbbe","diremmo","direste","direbbero"],imp:[null,"di'","dica","diciamo","dite","dicano"]}},
-    bere:{group:"ere",aux:"avere",pp:"bevuto",ger:"bevendo",ppres:"bevente",irr:{ind_pres:["bevo","bevi","beve","beviamo","bevete","bevono"],ind_impf:["bevevo","bevevi","beveva","bevevamo","bevevate","bevevano"],ind_pr:["bevvi","bevesti","bevve","bevemmo","beveste","bevvero"],ind_fut:["berrò","berrai","berrà","berremo","berrete","berranno"],con_pres:["beva","beva","beva","beviamo","beviate","bevano"],con_impf:["bevessi","bevessi","bevesse","bevessimo","beveste","bevessero"],cond_pres:["berrei","berresti","berrebbe","berremmo","berreste","berrebbero"],imp:[null,"bevi","beva","beviamo","bevete","bevano"]}},
-    dare:{group:"are",aux:"avere",pp:"dato",ger:"dando",ppres:"dante",irr:{ind_pres:["do","dai","dà","diamo","date","danno"],ind_impf:["davo","davi","dava","davamo","davate","davano"],ind_pr:["diedi","desti","diede","demmo","deste","diedero"],ind_fut:["darò","darai","darà","daremo","darete","daranno"],con_pres:["dia","dia","dia","diamo","diate","diano"],con_impf:["dessi","dessi","desse","dessimo","deste","dessero"],cond_pres:["darei","daresti","darebbe","daremmo","dareste","darebbero"],imp:[null,"da'","dia","diamo","date","diano"]}},
-    stare:{group:"are",aux:"essere",pp:"stato",ger:"stando",ppres:"stante",irr:{ind_pres:["sto","stai","sta","stiamo","state","stanno"],ind_impf:["stavo","stavi","stava","stavamo","stavate","stavano"],ind_pr:["stetti","stesti","stette","stemmo","steste","stettero"],ind_fut:["starò","starai","starà","staremo","starete","staranno"],con_pres:["stia","stia","stia","stiamo","stiate","stiano"],con_impf:["stessi","stessi","stesse","stessimo","steste","stessero"],cond_pres:["starei","staresti","starebbe","staremmo","stareste","starebbero"],imp:[null,"sta'","stia","stiamo","state","stiano"]}},
-    venire:{group:"ire",aux:"essere",pp:"venuto",ger:"venendo",ppres:"—",irr:{ind_pres:["vengo","vieni","viene","veniamo","venite","vengono"],ind_pr:["venni","venisti","venne","venimmo","veniste","vennero"],ind_fut:["verrò","verrai","verrà","verremo","verrete","verranno"],con_pres:["venga","venga","venga","veniamo","veniate","vengano"],cond_pres:["verrei","verresti","verrebbe","verremmo","verreste","verrebbero"],imp:[null,"vieni","venga","veniamo","venite","vengano"]}},
-    uscire:{group:"ire",aux:"essere",pp:"uscito",ger:"uscendo",ppres:"—",irr:{ind_pres:["esco","esci","esce","usciamo","uscite","escono"],con_pres:["esca","esca","esca","usciamo","usciate","escano"],imp:[null,"esci","esca","usciamo","uscite","escano"]}},
-    potere:{group:"ere",aux:"avere",pp:"potuto",ger:"potendo",ppres:"potente",irr:{ind_pres:["posso","puoi","può","possiamo","potete","possono"],ind_fut:["potrò","potrai","potrà","potremo","potrete","potranno"],con_pres:["possa","possa","possa","possiamo","possiate","possano"],cond_pres:["potrei","potresti","potrebbe","potremmo","potreste","potrebbero"],imp:[null,null,null,null,null,null]}},
-    volere:{group:"ere",aux:"avere",pp:"voluto",ger:"volendo",ppres:"volente",irr:{ind_pres:["voglio","vuoi","vuole","vogliamo","volete","vogliono"],ind_pr:["volli","volesti","volle","volemmo","voleste","vollero"],ind_fut:["vorrò","vorrai","vorrà","vorremo","vorrete","vorranno"],con_pres:["voglia","voglia","voglia","vogliamo","vogliate","vogliano"],cond_pres:["vorrei","vorresti","vorrebbe","vorremmo","vorreste","vorrebbero"],imp:[null,"vogli","voglia","vogliamo","vogliate","vogliano"]}},
-    dovere:{group:"ere",aux:"avere",pp:"dovuto",ger:"dovendo",ppres:"—",irr:{ind_pres:["devo","devi","deve","dobbiamo","dovete","devono"],ind_fut:["dovrò","dovrai","dovrà","dovremo","dovrete","dovranno"],con_pres:["debba","debba","debba","dobbiamo","dobbiate","debbano"],cond_pres:["dovrei","dovresti","dovrebbe","dovremmo","dovreste","dovrebbero"],imp:[null,null,null,null,null,null]}},
-    sapere:{group:"ere",aux:"avere",pp:"saputo",ger:"sapendo",ppres:"sapiente",irr:{ind_pres:["so","sai","sa","sappiamo","sapete","sanno"],ind_pr:["seppi","sapesti","seppe","sapemmo","sapeste","seppero"],ind_fut:["saprò","saprai","saprà","sapremo","saprete","sapranno"],con_pres:["sappia","sappia","sappia","sappiamo","sappiate","sappiano"],cond_pres:["saprei","sapresti","saprebbe","sapremmo","sapreste","saprebbero"],imp:[null,"sappi","sappia","sappiamo","sappiate","sappiano"]}},
-    vedere:{group:"ere",aux:"avere",pp:"visto",ger:"vedendo",ppres:"—",irr:{ind_pr:["vidi","vedesti","vide","vedemmo","vedeste","videro"],ind_fut:["vedrò","vedrai","vedrà","vedremo","vedrete","vedranno"],cond_pres:["vedrei","vedresti","vedrebbe","vedremmo","vedreste","vedrebbero"]}}
-  };
-
-  var REG=[
-    ["parlare","are"],["guardare","are"],["amare","are"],["lavorare","are"],["cantare","are"],["portare","are"],["tornare","are"],["abitare","are"],["ascoltare","are"],["mangiare","are"],["giocare","are"],["cercare","are"],["pagare","are"],["studiare","are"],
-    ["credere","ere"],["temere","ere"],["ricevere","ere"],["vendere","ere"],["ripetere","ere"],["cedere","ere"],
-    ["dormire","ire"],["partire","ire"],["sentire","ire"],["seguire","ire"],["servire","ire"],
-    ["finire","isc"],["capire","isc"],["preferire","isc"],["pulire","isc"],["spedire","isc"],["costruire","isc"],["colpire","isc"],["unire","isc"]
-  ];
-  var FORCE={}; REG.forEach(function(r){FORCE[r[0]]=r[1];});
-  var VERBI_LIST=Object.keys(DB).concat(REG.map(function(r){return r[0];})).sort();
-
-  function inferGroup(inf){ if(/are$/.test(inf))return"are"; if(/ere$/.test(inf))return"ere"; if(/ire$/.test(inf))return"ire"; return null; }
-  function conjugate(inf){
-    inf=inf.toLowerCase().trim();
-    var entry=DB[inf], group=entry?entry.group:(FORCE[inf]||inferGroup(inf)), unknown=!entry&&!FORCE[inf];
-    if(!group)group="are";
-    var base=buildRegular(inf,group), simple={};
-    KEYS.forEach(function(k){ simple[k]=(entry&&entry.irr&&entry.irr[k])?entry.irr[k]:base.simple[k]; });
-    return {inf:inf,group:group,simple:simple,pp:(entry&&entry.pp)||base.pp,ger:(entry&&entry.ger)||base.ger,ppres:(entry&&entry.ppres)||base.ppres,aux:(entry&&entry.aux)||"avere",unknown:unknown};
-  }
-  function pluralPP(pp){return /o$/.test(pp)?pp.slice(0,-1)+"i":pp;}
-  var _auxCache={};
-  function auxSimple(aux){ if(!_auxCache[aux])_auxCache[aux]=conjugate(aux).simple; return _auxCache[aux]; }
-  function compound(key,aux,pp){ var a=auxSimple(aux); return a[key].map(function(f,i){ if(f===null)return null; var p=(aux==="essere"&&i>=3)?pluralPP(pp):pp; return f+" "+p; }); }
-  function formsFor(conj,key,isCompound){ return isCompound?compound(key,conj.aux,conj.pp):conj.simple[key]; }
-
-  var PRON=["io","tu","lui/lei","noi","voi","loro"];
-  var IMP_PRON=["—","tu","Lei","noi","voi","Loro"];
-  var MOODS={
-    indicativo:{label:"Indicativo",s:[["Presente","ind_pres"],["Imperfetto","ind_impf"],["Passato remoto","ind_pr"],["Futuro semplice","ind_fut"]],c:[["Passato prossimo","ind_pres"],["Trapassato prossimo","ind_impf"],["Trapassato remoto","ind_pr"],["Futuro anteriore","ind_fut"]]},
-    congiuntivo:{label:"Congiuntivo",s:[["Presente","con_pres"],["Imperfetto","con_impf"]],c:[["Passato","con_pres"],["Trapassato","con_impf"]]},
-    condizionale:{label:"Condizionale",s:[["Presente","cond_pres"]],c:[["Passato","cond_pres"]]},
-    imperativo:{label:"Imperativo",s:[["Presente","imp"]],c:[]},
-    indefiniti:{label:"Indefiniti"}
-  };
-  var MOOD_ORDER=["indicativo","congiuntivo","condizionale","imperativo","indefiniti"];
-
-  var $=function(id){return document.getElementById(id);};
-
-  // ---------- STUDIO ----------
-  var vSelect=$("vSelect"),vInput=$("vInput"),vMoods=$("vMoods"),vTable=$("vTable"),vWarn=$("vWarn");
-  var curMood="indicativo";
-  VERBI_LIST.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=v; vSelect.appendChild(o); });
-  vSelect.value=(VERBI_LIST.indexOf("essere")>=0?"essere":VERBI_LIST[0]);
-
-  MOOD_ORDER.forEach(function(m){ var b=document.createElement("button"); b.className="mtab"+(m===curMood?" on":""); b.dataset.m=m; b.textContent=MOODS[m].label; b.addEventListener("click",function(){ curMood=m; vMoods.querySelectorAll(".mtab").forEach(function(x){x.classList.toggle("on",x.dataset.m===m);}); doStudy(); }); vMoods.appendChild(b); });
-
-  function tenseCard(title,isImp,forms){
-    var pr=isImp?IMP_PRON:PRON, html='<div class="tense"><h5>'+title+'</h5>';
-    for(var i=0;i<6;i++){ if(forms[i]===null){ if(isImp)continue; html+='<div class="line"><span class="pro">'+pr[i]+'</span><span class="frm">—</span></div>'; continue; } html+='<div class="line"><span class="pro">'+pr[i]+'</span><span class="frm">'+forms[i]+'</span></div>'; }
-    return html+'</div>';
-  }
-  function lineCard(title,rows){ var html='<div class="tense"><h5>'+title+'</h5>'; rows.forEach(function(r){ html+='<div class="line"><span class="pro">'+r[0]+'</span><span class="frm">'+r[1]+'</span></div>'; }); return html+'</div>'; }
-
-  function doStudy(){
-    var verb=(vInput.value||vSelect.value||"").trim().toLowerCase();
-    if(!verb)return;
-    var c=conjugate(verb);
-    vWarn.hidden=!c.unknown;
-    if(c.unknown) vWarn.innerHTML="«"+verb+"» non è nel dizionario: l'ho coniugato come <b>regolare</b>. Se è irregolare, le forme potrebbero non essere esatte.";
-    if(curMood==="indefiniti"){
-      var auxGer=c.aux==="essere"?"essendo":"avendo";
-      var html='<div class="vcols"><div class="vcol">';
-      html+=lineCard("Infinito",[["Presente",c.inf],["Passato",c.aux+" "+c.pp]]);
-      html+=lineCard("Participio",[["Presente",c.ppres||"—"],["Passato",c.pp]]);
-      html+=lineCard("Gerundio",[["Presente",c.ger],["Passato",auxGer+" "+c.pp]]);
-      html+='</div></div>';
-      vTable.innerHTML=html;
-      return;
-    }
-    var M=MOODS[curMood], html='<div class="vcols">';
-    html+='<div class="vcol"><div class="ch">Tempi semplici</div>';
-    M.s.forEach(function(t){ html+=tenseCard(t[0],t[1]==="imp",formsFor(c,t[1],false)); });
-    html+='</div>';
-    html+='<div class="vcol"><div class="ch">Tempi composti</div>';
-    if(M.c.length){ M.c.forEach(function(t){ html+=tenseCard(t[0],false,formsFor(c,t[1],true)); });
-      if(c.aux==="essere") html+='<div class="vnote">Con <b>essere</b> il participio si accorda col soggetto: andato/a, andati/e.</div>';
-    } else { html+='<div class="vnote">L\'imperativo non ha tempi composti.</div>'; }
-    html+='</div></div>';
-    vTable.innerHTML=html;
-  }
-  vSelect.addEventListener("change",function(){ vInput.value=""; doStudy(); });
-  $("vGo").addEventListener("click",doStudy);
-  vInput.addEventListener("keydown",function(e){ if(e.code==="Enter"){e.preventDefault();doStudy();} });
-  doStudy();
-
-  // ---------- ESERCIZIO ----------
-  var eSelect=$("eSelect"),eInput=$("eInput"),eModo=$("eModo"),eTenses=$("eTenses"),eMode=$("eMode");
-  var ePrompt=$("ePrompt"),eBody=$("eBody"),eFeedback=$("eFeedback"),eScore=$("eScore");
-  var eQuiz=$("eQuiz"),eEnd=$("eEnd"),eCheck=$("eCheck"),eNext=$("eNext");
-  var exState={verb:"",conj:null,modo:"indicativo",mode:"mc",tenses:[],score:{ok:0,tot:0},cur:null};
-
-  VERBI_LIST.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=v; eSelect.appendChild(o); });
-  eSelect.value="parlare";
-  ["indicativo","congiuntivo","condizionale","imperativo"].forEach(function(m,idx){ var b=document.createElement("button"); b.dataset.m=m; b.textContent=MOODS[m].label; if(idx===0)b.classList.add("on"); b.addEventListener("click",function(){ eModo.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); exState.modo=m; buildTenseChecks(); }); eModo.appendChild(b); });
-
-  function moodTenses(m){ var M=MOODS[m], out=[]; M.s.forEach(function(t){out.push({label:t[0],key:t[1],compound:false});}); M.c.forEach(function(t){out.push({label:t[0],key:t[1],compound:true});}); return out; }
-  function buildTenseChecks(){
-    eTenses.innerHTML="";
-    moodTenses(exState.modo).forEach(function(t,i){
-      var id="et"+i, lab=document.createElement("label");
-      lab.innerHTML='<input type="checkbox" '+(i===0?"checked":"")+'> '+t.label;
-      lab.querySelector("input").dataset.key=t.key;
-      lab.querySelector("input").dataset.cmp=t.compound?"1":"0";
-      lab.querySelector("input").dataset.label=t.label;
-      eTenses.appendChild(lab);
-    });
-  }
-  buildTenseChecks();
-  eMode.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ eMode.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); exState.mode=b.dataset.m; }); });
-
-  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  function nrm(s){return (s||"").toLowerCase().trim().replace(/[’`]/g,"'").replace(/\s+/g," ");}
-  function allForms(conj){
-    var out=[]; MOOD_ORDER.forEach(function(m){ if(m==="indefiniti")return; moodTenses(m).forEach(function(t){ formsFor(conj,t.key,t.compound).forEach(function(f){ if(f&&out.indexOf(f)<0)out.push(f); }); }); }); return out;
-  }
-
-  $("eStart").addEventListener("click",function(){
-    var verb=(eInput.value||eSelect.value||"").trim().toLowerCase();
-    if(!verb)return;
-    var chosen=[];
-    eTenses.querySelectorAll("input:checked").forEach(function(ch){ chosen.push({label:ch.dataset.label,key:ch.dataset.key,compound:ch.dataset.cmp==="1"}); });
-    if(!chosen.length){ eFeedback.className="efeedback no"; eFeedback.textContent="Scegli almeno un tempo."; eQuiz.hidden=false; eEnd.hidden=true; eBody.innerHTML=""; ePrompt.textContent=""; return; }
-    exState.verb=verb; exState.conj=conjugate(verb);
-    // tieni solo i tempi che hanno almeno una forma
-    exState.tenses=chosen.filter(function(t){ return formsFor(exState.conj,t.key,t.compound).some(function(f){return !!f;}); });
-    if(!exState.tenses.length){ eFeedback.className="efeedback no"; eFeedback.textContent="Questo verbo non ha i tempi scelti."; return; }
-    exState.score={ok:0,tot:0};
-    eEnd.hidden=true; eQuiz.hidden=false;
-    nextQuestion();
-  });
-
-  function updateScore(){ eScore.textContent="Punteggio: "+exState.score.ok+"/"+exState.score.tot; }
-
-  function nextQuestion(){
-    eFeedback.textContent=""; eFeedback.className="efeedback"; eBody.innerHTML=""; eCheck.hidden=true;
-    var c=exState.conj;
-    var t=exState.tenses[Math.floor(Math.random()*exState.tenses.length)];
-    var forms=formsFor(c,t.key,t.compound);
-    var persons=[]; for(var i=0;i<6;i++) if(forms[i])persons.push(i);
-    var isImp=(t.key==="imp");
-    if(exState.mode==="mc"){
-      var p=persons[Math.floor(Math.random()*persons.length)];
-      var correct=forms[p];
-      var pool=allForms(c).filter(function(f){return f!==correct;});
-      var distr=shuffle(pool).slice(0,3);
-      var opts=shuffle([correct].concat(distr));
-      exState.cur={type:"mc",correct:correct};
-      var pr=isImp?IMP_PRON[p]:PRON[p];
-      ePrompt.innerHTML=cap(exState.verb)+' · <span class="em">'+MOODS[exState.modo].label+'</span> · '+t.label+' · <b>('+pr+')</b>';
-      var grid=document.createElement("div"); grid.className="eopts";
-      opts.forEach(function(o){ var b=document.createElement("button"); b.className="eopt"; b.textContent=o; b.addEventListener("click",function(){ mcAnswer(b,o,correct,grid); }); grid.appendChild(b); });
-      eBody.appendChild(grid);
-    } else {
-      exState.cur={type:"fill",forms:forms,isImp:isImp};
-      ePrompt.innerHTML=cap(exState.verb)+' · <span class="em">'+MOODS[exState.modo].label+'</span> · '+t.label;
-      var wrap=document.createElement("div"); wrap.className="efill";
-      var pr2=isImp?IMP_PRON:PRON;
-      for(var k=0;k<6;k++){
-        var row=document.createElement("div"); row.className="frow"; row.dataset.i=k;
-        if(forms[k]===null){ row.innerHTML='<span class="pro">'+pr2[k]+'</span><span class="frm" style="color:var(--soft)">—</span>'; }
-        else { row.innerHTML='<span class="pro">'+pr2[k]+'</span><input type="text" autocomplete="off"><span class="sol"></span>'; }
-        wrap.appendChild(row);
-      }
-      eBody.appendChild(wrap);
-      eCheck.hidden=false;
-    }
-    updateScore();
-  }
-  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-
-  function mcAnswer(btn,chosen,correct,grid){
-    grid.querySelectorAll("button").forEach(function(b){ b.disabled=true; if(b.textContent===correct)b.classList.add("ok"); });
-    exState.score.tot++;
-    if(chosen===correct){ exState.score.ok++; eFeedback.className="efeedback ok"; eFeedback.textContent="Giusto! ✅"; }
-    else { btn.classList.add("no"); eFeedback.className="efeedback no"; eFeedback.textContent="Sbagliato — la risposta giusta è «"+correct+"»"; }
-    updateScore();
-  }
-  eCheck.addEventListener("click",function(){
-    if(!exState.cur||exState.cur.type!=="fill")return;
-    var forms=exState.cur.forms, rows=eBody.querySelectorAll(".frow"), allOk=true, answered=false;
-    rows.forEach(function(row){
-      var i=parseInt(row.dataset.i,10); if(forms[i]===null)return;
-      answered=true;
-      var inp=row.querySelector("input"), sol=row.querySelector(".sol");
-      if(nrm(inp.value)===nrm(forms[i])){ row.classList.add("ok"); row.classList.remove("no"); sol.textContent="✓"; }
-      else { row.classList.add("no"); row.classList.remove("ok"); sol.textContent=forms[i]; allOk=false; }
-    });
-    if(!answered)return;
-    exState.score.tot++; if(allOk)exState.score.ok++;
-    eFeedback.className="efeedback "+(allOk?"ok":"no");
-    eFeedback.textContent=allOk?"Tutte giuste! ✅":"Controlla le forme in rosso";
-    eCheck.hidden=true;
-    updateScore();
-  });
-  eNext.addEventListener("click",nextQuestion);
-  $("eStop").addEventListener("click",function(){
-    eQuiz.hidden=true; eEnd.hidden=false;
-    var s=exState.score, acc=s.tot?Math.round(s.ok/s.tot*100):0;
-    $("eEndTitle").textContent=acc>=80?"Ottimo!":acc>=50?"Bene!":"Continua ad allenarti!";
-    $("eEndStats").textContent="Risposte giuste: "+s.ok+" su "+s.tot+(s.tot?("  ·  "+acc+"%"):"");
-  });
-  $("eAgain").addEventListener("click",function(){ eEnd.hidden=true; eQuiz.hidden=true; });
-
-  // sotto-navigazione Studio/Esercizio
-  document.querySelectorAll(".vtab").forEach(function(b){
-    b.addEventListener("click",function(){
-      document.querySelectorAll(".vtab").forEach(function(x){x.classList.toggle("on",x===b);});
-      var v=b.dataset.v;
-      $("v-studio").hidden=(v!=="studio");
-      $("v-eser").hidden=(v!=="esercizio");
-    });
-  });
-
-  window.__mods=window.__mods||{};
-  window.__mods.verbi={stop:function(){}};
 })();
 </script>
 

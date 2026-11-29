@@ -13,20 +13,44 @@
   <header>
     <span class="occhiello">Le nostre lezioni</span>
     <h1><span class="simbolo" aria-hidden="true">🎒</span> Studiamo <em>insieme</em></h1>
-    <p>Scegli che cosa vuoi ripassare</p>
+    <p>Giochi ed esercizi per ripassare</p>
     <div class="strati" aria-hidden="true">
       <i style="--s:#8b5cf6"></i><i style="--s:#d99a2b"></i><i style="--s:#35a35c"></i><i style="--s:#2c93c9"></i><i style="--s:#e0583c"></i>
     </div>
   </header>
-  <main id="classi"></main>
+  <main>
+    <section class="scheda">
+      <h2>👋 Come si usa</h2>
+      <ul class="fatti" style="--c:#5b3df5">
+        <li><span>1️⃣</span><span>Cerca la tua <strong>classe</strong> qui sotto.</span></li>
+        <li><span>2️⃣</span><span>Tocca <strong>ℹ️ Come funziona</strong> per capire che cosa puoi fare.</span></li>
+        <li><span>3️⃣</span><span>Tocca il <strong>disegno</strong> per aprire l'app.</span></li>
+        <li><span>🏠</span><span>Per tornare qui, tocca <strong>Tutte le lezioni</strong> in alto (nelle tabelline può esserci solo la casetta).</span></li>
+      </ul>
+    </section>
+    <div id="classi"></div>
+    <details class="scheda">
+      <summary>👨‍👩‍👧 Per i grandi</summary>
+      <ul>
+        <li>Non servono account: basta aprire la pagina con un browser aggiornato e la connessione a internet.</li>
+        <li>I progressi restano nel browser del dispositivo: chi usa lo stesso li condivide, e non passano da un dispositivo all'altro. Cancellando i dati di navigazione si perdono.</li>
+        <li>Salvano i progressi le tabelline e il Viaggio nel Tempo; la montagna, le sillabe e i verbi no.</li>
+        <li>La lettura ad alta voce usa le voci del dispositivo: controlla che il volume sia acceso.</li>
+        <li>Per le app che ascoltano chi legge, consenti l'uso del microfono (Chrome o Safari).</li>
+      </ul>
+    </details>
+  </main>
   <script src="catalogo.js"></script>
   <script>
     const scheda = (l) => `
-      <a class="scheda" href="${l.link}" style="--c:${l.colore}">
-        <b class="grande" aria-hidden="true">${l.icona}</b>
-        <strong>${l.titolo}</strong>
-        <small>${l.materia}</small>
-      </a>`;
+      <article class="scheda" style="--c:${l.colore}">
+        <a href="${l.link}">
+          <b class="grande" aria-hidden="true">${l.icona}</b>
+          <strong>${l.titolo}</strong>
+          <small>${l.materia}</small>
+        </a>
+        ${l.come ? `<details><summary>ℹ️ Come funziona</summary><ul>${l.come.map((riga) => `<li>${riga}</li>`).join("")}</ul></details>` : ""}
+      </article>`;
     const classi = [...new Set(CATALOGO.map((l) => l.classe))].sort((a, b) => a - b);
     document.getElementById("classi").innerHTML = classi.map((c) => `
       <section>

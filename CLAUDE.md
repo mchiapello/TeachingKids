@@ -5,7 +5,7 @@ Piccole app web in italiano per far studiare i ragazzi, pubblicabili con GitHub 
 - Per creare o modificare una lezione usa la skill `nuova-lezione`.
 - `lezioni/<nome>/` lezioni nuove; `comune/` motore e stile condivisi; `catalogo.js` elenco
   della pagina iniziale.
-- `ereGeologiche/`, `PianteAnimaliMontagna/`, `Sillabe/` sono app precedenti al modello:
+- `ereGeologiche/`, `PianteAnimaliMontagna/`, `Sillabe/`, `Verbi/` sono app precedenti al modello:
   non convertirle né modificarle se non viene chiesto.
 - `tabelline/` è la versione solo browser di MathQuest (progetto separato in
   `~/Documents/misc/tabelline`, con server Python). Ha una grafica sua: lasciala com'è.

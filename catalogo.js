@@ -1,8 +1,43 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
-// Le più nuove in cima.
+// Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
-  { classe: 3, titolo: "La galassia delle tabelline", materia: "Matematica", icona: "🪐", colore: "#e0583c", link: "tabelline/index.html" },
-  { classe: 3, titolo: "Viaggio nel Tempo", materia: "Scienze", icona: "🌍", colore: "#5b3df5", link: "ereGeologiche/index.html" },
-  { classe: 3, titolo: "Piante e animali della montagna", materia: "Geografia", icona: "⛰️", colore: "#14598c", link: "PianteAnimaliMontagna/index.html" },
-  { classe: 1, titolo: "Leggo: sillabe, testo e verbi", materia: "Italiano", icona: "📚", colore: "#7c3aed", link: "Sillabe/leggo-le-sillabe.html" }
+  { classe: 3, titolo: "I verbi", materia: "Italiano", icona: "🔤", colore: "#7c3aed", link: "Verbi/index.html",
+    come: [
+      "<strong>📖 Studio:</strong> scegli o scrivi un verbo e guarda come si coniuga, modo per modo.",
+      "<strong>✏️ Esercizio:</strong> scegli il verbo, il modo e i tempi da allenare.",
+      "Puoi rispondere scegliendo tra più risposte oppure completando le 6 persone."
+    ] },
+  { classe: 3, titolo: "La galassia delle tabelline", materia: "Matematica", icona: "🪐", colore: "#e0583c", link: "tabelline/index.html",
+    come: [
+      "<strong>Pianeti:</strong> ogni pianeta è una tabellina. Toccane uno e scegli come giocare.",
+      "<strong>🚀 Explorer</strong> per imparare, <strong>📅 Missione del Giorno</strong> per ripassare, <strong>⚡ Speed Run</strong> per fare più risposte che puoi in 60 secondi.",
+      "<strong>⚔️ Boss Battle:</strong> con almeno 8 risposte giuste su 10 conquisti il pianeta ★.",
+      "<strong>🎯 Allenamento libero:</strong> scegli tabelline, numero di domande e timer. Se serve, puoi tenere la tabellina in vista.",
+      "<strong>🏆 Galaxy Cup:</strong> domande miste da tutte le tabelline.",
+      "<strong>✏️ Allenamento e verifica</strong> (in fondo alla mappa): esercizi, verifica di 20 domande e statistiche.",
+      "<strong>📊 Progressi:</strong> monete, medaglie, giorni di fila e mappa delle tabelline da ripassare."
+    ] },
+  { classe: 3, titolo: "Viaggio nel Tempo", materia: "Scienze", icona: "🌍", colore: "#5b3df5", link: "ereGeologiche/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> scegli un'era, leggi la scheda o ascoltala.",
+      "<strong>🧬 L'uomo:</strong> le schede sull'evoluzione umana, con i giochi «Metti in ordine» e «Chi sono?».",
+      "<strong>🎲 Gioca:</strong> metti in ordine le ere oppure indovina in quale era succede un fatto.",
+      "<strong>✅ Quiz:</strong> scegli quante domande fare, su tutto o su un solo argomento. Alla fine puoi rifare quelle sbagliate.",
+      "<strong>🎤 Interrogazione:</strong> racconta un'era ad alta voce, poi con un adulto segna che cosa hai detto.",
+      "<strong>⭐ Progressi:</strong> mostra che cosa hai già imparato."
+    ] },
+  { classe: 3, titolo: "Piante e animali della montagna", materia: "Geografia", icona: "⛰️", colore: "#14598c", link: "PianteAnimaliMontagna/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> tocca un pezzo della montagna per scoprire animali e piante di quell'altezza. Puoi anche ascoltare.",
+      "<strong>🧩 Dove vivo?</strong> guarda la carta e tocca il punto giusto della montagna.",
+      "<strong>❓ Quiz:</strong> rispondi alle domande e ripeti quelle sbagliate.",
+      "<strong>🎤 Interrogazione:</strong> rispondi a voce; poi un adulto controlla e dice com'è andata."
+    ] },
+  { classe: 1, titolo: "Leggo: sillabe e testo", materia: "Italiano", icona: "📚", colore: "#7c3aed", link: "Sillabe/leggo-le-sillabe.html",
+    come: [
+      "<strong>📖 Sillabe:</strong> scegli le consonanti, quante sillabe fare e uno dei due giochi.",
+      "<strong>Ascolto e scelgo:</strong> ascolta la sillaba e toccala.",
+      "<strong>Imparo:</strong> l'app mostra la sillaba e la legge piano.",
+      "<strong>📚 Testo:</strong> leggi un racconto ad alta voce: l'app segna le parole da correggere e controlla le pause."
+    ] }
 ];
