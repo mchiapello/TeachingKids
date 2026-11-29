@@ -51,6 +51,8 @@ header {
     radial-gradient(1px 1px at 40% 14%, #fff 50%, transparent 51%),
     linear-gradient(160deg, var(--testa-1) 0%, var(--testa-2) 55%, var(--testa-3) 100%);
 }
+.casa { display: block; width: max-content; margin: 0 0 14px; padding: 8px 16px; border-radius: 99px; background: #fff; color: #1d1b3a; font-family: var(--titoli); font-size: .95rem; font-weight: 600; text-decoration: none; }
+.casa:focus-visible { outline: 4px solid var(--sole); outline-offset: 2px; }
 .occhiello {
   display: inline-block;
   font-size: .8rem;

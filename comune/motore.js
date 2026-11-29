@@ -50,14 +50,14 @@ function costruisciPagina() {
 
   document.body.innerHTML = `
     <header>
+      <a class="casa" href="../../index.html">🏠 Tutte le lezioni</a>
       <span class="occhiello">${L.occhiello}</span>
       <h1><span class="simbolo" aria-hidden="true">${L.icona}</span> ${L.titolo}</h1>
       <p>${L.sottotitolo}</p>
       <div class="strati" aria-hidden="true">${strati}</div>
     </header>
     <nav>${voci.map(([id, icona, nome]) => `<button data-pagina="${id}"><span>${icona}</span> ${nome}</button>`).join("")}</nav>
-    <main id="contenuto"></main>
-    <p class="centro"><a href="../../index.html">🏠 Tutte le lezioni</a></p>`;
+    <main id="contenuto"></main>`;
 }
 
 costruisciPagina();

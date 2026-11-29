@@ -19,7 +19,8 @@ Per una lezione nuova si scrivono solo dati e immagini: aspetto e sezioni sono g
    (minuscole e trattini).
 3. **Contenuti** in `lezione.js` (regole sotto).
 4. **Immagini** in `lezioni/<nome-breve>/immagini/` (regole sotto).
-5. **Catalogo.** Aggiungi la lezione in cima a `catalogo.js`.
+5. **Catalogo.** Aggiungi la lezione in cima a `catalogo.js`, con `classe` (numero della
+   classe elementare, per esempio `1` o `3`): la pagina iniziale raggruppa per classe.
 6. **Controllo.** `node .claude/skills/nuova-lezione/controlla.js lezioni/<nome-breve>`
    deve dare 0 errori.
 7. **Prova.** Apri la pagina nel browser (va bene anche un browser senza finestra) e guarda
