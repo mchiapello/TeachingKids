@@ -33,11 +33,11 @@ const CATALOGO = [
       "<strong>❓ Quiz:</strong> rispondi alle domande e ripeti quelle sbagliate.",
       "<strong>🎤 Interrogazione:</strong> rispondi a voce; poi un adulto controlla e dice com'è andata."
     ] },
-  { classe: 1, titolo: "Leggo: sillabe e testo", materia: "Italiano", icona: "📚", colore: "#7c3aed", link: "Sillabe/leggo-le-sillabe.html",
+  { classe: 1, titolo: "Leggo le sillabe", materia: "Italiano", icona: "📚", colore: "#7c3aed", link: "Sillabe/leggo-le-sillabe.html",
     come: [
-      "<strong>📖 Sillabe:</strong> scegli le consonanti, quante sillabe fare e uno dei due giochi.",
+      "Scegli le consonanti, quante prove fare e uno dei tre giochi.",
+      "<strong>Leggo io:</strong> leggi ad alta voce con l'aiuto di un adulto. 4 livelli, dalle sillabe alle parole di 2, 3 e 4 sillabe.",
       "<strong>Ascolto e scelgo:</strong> ascolta la sillaba e toccala.",
-      "<strong>Imparo:</strong> l'app mostra la sillaba e la legge piano.",
-      "<strong>📚 Testo:</strong> leggi un racconto ad alta voce: l'app segna le parole da correggere e controlla le pause."
+      "<strong>Imparo:</strong> l'app mostra la sillaba e la legge piano."
     ] }
 ];
