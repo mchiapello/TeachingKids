@@ -164,6 +164,11 @@
   .efill .frow .sol{font-size:13px;color:var(--ok);font-weight:700;min-width:90px;}
   .efeedback{text-align:center;font-weight:800;font-size:18px;min-height:24px;margin:12px 0;}
   .efeedback.ok{color:var(--ok);} .efeedback.no{color:var(--err);}
+  .seg.livelli{display:grid;grid-template-columns:repeat(2,1fr);}
+  .seg.livelli button small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:2px;}
+  .big.word{justify-content:center;max-width:100%;}
+  .big.word .syl{border-bottom:5px solid var(--line);padding-bottom:6px;}
+  @media(max-width:520px){.big.word{gap:8px;letter-spacing:0;}.big.word .syl{padding-left:0;padding-right:0;}}
   [hidden]{display:none !important;}
   .casa{display:block;width:max-content;margin:0 0 14px;padding:8px 16px;border-radius:999px;background:#fff;color:#17324d;font-family:inherit;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px #0001;}
 </style>
@@ -189,9 +194,17 @@
         <button data-g="read" class="on">Leggo io</button>
         <button data-g="listen">Ascolto e scelgo</button>
         <button data-g="learn">Imparo</button>
-        <button data-g="words">Parole</button>
       </div>
-      <div class="hint" style="margin-top:6px">«Leggo io»: il bambino legge le sillabe. «Ascolto e scelgo»: l'app pronuncia una sillaba e il bambino la sceglie fra 5. «Imparo»: l'app mostra e legge lentamente la sillaba.</div>
+      <div class="hint" style="margin-top:6px">«Leggo io»: il bambino legge sillabe o parole. «Ascolto e scelgo»: l'app pronuncia una sillaba e il bambino la sceglie fra 5. «Imparo»: l'app mostra e legge lentamente la sillaba.</div>
+      <div id="levelWrap">
+        <div class="label">Difficoltà di «Leggo io»</div>
+        <div class="seg livelli" id="segLevel">
+          <button data-l="1" class="on">1 · Sillabe<small>LA</small></button>
+          <button data-l="2">2 · Parole corte<small>ME-LA</small></button>
+          <button data-l="3">3 · Parole medie<small>A-TO-MO</small></button>
+          <button data-l="4">4 · Parole lunghe<small>PO-MO-DO-RO</small></button>
+        </div>
+      </div>
       <div id="learnModeWrap" style="display:none;margin-top:8px">
         <div class="seg" id="segLearnMode">
           <button data-lm="split" class="on">Scomposta (L · A · LA)</button>
@@ -216,11 +229,11 @@
 
       <div class="label">3 · Lettura ad alta voce 🎤</div>
       <div class="seg" id="segVoice">
-        <button data-vm="ptt" class="on">Barra spaziatrice</button>
-        <button data-vm="free">A mani libere</button>
+        <button data-vm="free" class="on">A mani libere</button>
         <button data-vm="off">Senza voce</button>
       </div>
-      <div class="hint" id="voiceHint" style="margin-top:8px">Con <b>barra spaziatrice</b>: il bambino preme la barra, legge, e l'app dice OK o no (consigliato per le sillabe: più veloce e preciso). Serve il microfono: apri in <b>Chrome</b> o <b>Safari</b>.</div>
+      <div class="hint" id="voiceHint" style="margin-top:8px">Con <b>mani libere</b>: il bambino legge e l'app ascolta da sola. Serve il microfono: apri in <b>Chrome</b> o <b>Safari</b>.</div>
+      <div class="vwarn" id="noWords" hidden>Con queste consonanti non ci sono parole di questo livello: scegline altre.</div>
 
       <button class="start" id="startBtn">Inizia ▶</button>
     </div>
@@ -246,9 +259,10 @@
     <div id="end" class="card done-card" style="display:none">
       <div class="emoji">🎉</div>
       <h2>Bravissimo!</h2>
-      <p>Hai letto tutte le sillabe e le parole.</p>
+      <p id="endText"></p>
       <div class="controls">
-        <button class="pill next" id="againBtn">Ancora ▶</button>
+        <button class="pill next" id="levelUpBtn">Livello successivo ▶</button>
+        <button class="pill" id="againBtn">Ancora ▶</button>
         <button class="pill" id="changeBtn">Cambia lettere</button>
       </div>
     </div>
@@ -308,31 +322,6 @@
       </div>
     </div>
 
-    <!-- modalità Parole: leggi parole di 2 sillabe -->
-    <div id="playWords" class="play" style="display:none">
-      <div class="topbar">
-        <button class="back" id="backBtnW">‹ Cambia lettere</button>
-        <div class="phase">Parole</div>
-        <div class="progress" id="progressW"></div>
-      </div>
-      <div class="stage" id="stageW">
-        <div class="big word" id="displayW"></div>
-      </div>
-      <div class="controls">
-        <button class="pill" id="listenW">🔊 Ascolta</button>
-        <button class="pill next" id="nextBtnW">Avanti ▶</button>
-      </div>
-    </div>
-
-    <div id="endW" class="card done-card" style="display:none">
-      <div class="emoji">🎉</div>
-      <h2>Bravissimo!</h2>
-      <p>Hai letto tutte le parole.</p>
-      <div class="controls">
-        <button class="pill next" id="againBtnW">Ancora ▶</button>
-        <button class="pill" id="changeBtnW">Cambia lettere</button>
-      </div>
-    </div>
   </section>
 
   <!-- ============ TAB TESTO ============ -->
@@ -453,34 +442,14 @@
     {k:"G",facile:false,note:"ge/gi dolci"},
     {k:"Z",facile:false}
   ];
-  var PAROLE = [
-    {w:"mela",c:["M","L"]},{w:"melo",c:["M","L"]},{w:"mola",c:["M","L"]},
-    {w:"lama",c:["L","M"]},{w:"lima",c:["L","M"]},{w:"mula",c:["M","L"]},
-    {w:"mano",c:["M","N"]},{w:"luna",c:["L","N"]},{w:"lana",c:["L","N"]},
-    {w:"rana",c:["R","N"]},{w:"tana",c:["T","N"]},{w:"pane",c:["P","N"]},
-    {w:"cane",c:["C","N"]},{w:"vino",c:["V","N"]},{w:"nave",c:["N","V"]},
-    {w:"nido",c:["N","D"]},{w:"naso",c:["N","S"]},{w:"nano",c:["N"]},
-    {w:"mare",c:["M","R"]},{w:"muro",c:["M","R"]},{w:"moro",c:["M","R"]},
-    {w:"remo",c:["R","M"]},{w:"ramo",c:["R","M"]},{w:"rima",c:["R","M"]},
-    {w:"pera",c:["P","R"]},{w:"faro",c:["F","R"]},{w:"toro",c:["T","R"]},
-    {w:"tiro",c:["T","R"]},{w:"caro",c:["C","R"]},{w:"coro",c:["C","R"]},
-    {w:"rosa",c:["R","S"]},{w:"riso",c:["R","S"]},{w:"vaso",c:["V","S"]},
-    {w:"mese",c:["M","S"]},{w:"peso",c:["P","S"]},{w:"base",c:["B","S"]},
-    {w:"sale",c:["S","L"]},{w:"sole",c:["S","L"]},{w:"seta",c:["S","T"]},
-    {w:"sete",c:["S","T"]},{w:"pala",c:["P","L"]},{w:"pila",c:["P","L"]},
-    {w:"pelo",c:["P","L"]},{w:"polo",c:["P","L"]},{w:"lupo",c:["L","P"]},
-    {w:"tela",c:["T","L"]},{w:"telo",c:["T","L"]},{w:"filo",c:["F","L"]},
-    {w:"velo",c:["V","L"]},{w:"vela",c:["V","L"]},{w:"volo",c:["V","L"]},
-    {w:"gola",c:["G","L"]},{w:"lago",c:["L","G"]},{w:"riga",c:["R","G"]},
-    {w:"ruga",c:["R","G"]},{w:"rete",c:["R","T"]},{w:"vita",c:["V","T"]},
-    {w:"moto",c:["M","T"]},{w:"moda",c:["M","D"]},{w:"dama",c:["D","M"]},
-    {w:"dita",c:["D","T"]},{w:"topo",c:["T","P"]},{w:"tipo",c:["T","P"]},
-    {w:"tuba",c:["T","B"]},{w:"tema",c:["T","M"]},{w:"fumo",c:["F","M"]},
-    {w:"fama",c:["F","M"]},{w:"bere",c:["B","R"]},{w:"papa",c:["P"]},
-    {w:"pepe",c:["P"]},{w:"dado",c:["D"]}
-  ];
+  // parole divise in sillabe, raggruppate per livello (2, 3 e 4 sillabe)
+  var PAROLE = {
+    2:"me-la me-lo mo-la la-ma li-ma mu-la ma-no lu-na la-na ra-na ta-na pa-ne ca-ne vi-no na-ve ni-do na-so na-no ma-re mu-ro re-mo ra-mo ri-ma pe-ra fa-ro to-ro ti-ro ca-ro co-ro ro-sa ri-so va-so me-se pe-so ba-se sa-le so-le se-ta se-te pa-la pi-la pe-lo po-lo lu-po te-la fi-lo ve-lo ve-la vo-lo go-la la-go ri-ga ru-ga re-te vi-ta mo-to mo-da da-ma di-ta to-po ti-po tu-ba te-ma fu-mo fa-ma be-re pa-pa pe-pe da-do a-pe u-va o-ca a-la o-ro a-go o-ra u-no a-mo zi-o",
+    3:"a-to-mo a-mi-co o-li-va e-li-ca i-so-la u-li-vo a-ni-ma a-re-na a-ce-to e-ro-e e-sa-me u-mi-do i-do-lo o-pe-ra ba-na-na pa-ta-ta sa-la-me ca-mi-no pa-pe-ra me-lo-ne li-mo-ne ta-vo-lo nu-vo-la ma-ti-ta mo-ne-ta se-ra-ta ge-la-to fa-ri-na pe-co-ra pi-ra-ta mu-si-ca de-na-ro re-ga-lo fe-ri-ta vo-la-re ca-ro-ta su-si-na di-vi-sa ru-mo-re sa-po-re sa-po-ne pi-ne-ta lu-ma-ca te-so-ro ca-na-le co-lo-re bu-fa-lo po-li-po",
+    4:"po-mo-do-ro te-le-fo-no do-me-ni-ca a-ne-mo-ne a-ni-ma-le li-mo-na-ta pa-no-ra-ma ge-ne-ra-le ma-ca-ro-ni pe-pe-ro-ne ca-la-mi-ta co-co-me-ro fe-no-me-no su-pe-ra-re ca-na-ri-no se-mi-na-re na-vi-ga-re de-ci-ma-le mi-ne-ra-le ca-pi-ta-no"
+  };
 
-  var state={selected:{},syllCount:10,voiceMode:"ptt",gameType:"read",learnMode:"split",paused:false,speaking:false,phase:"sillabe",queue:[],index:0,answered:false};
+  var state={selected:{},syllCount:10,level:1,voiceMode:"free",gameType:"read",learnMode:"split",paused:false,speaking:false,phase:"sillabe",queue:[],index:0,answered:false};
   var listenTimer=null;
   var $=function(id){return document.getElementById(id);};
   var consGrid=$("consGrid"),setupEl=$("setup"),playEl=$("play"),endEl=$("end");
@@ -542,12 +511,34 @@
       b.classList.add("on"); state.voiceMode=b.dataset.vm;
     });
   });
+  $("segLevel").querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){ setLevel(parseInt(b.dataset.l,10)); });
+  });
+  function setLevel(n){
+    state.level=n;
+    $("segLevel").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",parseInt(x.dataset.l,10)===n);});
+    refreshStart();
+  }
+  // le parole del livello che usano solo le consonanti scelte
+  function wordsFor(level){
+    return PAROLE[level].split(" ").filter(function(w){
+      return (w.match(/[^aeiou-]/g)||[]).every(function(c){return state.selected[c.toUpperCase()];});
+    });
+  }
 
-  function refreshStart(){ $("startBtn").disabled=Object.keys(state.selected).length===0; }
-  $("startBtn").addEventListener("click",function(){ if(state.gameType==="listen")startListenGame(); else if(state.gameType==="learn")startLearn(); else if(state.gameType==="words")startWords(); else startGame(); });
+  function refreshStart(){
+    var none=Object.keys(state.selected).length===0;
+    var empty=!none&&state.gameType==="read"&&state.level>1&&wordsFor(state.level).length===0;
+    $("noWords").hidden=!empty; $("startBtn").disabled=none||empty;
+  }
+  $("startBtn").addEventListener("click",function(){ if(state.gameType==="listen")startListenGame(); else if(state.gameType==="learn")startLearn(); else startGame(); });
   $("backBtn").addEventListener("click",toSetup);
   $("changeBtn").addEventListener("click",toSetup);
   $("againBtn").addEventListener("click",startGame);
+  $("levelUpBtn").addEventListener("click",function(){
+    setLevel(state.level+1);
+    if($("startBtn").disabled)toSetup(); else startGame();
+  });
 
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function selKeys(){return Object.keys(state.selected);}
@@ -558,31 +549,18 @@
       for(var i=0;i<sh.length&&res.length<state.syllCount;i++){ if(res.length===0||res[res.length-1]!==sh[i])res.push(sh[i]); } }
     return res.slice(0,state.syllCount);
   }
-  function buildWords(){
-    var sel=state.selected;
-    var reali=PAROLE.filter(function(p){return p.c.every(function(c){return sel[c];});}).map(function(p){return p.w;});
-    reali=shuffle(reali);
-    var target=8,res=reali.slice(0,target);
-    if(res.length===0){
-      var syl=[]; selKeys().forEach(function(k){VOWELS.forEach(function(v){syl.push(k.toLowerCase()+v);});});
-      var guard=0;
-      while(res.length<6&&guard<200){ guard++; var w=syl[Math.floor(Math.random()*syl.length)]+syl[Math.floor(Math.random()*syl.length)]; if(res.indexOf(w)===-1)res.push(w); }
-    }
-    return res;
-  }
+  function buildWords(){ return shuffle(wordsFor(state.level)).slice(0,state.syllCount); }
 
   function startGame(){
     setupEl.style.display="none"; endEl.style.display="none"; playEl.style.display="block";
-    state.phase="sillabe"; state.queue=buildSyllables(); state.index=0; state.paused=false;
-    micBtn.style.display=state.voiceMode!=="off"?"inline-flex":"none"; if(state.voiceMode!=="off")primeMic(); renderItem();
+    state.phase=state.level===1?"sillabe":"parole"; state.queue=state.level===1?buildSyllables():buildWords(); state.index=0; state.paused=false;
+    micBtn.style.display=state.voiceMode!=="off"?"inline-flex":"none"; micBtn.classList.remove("rec"); renderItem();
   }
   function toSetup(){ stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="none"; setupEl.style.display="block"; }
 
-  function splitSyllables(word){var parts=[];for(var i=0;i<word.length;i+=2){parts.push(word.slice(i,i+2));}return parts;}
   function colorize(chunk){var html="";for(var i=0;i<chunk.length;i++){var ch=chunk[i];var cls=VOWELS.indexOf(ch.toLowerCase())>=0?"v":"c";html+='<span class="'+cls+'">'+ch+'</span>';}return html;}
   function updateMicLabel(){
     if(state.voiceMode==="off")return;
-    if(state.voiceMode==="ptt"){ micBtn.textContent="🎤 Parla"; micBtn.classList.remove("rec"); return; }
     if(state.paused){micBtn.textContent="🎤 Riprendi";micBtn.classList.remove("rec");}else{micBtn.textContent="⏸ Pausa";}
   }
 
@@ -592,22 +570,26 @@
     var isWord=state.phase==="parole", item=state.queue[state.index];
     phaseLabel.textContent=isWord?"Parole":"Sillabe";
     display.className="big"+(isWord?" word":"");
-    if(isWord){var parts=splitSyllables(item),html="";parts.forEach(function(p){html+='<span class="syl">'+colorize(p)+'</span>';});display.innerHTML=html;}
+    // le parole lunghe si rimpiccioliscono per stare nello schermo
+    display.style.fontSize=isWord?"min(96px, "+(80/item.replace(/-/g,"").length)+"vw)":"";
+    if(isWord){var html="";item.split("-").forEach(function(p){html+='<span class="syl">'+colorize(p)+'</span>';});display.innerHTML=html;}
     else{display.innerHTML='<span class="syl">'+colorize(item)+'</span>';}
     progress.innerHTML="";
     for(var i=0;i<state.queue.length;i++){var d=document.createElement("div");d.className="dot"+(i<state.index?" done":"");progress.appendChild(d);}
-    nextBtn.textContent=(state.index===state.queue.length-1)?(isWord?"Finisci 🎉":"Alle parole ▶"):"Avanti ▶";
+    nextBtn.textContent=(state.index===state.queue.length-1)?"Finisci 🎉":"Avanti ▶";
     updateMicLabel();
-    if(state.voiceMode==="ptt")listening.textContent="Premi la barra spaziatrice e leggi";
     maybeListen();
   }
   function next(){
     stopRecognition(); clearTimeout(listenTimer);
     if(state.index<state.queue.length-1){state.index++;renderItem();}
-    else if(state.phase==="sillabe"){state.phase="parole";state.queue=buildWords();state.index=0;renderItem();}
     else{finish();}
   }
-  function finish(){ stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="block"; }
+  function finish(){
+    stopRecognition(); clearTimeout(listenTimer); playEl.style.display="none"; endEl.style.display="block";
+    $("endText").textContent=state.level===1?"Hai letto tutte le sillabe.":"Hai letto tutte le parole.";
+    $("levelUpBtn").hidden=state.level===4;
+  }
   nextBtn.addEventListener("click",next);
 
   function speak(text,rate,times){
@@ -625,7 +607,7 @@
     };
     if(!allVoices.length){var t=0,iv=setInterval(function(){loadVoices();t++;if(allVoices.length||t>12){clearInterval(iv);doSpeak();}},100);}else doSpeak();
   }
-  listenBtn.addEventListener("click",function(){speak(state.queue[state.index]);});
+  listenBtn.addEventListener("click",function(){speak(state.queue[state.index].replace(/-/g,""));});
 
   function norm(s){return (s||"").toLowerCase().replace(/[àáâä]/g,"a").replace(/[èéêë]/g,"e").replace(/[ìíîï]/g,"i").replace(/[òóôö]/g,"o").replace(/[ùúûü]/g,"u").replace(/[^a-z]/g,"");}
   function tokensOf(str){return (str||"").split(/[\s'’.,!?;:]+/).map(norm).filter(Boolean);}
@@ -664,41 +646,18 @@
     }
     return {cands:cands,heard:heard};
   }
-  var micPrimed=false,micStream=null,micAC=null,micAnalyser=null,micBuf=null,spoke=false,monInt=null,loudMs=0;
-  function primeMic(){
-    if(micPrimed||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;
-    try{
-      navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-        micPrimed=true; micStream=stream;
-        try{ var AC=window.AudioContext||window.webkitAudioContext; if(AC){ micAC=new AC(); var src=micAC.createMediaStreamSource(stream); micAnalyser=micAC.createAnalyser(); micAnalyser.fftSize=1024; src.connect(micAnalyser); micBuf=new Uint8Array(micAnalyser.fftSize); } }catch(e){}
-      }).catch(function(){});
-    }catch(e){}
-  }
-  function startMonitor(){
-    spoke=false; loudMs=0; clearInterval(monInt);
-    if(!micAnalyser)return;
-    monInt=setInterval(function(){
-      if(!micAnalyser)return;
-      micAnalyser.getByteTimeDomainData(micBuf);
-      var sum=0; for(var i=0;i<micBuf.length;i++){var d=(micBuf[i]-128)/128;sum+=d*d;}
-      if(Math.sqrt(sum/micBuf.length)>0.04){ loudMs+=60; if(loudMs>=180)spoke=true; }
-    },60);
-  }
-  function stopMonitor(){ clearInterval(monInt); monInt=null; }
   function maybeListen(){
     clearTimeout(listenTimer);
     if(state.voiceMode==="free"&&!state.paused&&!state.answered&&!state.speaking&&playEl.style.display==="block"&&!recognizing){
-      listenTimer=setTimeout(function(){beginRecognition(true);},150);
+      listenTimer=setTimeout(beginRecognition,150);
     }
   }
-  function beginRecognition(auto){
-    if(!voiceSupported||recognizing||state.answered)return;
-    if(auto&&(state.voiceMode!=="free"||state.paused))return;
+  function beginRecognition(){
+    if(!voiceSupported||recognizing||state.answered||state.voiceMode!=="free"||state.paused)return;
     if(state.speaking){ try{window.speechSynthesis.cancel();}catch(e){} state.speaking=false; }
     recognition=new SR(); recognition.lang="it-IT"; recognition.interimResults=true; recognition.maxAlternatives=10;
     recognizing=true; micBtn.classList.add("rec"); listening.textContent="🎧 Ti ascolto…";
     feedback.textContent=""; feedback.className="feedback"; if(stage.className==="stage retry")stage.className="stage";
-    startMonitor();
     recognition.onresult=function(ev){
       var r=collectCands(ev), target=state.queue[state.index];
       if(matchCands(target,r.cands)){ handleOk(); }
@@ -706,24 +665,15 @@
     };
     recognition.onerror=function(ev){
       recognizing=false; micBtn.classList.remove("rec");
-      if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){ stopMonitor(); listening.textContent=""; feedback.textContent="Microfono non consentito: clicca il lucchetto 🔒 nella barra e consenti il microfono"; feedback.className="feedback retry"; }
-      else if(ev.error==="network"){ stopMonitor(); listening.textContent=""; feedback.textContent="Il riconoscimento ha bisogno di internet"; feedback.className="feedback retry"; }
+      if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){ state.paused=true; updateMicLabel(); listening.textContent=""; feedback.textContent="Microfono non consentito: clicca il lucchetto 🔒 nella barra e consenti il microfono"; feedback.className="feedback retry"; }
+      else if(ev.error==="network"){ state.paused=true; updateMicLabel(); listening.textContent=""; feedback.textContent="Il riconoscimento ha bisogno di internet"; feedback.className="feedback retry"; }
     };
     recognition.onend=function(){
       recognizing=false; if(!state.paused)micBtn.classList.remove("rec");
       if(listening.textContent==="🎧 Ti ascolto…")listening.textContent="";
-      stopMonitor();
-      if(state.answered)return;
-      if(auto){ maybeListen(); return; }
-      if(spoke){ feedback.textContent="Riprova 🙂"; feedback.className="feedback retry"; stage.className="stage retry"; }
-      else { feedback.textContent="Non ho sentito 👂"; feedback.className="feedback retry"; stage.className="stage retry"; listening.textContent="Premi la barra e rileggi più forte"; }
+      if(!state.answered)maybeListen();
     };
-    try{recognition.start();}catch(e){recognizing=false;micBtn.classList.remove("rec");stopMonitor();if(auto)maybeListen();}
-  }
-  function retryHint(){
-    if(state.answered)return;
-    if(!feedback.textContent){ feedback.textContent="Riprova 🙂"; feedback.className="feedback retry"; stage.className="stage retry"; }
-    if(state.voiceMode==="ptt")listening.textContent="Premi la barra e rileggi";
+    try{recognition.start();}catch(e){recognizing=false;micBtn.classList.remove("rec");maybeListen();}
   }
   function handleOk(){
     if(state.answered)return; state.answered=true;
@@ -731,10 +681,9 @@
     feedback.textContent="Bravo! ✅"; feedback.className="feedback ok"; stage.className="stage ok";
     setTimeout(next,700);
   }
-  function stopRecognition(){ if(recognition&&recognizing){try{recognition.abort();}catch(e){}} recognizing=false; stopMonitor(); if(!state.paused)micBtn.classList.remove("rec"); }
+  function stopRecognition(){ if(recognition&&recognizing){try{recognition.abort();}catch(e){}} recognizing=false; if(!state.paused)micBtn.classList.remove("rec"); }
   function micAction(){
     if(state.voiceMode==="off")return;
-    if(state.voiceMode==="ptt"){ if(!recognizing&&!state.answered)beginRecognition(false); return; }
     state.paused=!state.paused;
     if(state.paused){stopRecognition();clearTimeout(listenTimer);listening.textContent="⏸ In pausa";}
     else{listening.textContent="";maybeListen();}
@@ -754,16 +703,8 @@
       else if(e.code==="Enter"){ e.preventDefault(); nextLearn(); }
       return;
     }
-    if(playWords&&playWords.style.display==="block"){
-      if(e.code==="Space"||e.code==="Enter"){ e.preventDefault(); nextWord(); }
-      return;
-    }
     if(playEl.style.display!=="block")return;
-    if(e.code==="Space"){
-      e.preventDefault();
-      if(state.voiceMode==="ptt"&&!state.answered){ if(!recognizing)beginRecognition(false); }
-      else next();
-    } else if(e.code==="Enter"){ e.preventDefault(); next(); }
+    if(e.code==="Space"||e.code==="Enter"){ e.preventDefault(); next(); }
   });
 
   // ---- selettore tipo di gioco ----
@@ -773,6 +714,7 @@
       segGame.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
       b.classList.add("on"); state.gameType=b.dataset.g;
       learnModeWrap.style.display=(state.gameType==="learn")?"block":"none";
+      $("levelWrap").style.display=(state.gameType==="read")?"block":"none"; refreshStart();
     });
   });
   $("segLearnMode").querySelectorAll("button").forEach(function(b){
@@ -896,48 +838,6 @@
   $("backBtnL").addEventListener("click",toSetupLearn);
   $("changeBtnL").addEventListener("click",toSetupLearn);
   $("againBtnL").addEventListener("click",startLearn);
-
-  // ---- modalità Parole: leggi parole di 2 sillabe ----
-  var playWords=$("playWords"),endW=$("endW"),displayW=$("displayW"),progressW=$("progressW"),nextBtnW=$("nextBtnW");
-  var words={queue:[],idx:0};
-  function wordsQueue(n){
-    var sel=state.selected;
-    var reali=PAROLE.filter(function(p){return p.c.every(function(c){return sel[c];});}).map(function(p){return p.w;});
-    reali=shuffle(reali);
-    var res=[];
-    if(reali.length){
-      while(res.length<n){ var sh=shuffle(reali); for(var i=0;i<sh.length&&res.length<n;i++){ if(res.length===0||res[res.length-1]!==sh[i])res.push(sh[i]); } }
-    } else {
-      var syl=[]; selKeys().forEach(function(k){VOWELS.forEach(function(v){syl.push(k.toLowerCase()+v);});});
-      var guard=0;
-      while(res.length<n&&guard<300){ guard++; var w=syl[Math.floor(Math.random()*syl.length)]+syl[Math.floor(Math.random()*syl.length)]; if(res[res.length-1]!==w)res.push(w); }
-    }
-    return res.slice(0,n);
-  }
-  function startWords(){
-    setupEl.style.display="none"; endEl.style.display="none"; endI.style.display="none"; endL.style.display="none"; endW.style.display="none";
-    playEl.style.display="none"; playInv.style.display="none"; playLearn.style.display="none"; playWords.style.display="block";
-    words={queue:wordsQueue(state.syllCount),idx:0};
-    renderWord();
-  }
-  function renderWord(){
-    var w=words.queue[words.idx], parts=splitSyllables(w), html="";
-    parts.forEach(function(p){html+='<span class="syl">'+colorize(p)+'</span>';});
-    displayW.innerHTML=html;
-    progressW.innerHTML="";
-    for(var i=0;i<words.queue.length;i++){var d=document.createElement("div");d.className="dot"+(i<words.idx?" done":"");progressW.appendChild(d);}
-    nextBtnW.textContent=(words.idx===words.queue.length-1)?"Finisci 🎉":"Avanti ▶";
-  }
-  function nextWord(){
-    if(words.idx<words.queue.length-1){ words.idx++; renderWord(); }
-    else{ playWords.style.display="none"; endW.style.display="block"; }
-  }
-  function toSetupWords(){ window.speechSynthesis&&window.speechSynthesis.cancel(); playWords.style.display="none"; endW.style.display="none"; setupEl.style.display="block"; }
-  nextBtnW.addEventListener("click",nextWord);
-  $("listenW").addEventListener("click",function(){ speak(words.queue[words.idx],0.85); });
-  $("backBtnW").addEventListener("click",toSetupWords);
-  $("changeBtnW").addEventListener("click",toSetupWords);
-  $("againBtnW").addEventListener("click",startWords);
 
   window.__mods=window.__mods||{};
   window.__mods.sillabe={stop:function(){state.paused=true;stopRecognition();clearTimeout(listenTimer);window.speechSynthesis&&window.speechSynthesis.cancel();}};
