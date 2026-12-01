@@ -1,10 +1,18 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "Che cosa sono le scienze?", materia: "Scienze", icona: "🔬", colore: "#0f6b6b", link: "lezioni/le-scienze/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi che cosa studiano le scienze, chi è lo scienziato, chi sono i suoi aiutanti e quali strumenti usa, oppure ascolta.",
+      "<strong>🎲 Gioca:</strong> abbina scienziati e strumenti a quello che fanno, oppure indovina di che cosa si parla.",
+      "<strong>✅ Quiz:</strong> scegli quante domande fare. Alla fine puoi rifare quelle sbagliate.",
+      "<strong>🎤 Interrogazione:</strong> rispondi ad alta voce, poi controlla con un adulto.",
+      "<strong>⭐ Progressi:</strong> mostra che cosa hai già imparato."
+    ] },
   { classe: 3, titolo: "Le rette", materia: "Geometria", icona: "📐", colore: "#1f5fa8", link: "lezioni/rette/index.html",
     come: [
-      "<strong>📖 Studia:</strong> leggi le definizioni di rette parallele, incidenti e perpendicolari, oppure ascoltale.",
-      "<strong>📐 Disegni:</strong> guarda due rette e scegli come si chiamano.",
+      "<strong>📖 Studia:</strong> leggi le definizioni di rette parallele, incidenti e perpendicolari, semirette e segmenti, oppure ascoltale.",
+      "<strong>📐 Disegni:</strong> guarda il disegno e scegli come si chiama.",
       "<strong>🧱 Definizioni:</strong> metti in ordine i pezzi per ricostruire la definizione.",
       "<strong>🎲 Gioca:</strong> abbina ogni nome alla sua definizione.",
       "<strong>✅ Quiz:</strong> scegli quante domande fare. Alla fine puoi rifare quelle sbagliate.",
