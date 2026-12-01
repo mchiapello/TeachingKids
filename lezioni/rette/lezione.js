@@ -12,9 +12,9 @@ const disegno = (file, descrizione) => ({ file: "immagini/" + file, w: 800, h: 4
 const LEZIONE = {
   id: "rette",
   icona: "📐",
-  occhiello: "Si incontrano oppure no?",
+  occhiello: "Linee dritte da scoprire",
   titolo: "Le <em>rette</em>",
-  sottotitolo: "Impara le rette parallele, incidenti e perpendicolari",
+  sottotitolo: "Impara le rette parallele, incidenti e perpendicolari, le semirette e i segmenti",
   tema: {
     accento: "#1f5fa8",
     testa: ["#10263f", "#1b4a75", "#2b7bb0"],
@@ -81,6 +81,47 @@ const LEZIONE = {
       ],
       domandeOrali: ["Che cosa sono le rette perpendicolari?", "Perché sono anche incidenti?", "Fai un esempio che vedi intorno a te."],
       parole: "perpendicolari, incidenti, 4 parti uguali"
+    },
+    {
+      id: "semirette", nome: "Semirette", breveNome: "Semirette", icona: "🔦", colore: "#6b3fa0",
+      breve: "solo l'inizio",
+      riquadro: "La semiretta è <strong>una parte di retta che ha un inizio ma non ha una fine</strong>.",
+      immagine: "semirette",
+      gruppi: [
+        { titolo: "🔍 Come è fatta", fatti: [
+          ["✂️", "Un punto divide una retta in <strong>2 semirette</strong>."],
+          ["📍", "Il punto da cui parte si chiama <strong>origine</strong>."],
+          ["♾️", "Ha un inizio ma <strong>non ha una fine</strong>."]
+        ] },
+        { titolo: "👀 A che cosa somiglia", fatti: [
+          ["🔦", "La luce di una torcia: parte dalla torcia e va lontano."],
+          ["☀️", "Un raggio di sole: parte dal Sole e va lontano."],
+          ["🔴", "La luce di un puntatore laser che punta verso il cielo."]
+        ] }
+      ],
+      domandeOrali: ["Che cos'è una semiretta?", "Come si chiama il punto da cui parte?", "Fai un esempio che ci somiglia."],
+      parole: "semiretta, parte di retta, origine"
+    },
+    {
+      id: "segmenti", nome: "Segmenti", breveNome: "Segmenti", icona: "📏", colore: "#8a5300",
+      breve: "inizio e fine",
+      riquadro: "Il segmento è <strong>una parte di retta compresa tra due punti</strong>.",
+      immagine: "segmenti",
+      gruppi: [
+        { titolo: "🔍 Come è fatto", fatti: [
+          ["📍", "I due punti si chiamano <strong>estremi</strong>."],
+          ["🏁", "Ha <strong>un inizio e una fine</strong>."],
+          ["📏", "Si può <strong>misurare</strong> con il righello."],
+          ["🔤", "Si chiama con le lettere dei suoi estremi: segmento AB."]
+        ] },
+        { titolo: "👀 Dove li vedi", fatti: [
+          ["📘", "Il bordo di un libro."],
+          ["🟦", "Un lato di un quadrato."],
+          ["🥢", "Un bastoncino dritto."]
+        ] }
+      ],
+      domandeOrali: ["Che cos'è un segmento?", "Come si chiamano i due punti agli estremi?", "Fai un esempio che vedi intorno a te."],
+      parole: "segmento, parte di retta, estremi"
     }
   ],
 
@@ -88,14 +129,18 @@ const LEZIONE = {
     coppie: { nome: "Abbina nome e definizione", elenco: [
       ["Rette parallele", "2 rette che non si incontrano mai"],
       ["Rette incidenti", "2 rette che si incontrano in un punto"],
-      ["Rette perpendicolari", "2 rette incidenti che dividono il piano in 4 parti uguali"]
+      ["Rette perpendicolari", "2 rette incidenti che dividono il piano in 4 parti uguali"],
+      ["Semiretta", "Una parte di retta che ha un inizio ma non ha una fine"],
+      ["Segmento", "Una parte di retta compresa tra due punti"]
     ] }
   },
 
   immagini: {
     parallele: disegno("parallele.svg", "Le rette r e s sono parallele: non si incontrano mai."),
     incidenti: disegno("incidenti.svg", "Le rette r e s sono incidenti: si incontrano nel punto P."),
-    perpendicolari: disegno("perpendicolari.svg", "Le rette r e s sono perpendicolari: formano 4 parti uguali.")
+    perpendicolari: disegno("perpendicolari.svg", "Le rette r e s sono perpendicolari: formano 4 parti uguali."),
+    semirette: disegno("semirette.svg", "Il punto O divide la retta in 2 semirette, a e b. O è la loro origine."),
+    segmenti: disegno("segmenti.svg", "Il segmento AB: A e B sono i suoi estremi.")
   },
 
   domande: {
@@ -152,6 +197,42 @@ const LEZIONE = {
       V("Se giri il foglio, due rette perpendicolari restano perpendicolari.", true, "Le 4 parti restano uguali, anche se le rette sono in obliquo."),
       V("Le rette di una X molto schiacciata sono perpendicolari.", false, "In una X schiacciata le 4 parti non sono tutte uguali."),
       V("Le stecche a croce di una finestra fanno pensare a rette perpendicolari.", true, "Si incrociano e formano 4 parti uguali.")
+    ],
+    semirette: [
+      S("Che cos'è una semiretta?", ["Una parte di retta che ha un inizio ma non ha una fine", "Una parte di retta compresa tra due punti", "Una retta che non ha né inizio né fine"], "La semiretta parte da un punto e continua senza finire."),
+      S("Come si chiama il punto da cui parte una semiretta?", ["Origine", "Estremo finale", "Centro"], "L'origine è l'inizio della semiretta."),
+      S("In quante semirette un punto divide una retta?", ["In 2", "In 1", "In 4"], "Dal punto partono 2 semirette, in versi opposti."),
+      S("Quanti inizi ha una semiretta?", ["Uno", "Nessuno", "Due"], "Ha un solo inizio, l'origine, e non ha una fine."),
+      S("Completa: la semiretta ha un inizio ma non ha una …", ["fine", "origine", "linea"], "Dalla parte opposta all'origine continua sempre."),
+      S("Quale di questi esempi fa pensare a una semiretta?", ["La luce di una torcia", "Il lato di un quadrato", "Il bordo di un libro"], "La luce parte dalla torcia e va lontano. Gli altri due hanno un inizio e una fine."),
+      S("Una linea dritta parte dal punto O e continua senza finire. Che cos'è?", ["Una semiretta", "Un segmento", "Una retta"], "Ha un inizio, il punto O, ma non ha una fine."),
+      S("La retta non ha né inizio né fine. E la semiretta?", ["Ha un inizio ma non ha una fine", "Ha un inizio e una fine", "Non ha né inizio né fine"], "La semiretta è una parte di retta che comincia in un punto."),
+      V("La semiretta è una parte di retta.", true, "Si ottiene dividendo una retta con un punto."),
+      V("La semiretta ha un inizio e una fine.", false, "Ha solo l'inizio. Inizio e fine li ha il segmento."),
+      V("Il punto da cui parte la semiretta si chiama origine.", true, "L'origine è il suo punto di partenza."),
+      V("Puoi misurare tutta la lunghezza di una semiretta con il righello.", false, "Non ha una fine, quindi non si può misurare tutta."),
+      V("Un punto su una retta la divide in 2 semirette.", true, "Le 2 semirette hanno la stessa origine."),
+      V("Sul foglio possiamo disegnare solo un pezzo di semiretta.", true, "La semiretta continua senza fine, il foglio invece finisce."),
+      V("La semiretta non ha né inizio né fine.", false, "Quella senza inizio e senza fine è la retta."),
+      V("Un raggio di sole fa pensare a una semiretta.", true, "Parte dal Sole e va lontano.")
+    ],
+    segmenti: [
+      S("Che cos'è un segmento?", ["Una parte di retta compresa tra due punti", "Una parte di retta che ha un inizio ma non ha una fine", "Una retta che non ha né inizio né fine"], "Il segmento comincia in un punto e finisce in un altro."),
+      S("Come si chiamano i due punti che chiudono un segmento?", ["Estremi", "Origini", "Lati"], "Gli estremi sono l'inizio e la fine del segmento."),
+      S("Quanti estremi ha un segmento?", ["2", "1", "Nessuno"], "Un estremo da una parte e uno dall'altra."),
+      S("Quale di queste linee si può misurare con il righello?", ["Il segmento", "La semiretta", "La retta"], "Solo il segmento ha un inizio e una fine."),
+      S("Un segmento ha gli estremi A e B. Come si chiama?", ["Segmento AB", "Segmento O", "Retta r"], "Si usano le lettere dei due estremi."),
+      S("Quale di questi esempi fa pensare a un segmento?", ["Il lato di un quadrato", "La luce di una torcia puntata verso il cielo", "Un raggio di sole"], "Il lato ha un inizio e una fine."),
+      S("Completa: il segmento è una parte di retta compresa tra due …", ["punti", "rette", "fogli"], "I due punti sono gli estremi."),
+      S("Su una retta segni i punti A e B. Come si chiama la parte tra A e B?", ["Segmento", "Semiretta", "Origine"], "È la parte di retta compresa tra due punti."),
+      V("Il segmento ha un inizio e una fine.", true, "Comincia e finisce in due punti, gli estremi."),
+      V("Il segmento non ha una fine.", false, "Finisce nel suo secondo estremo."),
+      V("Il segmento è una parte di retta.", true, "È la parte compresa tra due punti."),
+      V("I due punti agli estremi di un segmento si chiamano estremi.", true, "Per esempio A e B nel segmento AB."),
+      V("Un segmento si può misurare.", true, "Basta il righello: si misura da un estremo all'altro."),
+      V("Un segmento ha un solo estremo.", false, "Ne ha 2: uno all'inizio e uno alla fine."),
+      V("Segmento e semiretta sono la stessa cosa.", false, "La semiretta non ha una fine, il segmento sì."),
+      V("Il bordo di un libro fa pensare a un segmento.", true, "È dritto, comincia e finisce.")
     ]
   }
 };

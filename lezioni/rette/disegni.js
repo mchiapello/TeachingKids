@@ -1,18 +1,38 @@
 // Due pagine in più per la lezione sulle rette: «Disegni» e «Definizioni».
 (() => {
-  const TIPI = [
+  // il gioco «Disegni» ha due serie: coppie di rette oppure una sola linea
+  const DUE_RETTE = [
     { id: "parallele", nome: "Parallele" },
     { id: "incidenti", nome: "Incidenti" },
     { id: "perpendicolari", nome: "Perpendicolari" }
   ];
+  const UNA_LINEA = [
+    { id: "retta", nome: "Retta" },
+    { id: "semiretta", nome: "Semiretta" },
+    { id: "segmento", nome: "Segmento" }
+  ];
   const SPIEGA = {
     parallele: "Non si incontrano mai: sono parallele.",
     incidenti: "Si incontrano in un punto e le 4 parti non sono tutte uguali: sono incidenti.",
-    perpendicolari: "Si incontrano e formano 4 parti uguali: sono perpendicolari."
+    perpendicolari: "Si incontrano e formano 4 parti uguali: sono perpendicolari.",
+    retta: "La linea esce dal disegno da tutte e due le parti: non ha né inizio né fine. È una retta.",
+    semiretta: "La linea parte da un punto e dall'altra parte esce dal disegno: ha un inizio ma non una fine. È una semiretta.",
+    segmento: "La linea comincia e finisce in un punto: è un segmento."
   };
   const caso = (min, max) => min + Math.random() * (max - min);
 
   // due rette in un quadrato, girate a caso: così non sono sempre dritte
+  // la linea che arriva fino al bordo continua; il pallino segna dove si ferma
+  function linea(tipo) {
+    const meta = caso(60, 95);
+    const da = tipo === "retta" ? -220 : -meta;
+    const a = tipo === "segmento" ? meta : 220;
+    const punti = (tipo === "retta" ? [] : tipo === "semiretta" ? [da] : [da, a])
+      .map((x) => `<circle cx="${x}" r="10" fill="#222"/>`).join("");
+    return `<svg class="disegno" viewBox="-150 -150 300 300" role="img" aria-label="Disegno di una linea dritta">
+      <g transform="rotate(${caso(0, 360)})"><line x1="${da}" x2="${a}" stroke="#1f5fa8" stroke-width="6"/>${punti}</g></svg>`;
+  }
+
   function figura(tipo) {
     const giro = caso(0, 180);
     const retta = (angolo, spostamento, colore) =>
@@ -29,7 +49,22 @@
     return `<svg class="disegno" viewBox="-150 -150 300 300" role="img" aria-label="Disegno di due rette">${rette}</svg>`;
   }
 
-  function disegni(contenitore, { mostra, bottone, mescola }) {
+  function disegni(contenitore, strumenti) {
+    const { mostra, bottone } = strumenti;
+    mostra(`
+      <h2>📐 Guarda il disegno</h2>
+      <div class="scheda centro">
+        <p>Scegli che cosa riconoscere:</p>
+        <div class="riga" id="scelte"></div>
+      </div>`);
+    contenitore.querySelector("#scelte").append(
+      bottone("Due rette", () => gioco(contenitore, strumenti, DUE_RETTE), "principale"),
+      bottone("Retta, semiretta o segmento", () => gioco(contenitore, strumenti, UNA_LINEA), "principale"));
+  }
+
+  function gioco(contenitore, strumenti, TIPI) {
+    const { mostra, bottone, mescola } = strumenti;
+    const una = TIPI === UNA_LINEA;
     const carte = mescola(TIPI.flatMap((t) => [t, t, t]));
     let n = 0;
     let punti = 0;
@@ -44,15 +79,16 @@
             <div class="riga" id="dopo"></div>
           </div>`);
         contenitore.querySelector("#dopo").append(
-          bottone("🔁 Rigioca", () => disegni(contenitore, { mostra, bottone, mescola }), "principale"));
+          bottone("🔁 Rigioca", () => gioco(contenitore, strumenti, TIPI), "principale"),
+          bottone("📐 Altri disegni", () => disegni(contenitore, strumenti)));
         return;
       }
       const giusto = carte[n].id;
       let errore = false;
       mostra(`
-        <h2>📐 Che rette sono? (${n + 1}/${carte.length})</h2>
+        <h2>📐 ${una ? "Che cos'è?" : "Che rette sono?"} (${n + 1}/${carte.length})</h2>
         <div class="scheda centro">
-          ${figura(giusto)}
+          ${una ? linea(giusto) : figura(giusto)}
           <div class="riga" id="scelte"></div>
           <div id="esito" aria-live="polite"></div>
           <div class="riga" id="dopo"></div>
@@ -90,7 +126,9 @@
   const DEFINIZIONI = [
     ["Rette parallele", ["2 rette", "che non", "si incontrano", "mai"]],
     ["Rette incidenti", ["2 rette", "che si", "incontrano", "in un punto"]],
-    ["Rette perpendicolari", ["2 rette", "incidenti", "che dividono", "il piano", "in 4 parti", "uguali"]]
+    ["Rette perpendicolari", ["2 rette", "incidenti", "che dividono", "il piano", "in 4 parti", "uguali"]],
+    ["Semiretta", ["una parte", "di retta", "che ha un inizio", "ma non ha", "una fine"]],
+    ["Segmento", ["una parte", "di retta", "compresa", "tra due punti"]]
   ];
 
   function definizioni(contenitore, strumenti) {
@@ -98,7 +136,7 @@
     mostra(`
       <h2>🧱 Ricostruisci la definizione</h2>
       <div class="scheda centro">
-        <p>Scegli quali rette:</p>
+        <p>Scegli quale definizione:</p>
         <div class="riga" id="scelte"></div>
       </div>`);
     DEFINIZIONI.forEach((d) => contenitore.querySelector("#scelte").append(
