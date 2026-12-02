@@ -304,3 +304,16 @@ details li { margin: 8px 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Pagina iniziale: filtri per classe e materia */
+.filtri { display: grid; gap: 10px; margin: 0 0 8px; }
+.gruppo-filtri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center; }
+.gruppo-filtri > b { font-family: var(--titoli); min-width: 64px; text-align: right; }
+.gruppo-filtri > div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.filtri button { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--bordo); background: #fff; color: inherit; cursor: pointer; min-height: 44px; }
+.filtri button small { opacity: .65; }
+.filtri button[aria-pressed="true"] { background: var(--c-filtro, #5b3df5); border-color: var(--c-filtro, #5b3df5); color: #fff; }
+.filtri button:focus-visible { outline: 4px solid var(--sole); outline-offset: 3px; }
+h3.materia { text-align: left; font-size: 1.25rem; margin: 22px 0 10px; padding-left: 4px; color: var(--tenue); }
+.vuoto { text-align: center; font-weight: 700; margin: 30px 0; }
+@media (max-width: 600px) { .gruppo-filtri > b { min-width: 100%; text-align: center; } }

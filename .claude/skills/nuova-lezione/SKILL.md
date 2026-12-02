@@ -20,7 +20,10 @@ Per una lezione nuova si scrivono solo dati e immagini: aspetto e sezioni sono g
 3. **Contenuti** in `lezione.js` (regole sotto).
 4. **Immagini** in `lezioni/<nome-breve>/immagini/` (regole sotto).
 5. **Catalogo.** Aggiungi la lezione in cima a `catalogo.js`, con `classe` (numero della
-   classe elementare, per esempio `1` o `3`): la pagina iniziale raggruppa per classe.
+   classe elementare, per esempio `1` o `3`): la pagina iniziale raggruppa per classe e,
+   dentro ogni classe, per `materia` (e ha filtri per entrambe). Riusa i nomi di materia già
+   presenti in `catalogo.js` (Italiano, Matematica, Geometria, Scienze, Geografia, Inglese…),
+   con la stessa grafia, altrimenti nasce un gruppo doppio.
    Compila anche `come`: da 3 a 7 frasi brevi, rivolte ai ragazzi, che spiegano le sezioni
    dell'app (mostrate sotto «Come funziona»). Aggiornale quando l'app cambia.
 6. **Controllo.** `node .claude/skills/nuova-lezione/controlla.js lezioni/<nome-breve>`

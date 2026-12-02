@@ -19,16 +19,20 @@
     </div>
   </header>
   <main>
-    <section class="scheda">
-      <h2>👋 Come si usa</h2>
+    <details class="scheda">
+      <summary>👋 Come si usa</summary>
       <ul class="fatti" style="--c:#5b3df5">
-        <li><span>1️⃣</span><span>Cerca la tua <strong>classe</strong> qui sotto.</span></li>
+        <li><span>1️⃣</span><span>Scegli la tua <strong>classe</strong> e, se vuoi, la <strong>materia</strong>.</span></li>
         <li><span>2️⃣</span><span>Tocca <strong>ℹ️ Come funziona</strong> per capire che cosa puoi fare.</span></li>
         <li><span>3️⃣</span><span>Tocca il <strong>disegno</strong> per aprire l'app.</span></li>
         <li><span>🏠</span><span>Per tornare qui, tocca <strong>Tutte le lezioni</strong> in alto (nelle tabelline può esserci solo la casetta).</span></li>
       </ul>
-    </section>
-    <div id="classi"></div>
+    </details>
+    <nav class="filtri" aria-label="Filtra le lezioni">
+      <div class="gruppo-filtri"><b>Classe</b><div id="f-classe"></div></div>
+      <div class="gruppo-filtri"><b>Materia</b><div id="f-materia"></div></div>
+    </nav>
+    <div id="classi" aria-live="polite"></div>
     <details class="scheda">
       <summary>👨‍👩‍👧 Per i grandi</summary>
       <ul>
@@ -51,12 +55,47 @@
         </a>
         ${l.come ? `<details><summary>ℹ️ Come funziona</summary><ul>${l.come.map((riga) => `<li>${riga}</li>`).join("")}</ul></details>` : ""}
       </article>`;
-    const classi = [...new Set(CATALOGO.map((l) => l.classe))].sort((a, b) => a - b);
-    document.getElementById("classi").innerHTML = classi.map((c) => `
-      <section>
-        <h2>${c}ª elementare</h2>
-        <div class="elenco">${CATALOGO.filter((l) => l.classe === c).map(scheda).join("")}</div>
-      </section>`).join("");
+    const unici = (campo) => [...new Set(CATALOGO.map((l) => l[campo]))];
+    const classi = unici("classe").sort((a, b) => a - b);
+    const materie = unici("materia").sort((a, b) => a.localeCompare(b, "it"));
+    // Filtro scelto: si ricorda nell'indirizzo (#classe=3&materia=Scienze) così si può mettere nei preferiti.
+    const filtro = { classe: "", materia: "" };
+    new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (k in filtro) filtro[k] = v; });
+    if (!classi.map(String).includes(filtro.classe)) filtro.classe = "";
+    if (!materie.includes(filtro.materia)) filtro.materia = "";
+
+    const bottone = (campo, valore, testo, n) =>
+      `<button type="button" data-campo="${campo}" data-valore="${valore}" aria-pressed="${String(filtro[campo]) === String(valore)}">${testo} <small>${n}</small></button>`;
+    const conta = (campo, valore) => CATALOGO.filter((l) =>
+      (valore === "" || String(l[campo]) === String(valore)) &&
+      (campo === "classe" ? !filtro.materia || l.materia === filtro.materia : !filtro.classe || String(l.classe) === filtro.classe)).length;
+
+    function disegna() {
+      document.getElementById("f-classe").innerHTML =
+        bottone("classe", "", "Tutte", conta("classe", "")) + classi.map((c) => bottone("classe", c, c + "ª", conta("classe", c))).join("");
+      document.getElementById("f-materia").innerHTML =
+        bottone("materia", "", "Tutte", conta("materia", "")) + materie.map((m) => bottone("materia", m, m, conta("materia", m))).join("");
+      const visibili = CATALOGO.filter((l) => (!filtro.classe || String(l.classe) === filtro.classe) && (!filtro.materia || l.materia === filtro.materia));
+      const perClasse = classi.map((c) => {
+        const dellaClasse = visibili.filter((l) => l.classe === c);
+        if (!dellaClasse.length) return "";
+        const sezioni = materie.map((m) => {
+          const dellaMateria = dellaClasse.filter((l) => l.materia === m);
+          return dellaMateria.length ? `<h3 class="materia">${m}</h3><div class="elenco">${dellaMateria.map(scheda).join("")}</div>` : "";
+        }).join("");
+        return `<section><h2>${c}ª elementare</h2>${sezioni}</section>`;
+      }).join("");
+      document.getElementById("classi").innerHTML = perClasse || '<p class="vuoto">Nessuna lezione per questa scelta. Prova con «Tutte».</p>';
+    }
+    document.querySelector(".filtri").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      filtro[b.dataset.campo] = b.dataset.valore;
+      const q = new URLSearchParams(Object.entries(filtro).filter(([, v]) => v)).toString();
+      history.replaceState(null, "", q ? "#" + q : location.pathname + location.search);
+      disegna();
+    });
+    disegna();
   </script>
 </body>
 </html>
