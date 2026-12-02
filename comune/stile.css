@@ -317,3 +317,4 @@ details li { margin: 8px 0; }
 h3.materia { text-align: left; font-size: 1.25rem; margin: 22px 0 10px; padding-left: 4px; color: var(--tenue); }
 .vuoto { text-align: center; font-weight: 700; margin: 30px 0; }
 @media (max-width: 600px) { .gruppo-filtri > b { min-width: 100%; text-align: center; } }
+.filtri button[aria-pressed="true"], .filtri button[aria-pressed="true"]:hover:not(:disabled) { background: var(--c-filtro, #5b3df5); border-color: var(--c-filtro, #5b3df5); color: #fff; }
