@@ -1,6 +1,15 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "I numeri in inglese", materia: "Inglese", icona: "🔢", colore: "#b02a37", link: "lezioni/numeri-inglese/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi come si scrivono i numeri da 1 a 100 in inglese: da 1 a 10, da 11 a 20, le decine e i numeri come thirty-four.",
+      "<strong>🔢 Numeri:</strong> tocca un numero del tabellone: lo vedi scritto in inglese e lo senti.",
+      "<strong>👂 Ascolta:</strong> senti un numero in inglese e scegli quale è.",
+      "<strong>✏️ Scrivi:</strong> guarda il numero e scrivilo in inglese, lettera per lettera.",
+      "<strong>🎲 Gioca:</strong> abbina ogni numero alla sua parola.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: 3, titolo: "Che cosa sono le scienze?", materia: "Scienze", icona: "🔬", colore: "#0f6b6b", link: "lezioni/le-scienze/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi che cosa studiano le scienze, chi è lo scienziato, chi sono i suoi aiutanti e quali strumenti usa, oppure ascolta.",

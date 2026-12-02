@@ -1,0 +1,8 @@
+/* solo per la lezione sui numeri in inglese */
+.numero-grande { font-size: 4rem; font-weight: 800; line-height: 1.1; margin: 8px 0; color: #b02a37; }
+.parola-grande { font-size: 2rem; font-weight: 800; min-height: 2.6rem; margin: 8px 0; }
+.casella { font: inherit; font-size: 1.6rem; text-align: center; width: min(100%, 360px); padding: 10px 14px;
+  border: 3px solid #c9cfdc; border-radius: 14px; margin: 8px 0; }
+.casella:focus { outline: 3px solid #ffd24a; border-color: #b02a37; }
+.tabellone { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; margin-top: 12px; }
+.tabellone button { padding: 10px 0; }
