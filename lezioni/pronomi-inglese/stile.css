@@ -1,0 +1,26 @@
+/* solo per la lezione sui pronomi personali in inglese */
+table.pronomi { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin-top: 8px; }
+table.pronomi th { background: #3b2f7a; color: #fff; padding: 10px 8px; text-align: left; }
+table.pronomi th:first-child { border-radius: 12px 0 0 12px; }
+table.pronomi th:last-child { border-radius: 0 12px 12px 0; }
+table.pronomi td { background: #f1eff8; padding: 8px; }
+table.pronomi td:first-child { border-radius: 12px 0 0 12px; }
+table.pronomi td:last-child { border-radius: 0 12px 12px 0; }
+.parola-en { font: inherit; font-weight: 800; font-size: 1.15rem; color: #c2185b; background: #fff;
+  border: 2px solid #e5c6d6; border-radius: 10px; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+
+.figura { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin: 10px auto;
+  padding: 16px 28px; border: 3px dashed #9a8fc7; border-radius: 18px; background: #fff; }
+.figura-emoji { font-size: 4rem; line-height: 1.1; }
+.figura-nome { font-size: 1.6rem; font-weight: 800; }
+
+.colonne { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; text-align: center; }
+.colonna { border: 2px solid #3b2f7a; border-radius: 12px; padding: 6px 4px; min-height: 60px; background: #fff; }
+.colonna h3 { margin: 0 0 6px; font-size: 1.1rem; color: #3b2f7a; }
+.cartina { font-size: .8rem; font-weight: 700; padding: 4px 2px; border-top: 1px dashed #c9cfdc; }
+.cartina span { display: block; font-size: 1.3rem; }
+
+@media (max-width: 520px) {
+  table.pronomi { font-size: .9rem; }
+  .parola-en { font-size: 1rem; padding: 4px 6px; }
+}

@@ -1,6 +1,22 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "I pronomi personali", materia: "Inglese", icona: "🙋", colore: "#5b3fa0", link: "lezioni/pronomi-inglese/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi che cosa vogliono dire I, you, he, she, it, we, you, they e quando si usano.",
+      "<strong>📋 Tabella:</strong> guarda la tabella inglese, italiano e «quando lo uso». Tocca la parola inglese per sentirla.",
+      "<strong>🧺 Smista:</strong> guarda la figura e scegli la colonna giusta: he, she, it o they.",
+      "<strong>🎲 Gioca:</strong> abbina parole inglesi e italiane, oppure indovina di quale pronome si parla.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
+  { classe: 3, titolo: "I dinosauri", materia: "Storia", icona: "🦖", colore: "#2f6b3a", link: "lezioni/dinosauri/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi chi erano i dinosauri, i periodi del Mesozoico e gli esempi di erbivori e carnivori, oppure ascolta.",
+      "<strong>🦕 Schede:</strong> guarda la scheda di ogni dinosauro: periodo, che cosa mangiava, su quante zampe camminava.",
+      "<strong>🎯 Indovina:</strong> rispondi su cibo, zampe e periodo di un dinosauro.",
+      "<strong>🎲 Gioca:</strong> abbina ogni dinosauro alla sua caratteristica, oppure indovina di che cosa si parla.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: 5, titolo: "Le province d'Italia", materia: "Geografia", icona: "🗺️", colore: "#1d6b8f", link: "lezioni/province-italiane/index.html",
     come: [
       "<strong>📖 Studia:</strong> guarda la cartina con le sigle e leggi le province di ogni regione, divise in Nord, Centro, Sud e Isole.",
