@@ -1,0 +1,23 @@
+/* aspetto delle cartine dell'Italia (cartina.js) */
+.cartina { display: block; width: 100%; max-height: 72vh; margin: 8px auto; border-radius: 16px; touch-action: manipulation; }
+.cartina .mare { fill: #d9effa; }
+.cartina path { stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cartina .esteri { fill: #dedad0; stroke: #dedad0; stroke-width: 3; vector-effect: none; pointer-events: none; }
+.cartina .fuori path { fill: #f3f0e8; stroke: #d6d1c4; stroke-width: 1; }
+.cartina .dentro path { fill: #fdf3d4; stroke: #5d5a7d; stroke-width: 1; transition: fill .2s; }
+.cartina .confini path { fill: none; stroke: #1d1b3a; stroke-width: 2; pointer-events: none; }
+.cartina.toccabile .dentro path { cursor: pointer; }
+.cartina.toccabile .dentro path:hover { filter: brightness(1.08) saturate(1.3); }
+.cartina .dentro path.scelta { fill: var(--accento) !important; }
+.cartina .dentro path.cerca { fill: #ffd24a !important; animation: cartina-lampeggia 1s ease-in-out infinite alternate; }
+.cartina .dentro path.giusta { fill: #2f9e44 !important; }
+.cartina .dentro path.sbagliata { fill: #d6336c !important; }
+.cartina .sigle { display: none; pointer-events: none; }
+.cartina.con-sigle .sigle { display: inline; }
+.cartina .sigle text {
+  font-family: "Nanum Gothic", system-ui, sans-serif; font-weight: 800; font-size: var(--carattere);
+  text-anchor: middle; dominant-baseline: central; fill: #1d1b3a;
+  paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: calc(var(--carattere) * .25); stroke-linejoin: round;
+}
+@keyframes cartina-lampeggia { to { fill: #ff922b; } }
+@media (prefers-reduced-motion: reduce) { .cartina .dentro path.cerca { animation: none; } }

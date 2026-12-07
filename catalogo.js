@@ -1,6 +1,14 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 5, titolo: "Le province d'Italia", materia: "Geografia", icona: "🗺️", colore: "#1d6b8f", link: "lezioni/province-italiane/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> guarda la cartina con le sigle e leggi le province di ogni regione, divise in Nord, Centro, Sud e Isole.",
+      "<strong>🗺️ Cartine:</strong> scegli una zona o una regione e tocca la cartina muta per scoprire nome e sigla di ogni provincia.",
+      "<strong>🎯 Esercizi:</strong> trova le province sulla cartina, riconosci quella che lampeggia o scrivi la sua sigla.",
+      "<strong>🎲 Gioca:</strong> abbina sigle e province, oppure indovina in quale parte d'Italia si trova una provincia.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: 3, titolo: "I numeri in inglese", materia: "Inglese", icona: "🔢", colore: "#b02a37", link: "lezioni/numeri-inglese/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi come si scrivono i numeri da 1 a 100 in inglese: da 1 a 10, da 11 a 20, le decine e i numeri come thirty-four.",

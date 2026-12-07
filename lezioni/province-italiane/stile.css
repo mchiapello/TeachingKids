@@ -1,0 +1,37 @@
+/* solo per la lezione sulle province */
+.zone-grandi, .zone-regioni { gap: 8px; margin: 6px 0; }
+.zone-regioni button { padding: 6px 14px; font-size: .9rem; }
+#zone button.attiva { background: var(--inchiostro); border-color: var(--inchiostro); color: #fff; }
+#zone button:disabled { opacity: .4; }
+.titolo-zona { margin: 14px 0 0; font-size: 1.35rem; }
+.titolo-zona small { font-family: var(--testo); font-size: .85rem; color: var(--tenue); }
+.info { min-height: 3.4em; font-size: 1.15rem; margin: 6px 0 12px; }
+.sigla { display: inline-block; padding: 0 10px; border-radius: 10px; background: var(--sole); color: var(--inchiostro); letter-spacing: .05em; }
+.etichette { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.etichette button { padding: 6px 14px; font-size: .95rem; font-weight: 500; }
+.etichette button.attiva { background: var(--accento); border-color: var(--accento); color: #fff; }
+.giochi-cartina { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.giochi-cartina button { border-radius: 22px; padding: 14px; line-height: 1.3; }
+.giochi-cartina span { display: block; font-size: 1.15rem; }
+.giochi-cartina small { display: block; margin-top: 4px; font-family: var(--testo); font-weight: 500; color: var(--tenue); }
+.giochi-cartina small.record { color: #a15c00; font-weight: 700; }
+#risposte { margin-bottom: 4px; }
+#risposte > button { min-width: 72px; }
+.scrivi-sigla { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+.casella { font: inherit; font-size: 1.8rem; font-weight: 800; text-align: center; letter-spacing: .1em; width: 4.2em; padding: 6px 10px;
+  border: 3px solid #c9cfdc; border-radius: 14px; }
+.casella:focus { outline: 3px solid var(--sole); border-color: var(--accento); }
+.casella.giusta { background: #d6f7df; border-color: #1f9d4c; }
+.casella.sbagliata { background: #ffe0dc; border-color: #d83a2e; }
+.argomento .fatti small { color: var(--tenue); font-size: .8rem; }
+.argomento h3 small { font-family: var(--testo); font-size: .85rem; color: var(--tenue); }
+@media (max-width: 700px) {
+  .cartina { max-height: 62vh; }
+  .domanda { font-size: 1.25rem; }
+}
+/* elenchi di province più compatti nella pagina Studia */
+.argomento ul.fatti { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.argomento ul.fatti li { margin: 0; padding: 6px 8px; gap: 8px; border-radius: 14px; line-height: 1.25; }
+.argomento ul.fatti li span:first-child { width: 32px; height: 32px; border-radius: 10px; font-size: 1.1rem; }
+.argomento .colonne { grid-template-columns: 1fr; }
+.argomento section h3 { margin: 18px 0 8px; }
