@@ -96,14 +96,6 @@ const LEZIONE = {
     }
   ],
 
-  giochi: {
-    quale: { nome: "Quale pronome?" },
-    coppie: { nome: "English e italiano", elenco: [
-      ["I", "io"], ["you", "tu"], ["he", "lui"], ["she", "lei"],
-      ["it", "esso, essa"], ["we", "noi"], ["they", "loro"]
-    ] }
-  },
-
   immagini: {},
 
   domande: {

@@ -65,7 +65,7 @@ L'esempio completo è `modello/lezione.js`. Campi facoltativi:
 | `extra` | lezione | pagine in più: `[{id, nome, icona, mostra(contenitore, {mostra, bottone, mescola, leggi})}]` |
 | `lingua` | lezione | voce della lettura, es. `en-GB` |
 
-Metti almeno due giochi. Una pagina `extra` si definisce dentro la cartella della lezione.
+Metti almeno due giochi. Senza `giochi` la pagina Gioca non compare (solo se viene chiesto). Una pagina `extra` si definisce dentro la cartella della lezione.
 
 ## Font
 

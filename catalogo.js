@@ -6,7 +6,6 @@ const CATALOGO = [
       "<strong>📖 Studia:</strong> leggi che cosa vogliono dire I, you, he, she, it, we, you, they e quando si usano.",
       "<strong>📋 Tabella:</strong> guarda la tabella inglese, italiano e «quando lo uso». Tocca la parola inglese per sentirla.",
       "<strong>🧺 Smista:</strong> guarda la figura e scegli la colonna giusta: he, she, it o they.",
-      "<strong>🎲 Gioca:</strong> abbina parole inglesi e italiane, oppure indovina di quale pronome si parla.",
       "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
     ] },
   { classe: 3, titolo: "I dinosauri", materia: "Storia", icona: "🦖", colore: "#2f6b3a", link: "lezioni/dinosauri/index.html",

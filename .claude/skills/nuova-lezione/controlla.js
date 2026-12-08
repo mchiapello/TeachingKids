@@ -36,7 +36,7 @@ tutte.forEach((q) => {
 serve(!doppioni(tutte.map((q) => q.d)).length, `domande ripetute: ${doppioni(tutte.map((q) => q.d))}`);
 
 const G = L.giochi || {};
-serve(G.ordine || G.quale || G.coppie, "nessun gioco");
+if (!(G.ordine || G.quale || G.coppie)) avvisi.push("nessun gioco: la pagina Gioca non compare");
 if (G.ordine) serve(G.ordine.nome && G.ordine.istruzioni && ids.length > 1, "gioco ordine incompleto");
 if (G.quale) serve(G.quale.nome && ids.length > 1, "gioco quale: servono nome e almeno 2 argomenti");
 if (G.coppie) {

@@ -42,7 +42,7 @@ function costruisciPagina() {
   const voci = [
     ["studia", "📖", "Studia"],
     ...(L.extra || []).map((x) => [x.id, x.icona, x.nome]),
-    ["gioca", "🎲", "Gioca"],
+    ...(GIOCHI.ordine || GIOCHI.quale || GIOCHI.coppie ? [["gioca", "🎲", "Gioca"]] : []),
     ["quiz", "✅", "Quiz"],
     ["interroga", "🎤", "Interrogazione"],
     ["progressi", "⭐", "Progressi"]
