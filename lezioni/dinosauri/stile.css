@@ -32,3 +32,37 @@
   .mesozoico { grid-template-columns: 1fr; }
   .fase, .fase:first-child, .fase:last-child { border-radius: 16px; }
 }
+
+/* linee del tempo in «Chi erano»: come in «Viaggio nel tempo» */
+.tempo { margin: 22px 0 8px; }
+.tempo h3 { color: var(--c); margin-bottom: 12px; }
+.ere { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.ere.periodi { grid-template-columns: repeat(3, 1fr); }
+.tessera {
+  text-align: center; color: #fff; font-family: var(--titoli); font-weight: 600;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c) 75%);
+  border-radius: 22px; padding: 14px 6px; line-height: 1.25; font-size: 1.05rem;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--c) 35%, transparent);
+}
+.tessera span { display: block; font-size: 2.4rem; margin-bottom: 4px; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+.tessera small { display: block; font-family: var(--testo); font-size: .7rem; font-weight: 700; margin-top: 4px; }
+.ere:not(.periodi) .tessera:not(.qui) { opacity: .45; filter: saturate(.6); }
+.tessera.qui { outline: 4px solid var(--inchiostro); outline-offset: 3px; transform: translateY(-4px); }
+.lente {
+  position: relative; margin: 14px 0 18px; padding: 34px 16px 12px; text-align: center; font-weight: 700;
+  background: color-mix(in srgb, #2e7d46 14%, #fff);
+  clip-path: polygon(40% 0, 60% 0, 100% 26px, 100% 100%, 0 100%, 0 26px);
+  border-radius: 0 0 18px 18px;
+}
+.proporzioni { display: flex; gap: 3px; border-radius: 16px; overflow: hidden; margin: 6px 0 0; }
+.proporzioni div { background: var(--c); color: #fff; font-weight: 800; font-size: .85rem; text-align: center; padding: 8px 4px; }
+.proporzioni small { display: block; font-weight: 700; font-size: .65rem; opacity: .95; }
+
+@media (max-width: 700px) {
+  .ere, .ere.periodi { grid-template-columns: 1fr; gap: 8px; }
+  .tessera { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 18px; text-align: left; }
+  .tessera span { font-size: 1.6rem; margin: 0; }
+  .tessera small { margin: 0 0 0 auto; }
+  .tessera.qui { transform: none; }
+  .lente { clip-path: none; border-radius: 18px; padding: 12px 16px; }
+}

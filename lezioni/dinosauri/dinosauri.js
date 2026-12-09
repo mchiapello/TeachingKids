@@ -1,9 +1,9 @@
 // Due pagine in più per la lezione sui dinosauri: «Schede» e «Indovina».
 (() => {
   const PERIODI = [
-    { id: "Triassico", colore: "#b5651d", quando: "da circa 250 a 200 milioni di anni fa", nota: "Nascono i primi dinosauri." },
-    { id: "Giurassico", colore: "#2f7a5a", quando: "da circa 200 a 145 milioni di anni fa", nota: "Vivono dinosauri giganteschi." },
-    { id: "Cretaceo", colore: "#6a3d9a", quando: "da circa 145 a 66 milioni di anni fa", nota: "L'ultimo periodo dei dinosauri." }
+    { id: "Triassico", icona: "🦎", breve: "250 → 200 milioni", durata: 50, colore: "#b5651d", quando: "da circa 250 a 200 milioni di anni fa", nota: "Nascono i primi dinosauri." },
+    { id: "Giurassico", icona: "🦕", breve: "200 → 145 milioni", durata: 55, colore: "#2f7a5a", quando: "da circa 200 a 145 milioni di anni fa", nota: "Vivono dinosauri giganteschi." },
+    { id: "Cretaceo", icona: "🦖", breve: "145 → 65 milioni", durata: 80, colore: "#6a3d9a", quando: "da circa 145 a 65 milioni di anni fa", nota: "L'ultimo periodo dei dinosauri." }
   ];
 
   // misure indicative, prese dalle stime più comuni
@@ -152,6 +152,50 @@
     }
     turno();
   }
+
+  // ---------- linee del tempo nella pagina Studia, argomento «Chi erano» ----------
+  // Stesse ere, colori e date del modulo «Viaggio nel tempo» (ereGeologiche/dati.js).
+  const ERE = [
+    { nome: "Arcaica", icona: "🌋", breve: "4,5 miliardi → 540 milioni", colore: "#b3402a" },
+    { nome: "Primaria", icona: "🐟", breve: "540 → 250 milioni", colore: "#1f6f9f" },
+    { nome: "Secondaria", icona: "🦕", breve: "250 → 65 milioni", colore: "#2e7d46", dinosauri: true },
+    { nome: "Terziaria", icona: "⛰️", breve: "65 → 2 milioni", colore: "#8a5a14" },
+    { nome: "Quaternaria", icona: "🦣", breve: "2 milioni → oggi", colore: "#5b3f99" }
+  ];
+
+  const lineeDelTempo = () => `
+    <section class="tempo">
+      <h3>🕰️ Le ere della Terra</h3>
+      <div class="ere">
+        ${ERE.map((e, i) => `
+          <div class="tessera${e.dinosauri ? " qui" : ""}" style="--c:${e.colore}">
+            <span>${e.icona}</span>${i + 1}. ${e.nome}
+            <small>${e.breve}</small>
+          </div>`).join("")}
+      </div>
+      <div class="freccia">⏳ tanto tempo fa → oggi</div>
+      <div class="lente">🔍 Ingrandiamo l'<strong>era secondaria</strong>, cioè il <strong>Mesozoico</strong>: l'era dei dinosauri</div>
+      <div class="ere periodi">
+        ${PERIODI.map((p, i) => `
+          <div class="tessera" style="--c:${p.colore}">
+            <span>${p.icona}</span>${i + 1}. ${p.id}
+            <small>${p.breve}</small>
+          </div>`).join("")}
+      </div>
+      <div class="freccia">⏳ inizio del Mesozoico → fine dei dinosauri</div>
+      <p class="piccolo">📏 Quanto è durato ogni periodo?</p>
+      <div class="proporzioni">
+        ${PERIODI.map((p) => `<div style="--c:${p.colore}; flex:${p.durata} 1 0">${p.id}<small>circa ${p.durata} milioni di anni</small></div>`).join("")}
+      </div>
+    </section>`;
+
+  // il motore disegna la pagina Studia: subito dopo, nell'argomento «Chi erano»,
+  // le linee del tempo vanno sotto il riquadro
+  new MutationObserver(() => {
+    const main = document.querySelector("main");
+    if (!main?.querySelector('[data-arg="chi"].scelta') || main.querySelector(".tempo")) return;
+    main.querySelector(".argomento .riquadro")?.insertAdjacentHTML("afterend", lineeDelTempo());
+  }).observe(document.documentElement, { childList: true, subtree: true });
 
   LEZIONE.extra = [
     { id: "schede", nome: "Schede", icona: "🦕", mostra: (c, s) => schede(c, s) },

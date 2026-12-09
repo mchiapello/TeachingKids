@@ -31,6 +31,7 @@ const LEZIONE = {
           ["📛", "Il loro nome significa <strong>lucertola terribile</strong>.", false]
         ] },
         { titolo: "🕰️ I tre periodi del Mesozoico", fatti: [
+          ["🦕", "Il Mesozoico si chiama anche <strong>era secondaria</strong>: viene dopo l'era primaria e prima dell'era terziaria.", false],
           ["1️⃣", "Prima viene il <strong>Triassico</strong>: nascono i primi dinosauri.", false],
           ["2️⃣", "Poi il <strong>Giurassico</strong>: vivono dinosauri giganteschi.", false],
           ["3️⃣", "Infine il <strong>Cretaceo</strong>: l'ultimo periodo dei dinosauri.", false],
@@ -130,6 +131,7 @@ const LEZIONE = {
       S("Quando vissero i dinosauri sulla Terra?", ["Milioni di anni fa", "Cento anni fa", "Ai tempi dei nonni"], "Vissero milioni di anni fa: un tempo lunghissimo, difficile da immaginare."),
       S("In quale era vissero i dinosauri?", ["Nel Mesozoico", "Nel Medioevo", "Nell'età della pietra"], "L'era dei dinosauri si chiama Mesozoico."),
       S("Che cosa significa il nome «dinosauro»?", ["Lucertola terribile", "Uccello gigante", "Drago volante"], "Dinosauro viene da due parole del greco antico: «terribile» e «lucertola»."),
+      S("Con quale altro nome si chiama il Mesozoico?", ["Era secondaria", "Era primaria", "Era quaternaria"], "Il Mesozoico è l'era secondaria: viene dopo l'era primaria e prima della terziaria."),
       S("Quale periodo viene per primo nel Mesozoico?", ["Il Triassico", "Il Giurassico", "Il Cretaceo"], "L'ordine è Triassico, Giurassico, Cretaceo. Nel Triassico comparvero i primi dinosauri."),
       S("Quale periodo del Mesozoico sta in mezzo?", ["Il Giurassico", "Il Triassico", "Il Cretaceo"], "Prima il Triassico, poi il Giurassico, infine il Cretaceo."),
       S("In quale periodo finisce l'epoca dei dinosauri?", ["Nel Cretaceo", "Nel Triassico", "Nel Giurassico"], "Il Cretaceo è l'ultimo periodo del Mesozoico: alla sua fine i dinosauri si estinsero."),
