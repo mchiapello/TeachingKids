@@ -1,6 +1,14 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "Il metodo scientifico", materia: "Scienze", icona: "🧪", colore: "#2b4c9a", link: "lezioni/metodo-scientifico/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi che cos'è il metodo scientifico, le sue 6 fasi e chi era Galileo Galilei, oppure ascolta.",
+      "<strong>📊 Le 6 fasi:</strong> guarda il grafico e la tabella delle fasi, con un esperimento sui semi che puoi fare anche tu.",
+      "<strong>🔢 In ordine:</strong> rimetti in fila le 6 fasi, oppure le frasi dell'esperimento.",
+      "<strong>🎲 Gioca:</strong> abbina ogni parola al suo significato, oppure indovina di che cosa si parla.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: 3, titolo: "I pronomi personali", materia: "Inglese", icona: "🙋", colore: "#5b3fa0", link: "lezioni/pronomi-inglese/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi che cosa vogliono dire I, you, he, she, it, we, you, they e quando si usano.",
