@@ -1,0 +1,72 @@
+/* solo per la lezione sulle operazioni */
+
+/* esempio in colonna nella pagina Studia: le cifre sono in data-c */
+.colonna-esempio { margin: 10px auto 12px; border-collapse: collapse; font-family: var(--titoli); }
+.colonna-esempio td { width: 1.5em; height: 1.4em; padding: 0 2px; text-align: center; font-size: 1.7rem; font-weight: 800; line-height: 1.3; }
+.colonna-esempio td::before { content: attr(data-c); }
+.colonna-esempio tr.rip td { height: 1em; font-size: 1rem; color: #d83a2e; vertical-align: bottom; }
+.colonna-esempio tr.tot td { border-top: 3px solid var(--inchiostro); color: var(--c); }
+.colonna-esempio td.barrata { text-decoration: line-through 3px #d83a2e; }
+
+/* il menu ha 9 pagine: su schermi medi va a capo */
+@media (min-width: 701px) {
+  nav { flex-wrap: wrap; justify-content: center; border-radius: 28px; }
+  nav button { padding: 9px 13px; }
+}
+
+/* esercizi in colonna */
+.livelli button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
+.punteggio { font-weight: 700; color: var(--tenue); margin: 12px 0 4px; }
+.conto {
+  --cella: 52px;
+  display: grid;
+  grid-template-columns: 34px repeat(var(--w), var(--cella));
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto 14px;
+  font-family: var(--titoli);
+}
+.conto .segno { font-size: 2rem; font-weight: 800; text-align: center; color: var(--c); }
+.conto .cifra, .conto .vuota { display: grid; place-items: center; height: var(--cella); font-size: 2.2rem; font-weight: 800; }
+.conto .cifra.barrata { text-decoration: line-through 4px #d83a2e; color: var(--tenue); }
+.conto .fisso { color: var(--tenue); }
+.conto .linea { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--inchiostro); }
+.conto input {
+  width: 100%;
+  height: var(--cella);
+  padding: 0;
+  text-align: center;
+  font: inherit;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--inchiostro);
+  border: 3px solid #c9cfdc;
+  border-radius: 14px;
+  background: #fff;
+}
+.conto input:focus { outline: 4px solid var(--sole); border-color: var(--c); }
+.conto input.aiuto { height: 34px; width: 80%; justify-self: center; font-size: 1.1rem; color: #d83a2e; border-width: 2px; border-style: dashed; border-radius: 10px; background: #fff8f7; }
+.conto input.ok { background: #d6f7df; border-color: #1f9d4c; }
+.conto input.ko { background: #ffe0dc; border-color: #d83a2e; animation: scuoti .35s; }
+.conto input.mostrata { background: #e4eeff; border-color: #1f5fa8; color: #1f5fa8; }
+.conto input.guida { border-color: var(--sole); box-shadow: 0 0 0 5px color-mix(in srgb, var(--sole) 45%, transparent); }
+.esercizio .spiega { text-align: left; }
+
+@media (max-width: 420px) {
+  .conto { --cella: 44px; gap: 5px; grid-template-columns: 24px repeat(var(--w), var(--cella)); }
+  .conto input, .conto .cifra { font-size: 1.8rem; }
+}
+
+/* scelta della serie, timer e riepilogo */
+.etichetta { font-family: var(--titoli); font-weight: 700; margin: 18px 0 8px; }
+.etichetta:first-child { margin-top: 0; }
+.nota { font-size: .9rem; color: var(--tenue); }
+.esercizio .barra div { background: var(--c); transition: width .3s; }
+.tempo { font-family: var(--titoli); font-size: 1.3rem; font-weight: 800; margin: 14px 0 4px; }
+.tempo.poco { color: #d83a2e; animation: scuoti .5s infinite; }
+.esercizio .clessidra div { background: var(--sole); transition: none; }
+.esercizio .clessidra:has(+ *) { margin-bottom: 4px; }
+.riepilogo { list-style: none; padding: 0; margin: 14px auto; max-width: 360px; text-align: left; }
+.riepilogo li { display: flex; gap: 10px; align-items: center; padding: 8px 12px; margin: 6px 0; border-radius: 14px; background: color-mix(in srgb, var(--c) 7%, #fff); font-size: 1.15rem; }
+.riepilogo li span { min-width: 3.2em; }

@@ -1,6 +1,15 @@
 // Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "Le operazioni", materia: "Matematica", icona: "🧮", colore: "#5a3db0", link: "lezioni/operazioni/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi come si fanno addizioni, sottrazioni e moltiplicazioni in colonna, con il riporto e il prestito.",
+      "<strong>➕ Addizioni, ➖ Sottrazioni, ✖️ Moltiplicazioni:</strong> scegli quante cifre, quante operazioni (5, 10 o 15) e se vuoi un timer da 30, 20 o 10 secondi. Poi fai i conti in colonna, partendo dalle unità.",
+      "<strong>💡 Aiuto</strong> ti spiega il passo che ti manca, <strong>👀 Soluzione</strong> ti mostra tutto il conto.",
+      "<strong>➗ Divisioni:</strong> arrivano presto, quando le farai a scuola.",
+      "<strong>🎲 Gioca:</strong> abbina le parole delle operazioni al loro significato, oppure indovina di quale operazione si parla.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: 3, titolo: "Il metodo scientifico", materia: "Scienze", icona: "🧪", colore: "#2b4c9a", link: "lezioni/metodo-scientifico/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi che cos'è il metodo scientifico, le sue 6 fasi e chi era Galileo Galilei, oppure ascolta.",
