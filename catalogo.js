@@ -2,6 +2,13 @@
 // (classe "bonus": lezioni in più, che non sono di una classe precisa; vanno in fondo).
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: 3, titolo: "L'era terziaria: i mammiferi", materia: "Storia", icona: "🐒", colore: "#8a5a14", link: "lezioni/era-terziaria/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> guarda la linea del tempo delle ere e leggi com'era la Terra dopo i dinosauri, perché i mammiferi sopravvissero e come sono fatti, oppure ascolta.",
+      "<strong>🧺 Smista:</strong> leggi una frase e decidi se parla dei dinosauri o dei mammiferi, come nella tabella del libro.",
+      "<strong>🎲 Gioca:</strong> abbina ogni parola al suo significato, oppure indovina di che cosa si parla.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: "bonus", titolo: "Stati e capitali del mondo", materia: "Geografia", icona: "🌍", colore: "#1d5f8f", link: "lezioni/stati-capitali/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi gli Stati di ogni continente con la loro capitale, divisi in zone più piccole.",
