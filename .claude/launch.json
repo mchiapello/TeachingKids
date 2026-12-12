@@ -20,6 +20,16 @@
         "8766"
       ],
       "port": 8766
+    },
+    {
+      "name": "sito-3",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8781"
+      ],
+      "port": 8781
     }
   ]
 }

@@ -57,7 +57,10 @@
         ${l.come ? `<details><summary>ℹ️ Come funziona</summary><ul>${l.come.map((riga) => `<li>${riga}</li>`).join("")}</ul></details>` : ""}
       </article>`;
     const unici = (campo) => [...new Set(CATALOGO.map((l) => l[campo]))];
-    const classi = unici("classe").sort((a, b) => a - b);
+    // le classi in ordine; "bonus" (lezioni in più, di nessuna classe) va in fondo
+    const classi = unici("classe").sort((a, b) => (typeof a === "number" ? a : 99) - (typeof b === "number" ? b : 99));
+    const nomeClasse = (c) => (c === "bonus" ? "⭐ Bonus" : c + "ª elementare");
+    const breveClasse = (c) => (c === "bonus" ? "Bonus" : c + "ª");
     const materie = unici("materia").sort((a, b) => a.localeCompare(b, "it"));
     // Filtro scelto: si ricorda nell'indirizzo (#classe=3&materia=Scienze) così si può mettere nei preferiti.
     const filtro = { classe: "", materia: "" };
@@ -73,7 +76,7 @@
 
     function disegna() {
       document.getElementById("f-classe").innerHTML =
-        bottone("classe", "", "Tutte", conta("classe", "")) + classi.map((c) => bottone("classe", c, c + "ª", conta("classe", c))).join("");
+        bottone("classe", "", "Tutte", conta("classe", "")) + classi.map((c) => bottone("classe", c, breveClasse(c), conta("classe", c))).join("");
       document.getElementById("f-materia").innerHTML =
         bottone("materia", "", "Tutte", conta("materia", "")) + materie.map((m) => bottone("materia", m, m, conta("materia", m))).join("");
       const visibili = CATALOGO.filter((l) => (!filtro.classe || String(l.classe) === filtro.classe) && (!filtro.materia || l.materia === filtro.materia));
@@ -84,7 +87,7 @@
           const dellaMateria = dellaClasse.filter((l) => l.materia === m);
           return dellaMateria.length ? `<h3 class="materia">${m}</h3><div class="elenco">${dellaMateria.map(scheda).join("")}</div>` : "";
         }).join("");
-        return `<section><h2>${c}ª elementare</h2>${sezioni}</section>`;
+        return `<section><h2>${nomeClasse(c)}</h2>${sezioni}</section>`;
       }).join("");
       document.getElementById("classi").innerHTML = perClasse || '<p class="vuoto">Nessuna lezione per questa scelta. Prova con «Tutte».</p>';
     }

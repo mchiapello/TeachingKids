@@ -1,6 +1,15 @@
-// Elenco delle app mostrate nella pagina iniziale, divise per classe elementare.
+// Elenco delle app mostrate nella pagina iniziale, divise per classe elementare
+// (classe "bonus": lezioni in più, che non sono di una classe precisa; vanno in fondo).
 // Le più nuove in cima. "come" è la spiegazione mostrata sotto «Come funziona».
 const CATALOGO = [
+  { classe: "bonus", titolo: "Stati e capitali del mondo", materia: "Geografia", icona: "🌍", colore: "#1d5f8f", link: "lezioni/stati-capitali/index.html",
+    come: [
+      "<strong>📖 Studia:</strong> leggi gli Stati di ogni continente con la loro capitale, divisi in zone più piccole.",
+      "<strong>🗺️ Cartine:</strong> scegli il mondo, un continente o una sua parte e tocca la cartina muta: vedi il nome dello Stato e dove si trova la capitale.",
+      "<strong>🎯 Esercizi:</strong> trova uno Stato sulla cartina, riconosci quello che lampeggia, scegli o scrivi la sua capitale, oppure trova lo Stato di una capitale.",
+      "<strong>🎲 Gioca:</strong> abbina gli Stati alle capitali, oppure indovina in quale continente si trova uno Stato.",
+      "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
+    ] },
   { classe: 3, titolo: "Le operazioni", materia: "Matematica", icona: "🧮", colore: "#5a3db0", link: "lezioni/operazioni/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi come si fanno addizioni, sottrazioni e moltiplicazioni in colonna, con il riporto e il prestito.",
