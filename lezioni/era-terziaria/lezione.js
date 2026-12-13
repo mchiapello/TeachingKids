@@ -24,7 +24,7 @@ const LEZIONE = {
       breve: "alberi, mammiferi, uccelli",
       riquadro: "L'<strong>era terziaria</strong> va da <strong>65</strong> a <strong>2 milioni di anni fa</strong>: dura <strong>63 milioni di anni</strong>. I protagonisti sono le <strong>scimmie</strong>.",
       gruppi: [
-        { titolo: "🌍 Dopo i dinosauri", fatti: [
+        { titolo: "🌍 Dopo i dinosauri", mappa: ["estinzione dei dinosauri", "alberi: faggi e querce", "mammiferi più numerosi", "uccelli", "scimmie"], fatti: [
           ["☄️", "Dopo l'<strong>estinzione dei dinosauri</strong> la Terra cambiò.", false],
           ["🌳", "La Terra si ricoprì di nuovo di <strong>alberi</strong> di grandi dimensioni."],
           ["🍂", "Tra questi alberi c'erano i <strong>faggi</strong> e le <strong>querce</strong>."],
@@ -47,7 +47,7 @@ const LEZIONE = {
       breve: "i 5 motivi",
       riquadro: "🔬 <strong>Che cos'è l'adattamento ambientale?</strong><br>L'<strong>adattamento ambientale</strong> è la capacità degli organismi di <strong>sopravvivere nel luogo in cui abitano</strong>.<br>Per esempio, un animale con una pelliccia folta è adattato a vivere dove fa freddo.<br><br>I mammiferi svilupparono strategie e caratteristiche fisiche per <strong>adattarsi al nuovo ambiente</strong>. Per questo, rispetto ai dinosauri, potevano <strong>resistere meglio ai cambiamenti climatici</strong>. I motivi sono <strong>5</strong>: il sangue caldo, le dimensioni, il rifugio, l'alimentazione e la cura dei cuccioli.",
       gruppi: [
-        { titolo: "🛡️ I 5 motivi per cui i mammiferi resistettero meglio", fatti: [
+        { titolo: "🛡️ I 5 motivi per cui i mammiferi resistettero meglio", mappa: ["sangue caldo", "più piccoli", "rifugio", "si sfamano con poco", "cura dei cuccioli"], fatti: [
           ["🌡️", "<strong>1. Il sangue caldo.</strong> I mammiferi hanno il <strong>sangue caldo</strong>: il loro corpo resta caldo anche quando fuori fa freddo. Per questo resistevano meglio ai <strong>cambiamenti climatici</strong>, anche al <strong>gelo</strong>. I dinosauri invece erano rettili, animali a <strong>sangue freddo</strong>: quando faceva freddo, il loro corpo si raffreddava."],
           ["🐭", "<strong>2. Le dimensioni.</strong> I mammiferi erano <strong>più piccoli</strong> dei dinosauri. Un animale piccolo si nasconde e si ripara più facilmente. I dinosauri, così grandi, faticavano a trovare un posto dove stare al riparo."],
           ["🕳️", "<strong>3. Il rifugio.</strong> Proprio perché erano piccoli, i mammiferi trovavano facilmente un <strong>rifugio</strong> per ripararsi: una tana, una buca, una grotta, un tronco cavo. Lì stavano al sicuro dal <strong>freddo</strong>, dal cattivo tempo e dai <strong>pericoli</strong>."],
@@ -80,6 +80,44 @@ const LEZIONE = {
       parole: "partorire, allattare, autonomi, peli, pellicce, foglie, radici, germogli"
     }
   ],
+
+  // Mappa concettuale (comune/mappa.js). Ogni freccia si legge come una frase.
+  // concetti: id: [testo, x in % della larghezza, riga, colore]; il primo è il centro.
+  // legami: [da, parola-legame, a] e, per una freccia curva, lo scostamento in pixel.
+  mappaConcettuale: {
+    larghezza: 130,
+    concetti: {
+      era: ["era terziaria", 50, 0, "#8a5a14"],
+      estinzione: ["estinzione dei dinosauri", 13, 0, "#8a5a14"],
+      scimmie: ["scimmie", 87, 0, "#8a5a14"],
+      alberi: ["grandi alberi: faggi e querce", 25, 1.7, "#8a5a14"],
+      ginkgo: ["Ginkgo biloba", 10, 3.3, "#8a5a14"],
+      fossile: ["fossile vivente", 10, 4.9, "#8a5a14"],
+      mammiferi: ["mammiferi", 58, 3.6, "#7a3b96"],
+      partoriscono: ["partoriscono e allattano", 26, 3.6, "#7a3b96"],
+      peli: ["peli e pellicce", 58, 5.2, "#7a3b96"],
+      caldo: ["sangue caldo", 90, 1.8, "#1f6f9f"],
+      piccoli: ["più piccoli", 90, 2.7, "#1f6f9f"],
+      rifugio: ["un rifugio", 90, 3.6, "#1f6f9f"],
+      poco: ["poco cibo", 90, 4.5, "#1f6f9f"],
+      cuccioli: ["i cuccioli", 90, 5.4, "#1f6f9f"]
+    },
+    legami: [
+      ["estinzione", "dà inizio all'", "era"],
+      ["era", "ha come protagoniste le", "scimmie"],
+      ["era", "vede la Terra coperta di", "alberi"],
+      ["alberi", "fino a oggi è arrivato il", "ginkgo"],
+      ["ginkgo", "è un", "fossile"],
+      ["era", "vede moltiplicarsi i", "mammiferi"],
+      ["mammiferi", "non depongono uova, ma", "partoriscono"],
+      ["mammiferi", "hanno il corpo coperto di", "peli"],
+      ["mammiferi", "hanno il", "caldo"],
+      ["mammiferi", "sono", "piccoli"],
+      ["mammiferi", "trovano", "rifugio"],
+      ["mammiferi", "si sfamano con", "poco"],
+      ["mammiferi", "proteggono", "cuccioli"]
+    ]
+  },
 
   giochi: {
     quale: { nome: "Di che cosa si parla?" },

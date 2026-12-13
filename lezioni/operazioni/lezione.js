@@ -38,13 +38,13 @@ const LEZIONE = {
         ])}
         8 + 6 = 14: scrivo 4 e riporto 1.<br>5 + 7 + 1 = 13: scrivo 3 e riporto 1.<br>4 + 2 + 1 = 7.`,
       gruppi: [
-        { titolo: "🔍 Come si fa", fatti: [
+        { titolo: "🔍 Come si fa", mappa: ["addendi", "somma (o totale)", "unità sotto unità", "si parte da destra", "l'ordine non cambia la somma"], fatti: [
           ["➕", "I numeri che sommi si chiamano <strong>addendi</strong>. Il risultato si chiama <strong>somma</strong> (o totale)."],
           ["📏", "In colonna metti <strong>unità sotto unità</strong>, decine sotto decine, centinaia sotto centinaia.", false],
           ["👉", "Parti sempre da <strong>destra</strong>, cioè dalle unità.", false],
           ["🔄", "Se cambi l'ordine degli addendi, la somma <strong>non cambia</strong>."]
         ] },
-        { titolo: "🔁 Il riporto", fatti: [
+        { titolo: "🔁 Il riporto", mappa: ["10 o più", "scrivi le unità", "porti la decina", "riporto piccolo, sopra", "aggiungi il riporto"], fatti: [
           ["🔟", "Se in una colonna la somma fa <strong>10 o più</strong>, non ci sta in una sola casella."],
           ["✏️", "Scrivi solo le <strong>unità</strong> e porti la <strong>decina</strong> nella colonna a sinistra: è il <strong>riporto</strong>."],
           ["☝️", "Il riporto si scrive piccolo, <strong>sopra</strong> la colonna a sinistra.", false],
@@ -71,13 +71,13 @@ const LEZIONE = {
         ])}
         3 − 7 non si può: il 2 presta 1 decina. 13 − 7 = 6.<br>Il 2 è diventato 1: 1 − 4 non si può. Il 5 presta. 11 − 4 = 7.<br>Il 5 è diventato 4: 4 − 2 = 2.`,
       gruppi: [
-        { titolo: "🔍 Come si fa", fatti: [
+        { titolo: "🔍 Come si fa", mappa: ["minuendo", "sottraendo", "differenza (o resto)", "si parte dalle unità", "prova: differenza + sottraendo"], fatti: [
           ["➖", "Il numero da cui togli è il <strong>minuendo</strong>, quello che togli è il <strong>sottraendo</strong>, il risultato è la <strong>differenza</strong> (o resto)."],
           ["⬆️", "Il minuendo va <strong>sopra</strong>: è il numero più grande."],
           ["👉", "Anche qui parti dalle <strong>unità</strong>, a destra.", false],
           ["✅", "Per fare la <strong>prova</strong> sommi la differenza e il sottraendo: devi ritrovare il minuendo."]
         ] },
-        { titolo: "🔁 Il prestito (o cambio)", fatti: [
+        { titolo: "🔁 Il prestito (o cambio)", mappa: ["cifra sopra più piccola", "prestito di 1 decina", "chi presta: − 1", "chi riceve: + 10", "lo 0 diventa 9"], fatti: [
           ["🤔", "A volte la cifra di sopra è <strong>più piccola</strong> di quella di sotto: 3 − 7 non si può fare."],
           ["🤝", "Allora chiedi in <strong>prestito</strong> 1 decina alla cifra vicina, a sinistra."],
           ["✂️", "La cifra che presta <strong>diminuisce di 1</strong>: barrala e scrivi sopra il numero nuovo."],
@@ -104,14 +104,14 @@ const LEZIONE = {
         ])}
         7 × 4 = 28: scrivo 8 e riporto 2.<br>8 × 4 = 32, più 2 fa 34: scrivo 4 e riporto 3.<br>1 × 4 = 4, più 3 fa 7.`,
       gruppi: [
-        { titolo: "🔍 Come si fa", fatti: [
+        { titolo: "🔍 Come si fa", mappa: ["fattori", "prodotto", "sommare tante volte", "tabelline", "l'ordine non cambia il prodotto"], fatti: [
           ["✖️", "I numeri che moltiplichi si chiamano <strong>fattori</strong>. Il risultato si chiama <strong>prodotto</strong>."],
           ["🔁", "Moltiplicare vuol dire <strong>sommare tante volte</strong> lo stesso numero: 4 × 3 = 4 + 4 + 4."],
           ["📒", "Per fare le moltiplicazioni in colonna servono le <strong>tabelline</strong>."],
           ["👉", "Moltiplichi la cifra di sotto per <strong>ogni cifra</strong> di sopra, partendo dalle unità."],
           ["🔄", "Se cambi l'ordine dei fattori, il prodotto <strong>non cambia</strong>."]
         ] },
-        { titolo: "🔁 Il riporto nella moltiplicazione", fatti: [
+        { titolo: "🔁 Il riporto nella moltiplicazione", mappa: ["scrivi le unità, riporti le decine", "prima moltiplichi, poi aggiungi", "2 cifre sotto: due righe", "trattino sotto le unità", "sommi le righe"], fatti: [
           ["✏️", "Se il prodotto fa 10 o più, scrivi le <strong>unità</strong> e riporti le <strong>decine</strong>: 7 × 4 = 28, scrivi 8 e riporti 2."],
           ["🔢", "Il riporto può essere <strong>più di 1</strong>: 2, 3, fino a 8."],
           ["⚠️", "Prima <strong>moltiplichi</strong>, poi <strong>aggiungi</strong> il riporto: 8 × 4 = 32, più 2 fa 34."],

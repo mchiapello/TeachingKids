@@ -33,7 +33,7 @@ const LEZIONE = {
           ["🚫", "<strong>Non si incontrano mai</strong>."],
           ["♾️", "Anche se le allunghi tanto, non si toccano."]
         ] },
-        { titolo: "👀 Dove le vedi", fatti: [
+        { titolo: "👀 Dove le vedi", mappa: ["binari del treno", "righe del quaderno", "scala a pioli"], fatti: [
           ["🛤️", "I binari dritti del treno."],
           ["📓", "Le righe del quaderno."],
           ["🪜", "I due lati lunghi di una scala a pioli."]
@@ -53,7 +53,7 @@ const LEZIONE = {
           ["📍", "<strong>Si incontrano in un punto</strong>."],
           ["🍕", "Dividono il piano in 4 parti."]
         ] },
-        { titolo: "👀 Dove le vedi", fatti: [
+        { titolo: "👀 Dove le vedi", mappa: ["forbici aperte", "lettera X", "strade che si incrociano"], fatti: [
           ["✂️", "Le lame di un paio di forbici aperte."],
           ["❌", "I due tratti di una lettera X."],
           ["🚦", "Due strade dritte che si incrociano."]
@@ -73,7 +73,7 @@ const LEZIONE = {
           ["📍", "Quindi si incontrano in un punto."],
           ["🍰", "Dividono il piano in <strong>4 parti uguali</strong>."]
         ] },
-        { titolo: "👀 Dove le vedi", fatti: [
+        { titolo: "👀 Dove le vedi", mappa: ["segno più", "finestra a croce", "quadretti"], fatti: [
           ["➕", "I due tratti del segno più."],
           ["🪟", "Le due stecche a croce di una finestra."],
           ["📄", "Una riga e una colonna dei quadretti che si incrociano."]
@@ -93,7 +93,7 @@ const LEZIONE = {
           ["📍", "Il punto da cui parte si chiama <strong>origine</strong>."],
           ["♾️", "Ha un inizio ma <strong>non ha una fine</strong>."]
         ] },
-        { titolo: "👀 A che cosa somiglia", fatti: [
+        { titolo: "👀 A che cosa somiglia", mappa: ["luce di una torcia", "raggio di sole", "puntatore laser"], fatti: [
           ["🔦", "La luce di una torcia: parte dalla torcia e va lontano."],
           ["☀️", "Un raggio di sole: parte dal Sole e va lontano."],
           ["🔴", "La luce di un puntatore laser che punta verso il cielo."]
@@ -114,7 +114,7 @@ const LEZIONE = {
           ["📏", "Si può <strong>misurare</strong> con il righello."],
           ["🔤", "Si chiama con le lettere dei suoi estremi: segmento AB."]
         ] },
-        { titolo: "👀 Dove li vedi", fatti: [
+        { titolo: "👀 Dove li vedi", mappa: ["bordo di un libro", "lato di un quadrato", "bastoncino dritto"], fatti: [
           ["📘", "Il bordo di un libro."],
           ["🟦", "Un lato di un quadrato."],
           ["🥢", "Un bastoncino dritto."]
@@ -124,6 +124,40 @@ const LEZIONE = {
       parole: "segmento, parte di retta, estremi"
     }
   ],
+
+  // Mappa concettuale (comune/mappa.js). Ogni freccia si legge come una frase.
+  // concetti: id: [testo, x in % della larghezza, riga, colore]; il primo è il centro.
+  // legami: [da, parola-legame, a] e, per una freccia curva, lo scostamento in pixel.
+  mappaConcettuale: {
+    larghezza: 130,
+    concetti: {
+      rette: ["Le rette", 50, 0, "#1f5fa8"],
+      semiretta: ["semiretta", 12, 0, "#6b3fa0"],
+      origine: ["origine", 12, 1.6, "#6b3fa0"],
+      segmento: ["segmento", 88, 0, "#8a5300"],
+      estremi: ["estremi", 88, 1.6, "#8a5300"],
+      parallele: ["parallele", 31, 1.6, "#1f5fa8"],
+      mai: ["non si incontrano mai", 31, 3.2, "#1f5fa8"],
+      binari: ["binari del treno", 31, 4.8, "#1f5fa8"],
+      incidenti: ["incidenti", 69, 1.6, "#b3402a"],
+      punto: ["si incontrano in un punto", 69, 3.2, "#b3402a"],
+      perpendicolari: ["perpendicolari", 69, 4.8, "#2e7048"],
+      piu: ["segno più", 69, 6.4, "#2e7048"]
+    },
+    legami: [
+      ["rette", "possono essere", "parallele"],
+      ["rette", "possono essere", "incidenti"],
+      ["rette", "un pezzo con un inizio ma senza fine è la", "semiretta"],
+      ["semiretta", "parte da un punto detto", "origine"],
+      ["rette", "un pezzo tra due punti è il", "segmento"],
+      ["segmento", "finisce in due punti detti", "estremi"],
+      ["parallele", "sono 2 rette che", "mai"],
+      ["mai", "come i", "binari"],
+      ["incidenti", "sono 2 rette che", "punto"],
+      ["punto", "se formano 4 parti uguali, sono", "perpendicolari"],
+      ["perpendicolari", "come nel", "piu"]
+    ]
+  },
 
   giochi: {
     coppie: { nome: "Abbina nome e definizione", elenco: [

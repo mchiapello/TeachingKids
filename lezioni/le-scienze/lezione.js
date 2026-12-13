@@ -72,7 +72,7 @@ const LEZIONE = {
           ["🧫", "Fanno gli <strong>esperimenti</strong> con strumenti adatti.", false],
           ["✏️", "<strong>Annotano</strong>, cioè scrivono, ciò che scoprono.", false]
         ] },
-        { titolo: "🧰 Gli strumenti", fatti: [
+        { titolo: "🧰 Gli strumenti", mappa: ["microscopio", "lente di ingrandimento", "bilancia: massa", "termometro: temperatura", "cilindro graduato: volume", "telescopio"], fatti: [
           ["🔬", "Il <strong>microscopio</strong> permette di osservare dettagli e organismi troppo piccoli per essere visti a occhio nudo."],
           ["🔍", "La <strong>lente di ingrandimento</strong> ingrandisce piccoli particolari, come le venature di una foglia."],
           ["⚖️", "La <strong>bilancia</strong> misura la <strong>massa</strong> di un oggetto, per esempio in <strong>grammi</strong>."],
@@ -85,6 +85,47 @@ const LEZIONE = {
       parole: "osservare, misurare, esperimenti, annotare, massa, temperatura, volume"
     }
   ],
+
+  // Mappa concettuale (comune/mappa.js). Ogni freccia si legge come una frase.
+  // concetti: id: [testo, x in % della larghezza, riga, colore]; il primo è il centro.
+  // legami: [da, parola-legame, a] e, per una freccia curva, lo scostamento in pixel.
+  mappaConcettuale: {
+    larghezza: 120,
+    concetti: {
+      scienze: ["Le scienze", 50, 0, "#1b5fa6"],
+      fenomeni: ["fenomeni", 85, 0, "#1b5fa6"],
+      esempi: ["pioggia, neve, vento, fulmini", 85, 1.5, "#1b5fa6"],
+      scienziato: ["lo scienziato", 50, 1.5, "#7a3b96"],
+      altri: ["altri scienziati", 15, 1.5, "#7a3b96"],
+      tipi: ["botanico, biologo, zoologo, geologo, chimico, astronomo", 15, 3.1, "#7a3b96"],
+      strumenti: ["strumenti", 50, 3, "#a34a14"],
+      osservare: ["osservare", 25, 4.5, "#a34a14"],
+      misurare: ["misurare", 75, 4.5, "#a34a14"],
+      microscopio: ["microscopio", 8, 6.2, "#a34a14"],
+      lente: ["lente di ingrandimento", 42, 6.2, "#a34a14"],
+      telescopio: ["telescopio", 25, 7.6, "#a34a14"],
+      bilancia: ["bilancia", 58, 6.2, "#a34a14"],
+      termometro: ["termometro", 92, 6.2, "#a34a14"],
+      cilindro: ["cilindro graduato", 75, 7.6, "#a34a14"]
+    },
+    legami: [
+      ["scienze", "studiano i", "fenomeni"],
+      ["fenomeni", "per esempio", "esempi"],
+      ["scienze", "chi le studia è", "scienziato"],
+      ["scienziato", "si chiede perché accadono i", "fenomeni"],
+      ["scienziato", "lavora con", "altri"],
+      ["altri", "ognuno ha un compito: c'è il", "tipi"],
+      ["scienziato", "usa gli", "strumenti"],
+      ["strumenti", "servono a", "osservare"],
+      ["strumenti", "servono a", "misurare"],
+      ["osservare", "le cose piccolissime con il", "microscopio"],
+      ["osservare", "i particolari con la", "lente"],
+      ["osservare", "le cose lontane con il", "telescopio"],
+      ["misurare", "la massa con la", "bilancia"],
+      ["misurare", "la temperatura con il", "termometro"],
+      ["misurare", "il volume con il", "cilindro"]
+    ]
+  },
 
   giochi: {
     quale: { nome: "Di che cosa si parla?" },

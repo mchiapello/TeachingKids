@@ -7,7 +7,7 @@ description: Crea una nuova mini app web di studio per i ragazzi su una lezione 
 
 Ogni lezione usa lo stesso motore (`comune/motore.js`) e lo stesso stile (`comune/stile.css`).
 Per una lezione nuova si scrivono solo dati e immagini: aspetto e sezioni sono già pronti
-(Studia, Gioca, Quiz, Interrogazione, Progressi). Cambia l'aspetto solo se viene chiesto.
+(Studia, Mappe, Gioca, Quiz, Interrogazione, Progressi). Cambia l'aspetto solo se viene chiesto.
 
 ## Passi
 
@@ -64,8 +64,34 @@ L'esempio completo è `modello/lezione.js`. Campi facoltativi:
 | `giochi.coppie` | lezione | parola e significato, animale e ambiente…; ne escono 6 a caso |
 | `extra` | lezione | pagine in più: `[{id, nome, icona, mostra(contenitore, {mostra, bottone, mescola, leggi})}]` |
 | `lingua` | lezione | voce della lettura, es. `en-GB` |
+| `mappa` | gruppo | parole della mappa mentale scelte a mano, es. `["fenomeno", "attenzione"]` |
+| `mappaConcettuale` | lezione | concetti e frecce della mappa concettuale (vedi «Mappe») |
 
 Metti almeno due giochi. Senza `giochi` la pagina Gioca non compare (solo se viene chiesto). Una pagina `extra` si definisce dentro la cartella della lezione.
+
+## Mappe
+
+La pagina «🗺️ Mappe» (`comune/mappa.js`, già caricato dal modello) ha due mappe, ognuna con
+i livelli Riassunto, Facile, Difficile e Muta e il pulsante Stampa.
+
+- **Mappa mentale**: si costruisce da sola. Rami = argomenti, sotto-rami = gruppi,
+  foglie = parole in `<strong>` dei fatti. Guarda le foglie: se ripetono il titolo del gruppo
+  o non si capiscono da sole («un'altra», «sopra»), scegli le parole del gruppo con `mappa`.
+  Toglila (non caricare `mappa.js`) nelle lezioni che sono solo elenchi da memorizzare
+  (numeri, province, Stati) o vocaboli.
+- **Mappa concettuale**: solo per lezioni con concetti collegati tra loro (scienze, storia,
+  geometria). Si scrive a mano in `mappaConcettuale`; l'esempio è in
+  `lezioni/metodo-scientifico/lezione.js`. Da 10 a 16 concetti, testi brevi; ogni freccia
+  deve leggersi come una frase («I dinosauri — vissero nel — Mesozoico»). Metti almeno un
+  legame trasversale tra due rami. Le parole-legame che non vengono dal libro vanno nel resoconto.
+- Disposizione: `x` è il centro del riquadro in % di 860 px, `riga` vale 96 px; riquadri larghi
+  140 px (`larghezza` per cambiarla). Da un riquadro escono al massimo due frecce in diagonale
+  verso il basso, oppure una dritta in giù, più una a sinistra e una a destra: con più frecce le
+  etichette si sovrappongono. Per 4–6 figli usa una colonna a destra o a sinistra, a 0,9 righe
+  l'una dall'altra e con etichette corte. Per tornare indietro su una catena usa una freccia
+  curva (quarto valore del legame, in pixel; il segno sceglie il lato).
+- Prova: apri la mappa concettuale e controlla che riquadri ed etichette non si tocchino e che
+  le frecce non passino sopra altri riquadri; guarda anche la versione telefono (elenco di frasi).
 
 ## Font
 

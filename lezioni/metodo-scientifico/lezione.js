@@ -40,15 +40,15 @@ const LEZIONE = {
       breve: "osservare e provare",
       riquadro: "<strong>1.</strong> Osserva un fenomeno · <strong>2.</strong> Si pone delle domande e fa delle ipotesi · <strong>3.</strong> Esegue degli esperimenti",
       gruppi: [
-        { titolo: "👀 1. Osserva un fenomeno", fatti: [
+        { titolo: "👀 1. Osserva un fenomeno", mappa: ["fenomeno", "attenzione", "sensi e strumenti"], fatti: [
           ["👀", "Lo scienziato <strong>osserva un fenomeno</strong>: un fatto che accade e che si può vedere."],
           ["🔎", "Osservare vuol dire guardare con <strong>attenzione</strong>, usando i sensi e gli strumenti."]
         ] },
-        { titolo: "❓ 2. Domande e ipotesi", fatti: [
+        { titolo: "❓ 2. Domande e ipotesi", mappa: ["perché? come?", "possibile risposta"], fatti: [
           ["❓", "Lo scienziato <strong>si pone delle domande</strong>: perché succede? Come succede?"],
           ["💭", "Poi fa delle <strong>ipotesi</strong>: una possibile risposta, che ancora non sa se è giusta."]
         ] },
-        { titolo: "🧪 3. Esegue degli esperimenti", fatti: [
+        { titolo: "🧪 3. Esegue degli esperimenti", mappa: ["controllare l'ipotesi", "si ripete più volte"], fatti: [
           ["🧪", "Lo scienziato <strong>esegue degli esperimenti</strong> per controllare se l'ipotesi è giusta."],
           ["🔁", "Un esperimento si <strong>ripete</strong> più volte, per essere sicuri del risultato."]
         ] }
@@ -61,15 +61,15 @@ const LEZIONE = {
       breve: "scoprire e raccontare",
       riquadro: "<strong>4.</strong> Raccoglie e registra i dati · <strong>5.</strong> Scopre la spiegazione del fenomeno · <strong>6.</strong> Comunica la scoperta agli altri scienziati",
       gruppi: [
-        { titolo: "📝 4. Raccoglie e registra i dati", fatti: [
+        { titolo: "📝 4. Raccoglie e registra i dati", mappa: ["misure e osservazioni", "tabelle e grafici"], fatti: [
           ["📏", "Durante l'esperimento lo scienziato <strong>raccoglie i dati</strong>: misure e osservazioni."],
           ["📝", "Poi li <strong>registra</strong>: li scrive in tabelle, grafici o sul quaderno, per non dimenticarli."]
         ] },
-        { titolo: "💡 5. Scopre la spiegazione", fatti: [
+        { titolo: "💡 5. Scopre la spiegazione", mappa: ["studia i dati", "ipotesi sbagliata? un'altra!"], fatti: [
           ["💡", "Studiando i dati, lo scienziato <strong>scopre la spiegazione</strong> del fenomeno."],
           ["↩️", "Se i dati dicono che l'ipotesi era sbagliata, ne fa <strong>un'altra</strong> e riprova."]
         ] },
-        { titolo: "📣 6. Comunica la scoperta", fatti: [
+        { titolo: "📣 6. Comunica la scoperta", mappa: ["agli altri scienziati", "ripetere e controllare"], fatti: [
           ["📣", "Lo scienziato <strong>comunica la scoperta</strong> agli altri scienziati."],
           ["🤝", "Così gli altri possono <strong>ripetere</strong> l'esperimento e controllare che sia giusto."]
         ] }
@@ -99,6 +99,47 @@ const LEZIONE = {
       parole: "Galileo Galilei, scienza moderna, cannocchiale, cielo, compasso"
     }
   ],
+
+  // Mappa concettuale (comune/mappa.js). Ogni freccia si legge come una frase.
+  // concetti: id: [testo, x in % della larghezza, riga, colore]; il primo è il centro.
+  // legami: [da, parola-legame, a] e, per una freccia curva, lo scostamento in pixel.
+  mappaConcettuale: {
+    concetti: {
+      metodo: ["Il metodo scientifico", 50, 0, "#2b4c9a"],
+      conoscenze: ["conoscenze", 88, 0, "#2b4c9a"],
+      sperimentale: ["metodo sperimentale", 80, 2.6, "#2b4c9a"],
+      scienza: ["scienza moderna", 18, 0, "#8a4b12"],
+      galileo: ["Galileo Galilei", 18, 1.3, "#8a4b12"],
+      compasso: ["compasso", 9, 2.6, "#8a4b12"],
+      cannocchiale: ["cannocchiale", 28, 2.6, "#8a4b12"],
+      cielo: ["montagne della Luna e lune di Giove", 9, 3.9, "#8a4b12"],
+      fenomeno: ["fenomeno", 50, 1.3, "#7a3b96"],
+      ipotesi: ["domande e ipotesi", 50, 2.6, "#7a3b96"],
+      esperimenti: ["esperimenti", 50, 3.9, "#7a3b96"],
+      dati: ["dati", 50, 5.2, "#1f7a4d"],
+      tabelle: ["tabelle e grafici", 80, 5.2, "#1f7a4d"],
+      spiegazione: ["spiegazione", 50, 6.5, "#1f7a4d"],
+      scienziati: ["altri scienziati", 50, 7.8, "#1f7a4d"]
+    },
+    legami: [
+      ["metodo", "fu introdotto da", "galileo"],
+      ["metodo", "serve a raggiungere le", "conoscenze"],
+      ["metodo", "si chiama anche", "sperimentale"],
+      ["metodo", "parte da un", "fenomeno"],
+      ["galileo", "è il padre della", "scienza"],
+      ["galileo", "inventò il", "compasso"],
+      ["galileo", "perfezionò il", "cannocchiale"],
+      ["cannocchiale", "con cui osservò le", "cielo"],
+      ["fenomeno", "fa nascere", "ipotesi"],
+      ["ipotesi", "si controllano con gli", "esperimenti"],
+      ["sperimentale", "perché si basa sugli", "esperimenti"],
+      ["esperimenti", "danno i", "dati"],
+      ["dati", "si registrano in", "tabelle"],
+      ["dati", "portano alla", "spiegazione"],
+      ["spiegazione", "si comunica agli", "scienziati"],
+      ["spiegazione", "se l'ipotesi è sbagliata, si torna alle", "ipotesi", -300]
+    ]
+  },
 
   giochi: {
     quale: { nome: "Di che cosa si parla?" },

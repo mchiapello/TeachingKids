@@ -5,6 +5,7 @@ const CATALOGO = [
   { classe: 3, titolo: "L'era terziaria: i mammiferi", materia: "Storia", icona: "🐒", colore: "#8a5a14", link: "lezioni/era-terziaria/index.html",
     come: [
       "<strong>📖 Studia:</strong> guarda la linea del tempo delle ere e leggi com'era la Terra dopo i dinosauri, perché i mammiferi sopravvissero e come sono fatti, oppure ascolta.",
+      "<strong>🗺️ Mappe:</strong> ripassa con la mappa mentale e con la mappa concettuale, dove ogni freccia è una frase. Scegli il livello: riassunto, facile, difficile o muta, e stampala se vuoi.",
       "<strong>🧺 Smista:</strong> leggi una frase e decidi se parla dei dinosauri o dei mammiferi, come nella tabella del libro.",
       "<strong>🎲 Gioca:</strong> abbina ogni parola al suo significato, oppure indovina di che cosa si parla.",
       "<strong>✅ Quiz</strong> e <strong>🎤 Interrogazione</strong> per ripassare, <strong>⭐ Progressi</strong> per vedere quanto hai imparato."
@@ -20,6 +21,7 @@ const CATALOGO = [
   { classe: 3, titolo: "Le operazioni", materia: "Matematica", icona: "🧮", colore: "#5a3db0", link: "lezioni/operazioni/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi come si fanno addizioni, sottrazioni e moltiplicazioni in colonna, con il riporto e il prestito.",
+      "<strong>🗺️ Mappe:</strong> ripassa con la mappa mentale della lezione. Scegli il livello: riassunto, facile, difficile o muta, e stampala se vuoi.",
       "<strong>➕ Addizioni, ➖ Sottrazioni, ✖️ Moltiplicazioni:</strong> scegli quante cifre, quante operazioni (5, 10 o 15) e se vuoi un timer da 30, 20 o 10 secondi. Poi fai i conti in colonna, partendo dalle unità.",
       "<strong>💡 Aiuto</strong> ti spiega il passo che ti manca, <strong>👀 Soluzione</strong> ti mostra tutto il conto.",
       "<strong>➗ Divisioni:</strong> arrivano presto, quando le farai a scuola.",
@@ -29,6 +31,7 @@ const CATALOGO = [
   { classe: 3, titolo: "Il metodo scientifico", materia: "Scienze", icona: "🧪", colore: "#2b4c9a", link: "lezioni/metodo-scientifico/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi che cos'è il metodo scientifico, le sue 6 fasi e chi era Galileo Galilei, oppure ascolta.",
+      "<strong>🗺️ Mappe:</strong> ripassa con la mappa mentale e con la mappa concettuale, dove ogni freccia è una frase. Scegli il livello: riassunto, facile, difficile o muta, e stampala se vuoi.",
       "<strong>📊 Le 6 fasi:</strong> guarda il grafico e la tabella delle fasi, con un esperimento sui semi che puoi fare anche tu.",
       "<strong>🔢 In ordine:</strong> rimetti in fila le 6 fasi, oppure le frasi dell'esperimento.",
       "<strong>🎲 Gioca:</strong> abbina ogni parola al suo significato, oppure indovina di che cosa si parla.",
@@ -44,6 +47,7 @@ const CATALOGO = [
   { classe: 3, titolo: "I dinosauri", materia: "Storia", icona: "🦖", colore: "#2f6b3a", link: "lezioni/dinosauri/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi chi erano i dinosauri, i periodi del Mesozoico e gli esempi di erbivori e carnivori, oppure ascolta.",
+      "<strong>🗺️ Mappe:</strong> ripassa con la mappa mentale e con la mappa concettuale, dove ogni freccia è una frase. Scegli il livello: riassunto, facile, difficile o muta, e stampala se vuoi.",
       "<strong>🦕 Schede:</strong> guarda la scheda di ogni dinosauro: periodo, che cosa mangiava, su quante zampe camminava.",
       "<strong>🎯 Indovina:</strong> rispondi su cibo, zampe e periodo di un dinosauro.",
       "<strong>🎲 Gioca:</strong> abbina ogni dinosauro alla sua caratteristica, oppure indovina di che cosa si parla.",
@@ -69,6 +73,7 @@ const CATALOGO = [
   { classe: 3, titolo: "Che cosa sono le scienze?", materia: "Scienze", icona: "🔬", colore: "#0f6b6b", link: "lezioni/le-scienze/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi che cosa studiano le scienze, chi è lo scienziato, chi sono i suoi aiutanti e quali strumenti usa, oppure ascolta.",
+      "<strong>🗺️ Mappe:</strong> ripassa con la mappa mentale e con la mappa concettuale, dove ogni freccia è una frase. Scegli il livello: riassunto, facile, difficile o muta, e stampala se vuoi.",
       "<strong>🎲 Gioca:</strong> abbina scienziati e strumenti a quello che fanno, oppure indovina di che cosa si parla.",
       "<strong>✅ Quiz:</strong> scegli quante domande fare. Alla fine puoi rifare quelle sbagliate.",
       "<strong>🎤 Interrogazione:</strong> rispondi ad alta voce, poi controlla con un adulto.",
@@ -77,6 +82,7 @@ const CATALOGO = [
   { classe: 3, titolo: "Le rette", materia: "Geometria", icona: "📐", colore: "#1f5fa8", link: "lezioni/rette/index.html",
     come: [
       "<strong>📖 Studia:</strong> leggi le definizioni di rette parallele, incidenti e perpendicolari, semirette e segmenti, oppure ascoltale.",
+      "<strong>🗺️ Mappe:</strong> ripassa con la mappa mentale e con la mappa concettuale, dove ogni freccia è una frase. Scegli il livello: riassunto, facile, difficile o muta, e stampala se vuoi.",
       "<strong>📐 Disegni:</strong> guarda il disegno e scegli come si chiama.",
       "<strong>🧱 Definizioni:</strong> metti in ordine i pezzi per ricostruire la definizione.",
       "<strong>🎲 Gioca:</strong> abbina ogni nome alla sua definizione.",

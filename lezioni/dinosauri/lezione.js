@@ -30,7 +30,7 @@ const LEZIONE = {
           ["⏳", "Vissero nel <strong>Mesozoico</strong>, un periodo lunghissimo della storia della Terra.", false],
           ["📛", "Il loro nome significa <strong>lucertola terribile</strong>.", false]
         ] },
-        { titolo: "🕰️ I tre periodi del Mesozoico", fatti: [
+        { titolo: "🕰️ I tre periodi del Mesozoico", mappa: ["era secondaria", "Triassico", "Giurassico", "Cretaceo", "si estinsero", "gli esseri umani: molto dopo"], fatti: [
           ["🦕", "Il Mesozoico si chiama anche <strong>era secondaria</strong>: viene dopo l'era primaria e prima dell'era terziaria.", false],
           ["1️⃣", "Prima viene il <strong>Triassico</strong>: nascono i primi dinosauri.", false],
           ["2️⃣", "Poi il <strong>Giurassico</strong>: vivono dinosauri giganteschi.", false],
@@ -92,6 +92,48 @@ const LEZIONE = {
       parole: "carnivori, feroci, tirannosauro, velociraptor, spinosauro, allosauro, celofisi"
     }
   ],
+
+  // Mappa concettuale (comune/mappa.js). Ogni freccia si legge come una frase.
+  // concetti: id: [testo, x in % della larghezza, riga, colore]; il primo è il centro.
+  // legami: [da, parola-legame, a] e, per una freccia curva, lo scostamento in pixel.
+  mappaConcettuale: {
+    larghezza: 130,
+    concetti: {
+      dino: ["I dinosauri", 50, 0, "#8a5a12"],
+      rettili: ["rettili", 14, 0, "#8a5a12"],
+      nome: ["lucertola terribile", 86, 0, "#8a5a12"],
+      erbivori: ["erbivori", 27, 1.6, "#2f7a2f"],
+      carnivori: ["carnivori", 73, 1.6, "#b3261e"],
+      piante: ["piante", 9, 3.2, "#2f7a2f"],
+      difesa: ["corna, corazze e code", 40, 3.2, "#2f7a2f"],
+      armi: ["denti aguzzi e artigli", 60, 3.2, "#b3261e"],
+      carne: ["carne", 91, 3.2, "#b3261e"],
+      triceratopo: ["triceratopo", 30, 4.7, "#2f7a2f"],
+      tirannosauro: ["tirannosauro", 70, 4.7, "#b3261e"],
+      mesozoico: ["Mesozoico", 50, 4.8, "#8a5a12"],
+      triassico: ["Triassico", 20, 6.4, "#8a5a12"],
+      giurassico: ["Giurassico", 50, 6.4, "#8a5a12"],
+      cretaceo: ["Cretaceo", 80, 6.4, "#8a5a12"],
+      estinti: ["si estinsero", 80, 7.9, "#8a5a12"]
+    },
+    legami: [
+      ["dino", "erano grandi", "rettili"],
+      ["dino", "il loro nome significa", "nome"],
+      ["dino", "potevano essere", "erbivori"],
+      ["dino", "oppure", "carnivori"],
+      ["erbivori", "mangiavano", "piante"],
+      ["erbivori", "si difendevano con", "difesa"],
+      ["difesa", "come quelle del", "triceratopo"],
+      ["carnivori", "cacciavano con", "armi"],
+      ["carnivori", "mangiavano", "carne"],
+      ["armi", "come quelli del", "tirannosauro"],
+      ["dino", "vissero nel", "mesozoico"],
+      ["mesozoico", "comincia con il", "triassico"],
+      ["mesozoico", "poi viene il", "giurassico"],
+      ["mesozoico", "finisce con il", "cretaceo"],
+      ["cretaceo", "alla fine, i dinosauri", "estinti"]
+    ]
+  },
 
   giochi: {
     quale: { nome: "Chi erano, erbivori o carnivori?" },
